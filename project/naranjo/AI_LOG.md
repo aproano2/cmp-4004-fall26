@@ -11,3 +11,13 @@
 **What I did with it:** Review and update this entry as the work is accepted or changed.
 
 **Did I understand it?** To be completed after review.
+
+## Direct prompt development
+
+**Tool:** Autolith
+
+**What I asked:** Continue the direct LLM approach and document interfaces for teammates.
+
+**What I got:** A two-package capacity test, two recorded model responses, and a revised prompt. Manual inspection found both responses invalid, for different reasons. The final prompt still needs evaluation.
+
+**What I did with it / Did I understand it?** To be completed after review.

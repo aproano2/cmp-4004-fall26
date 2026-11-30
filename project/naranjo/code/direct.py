@@ -40,8 +40,10 @@ The goal is for every package to be outside a truck at its destination.
 Instance:
 {description}
 
-Plan carefully: load a package before driving it away, and unload it only after
-reaching its destination. Track each truck and its cargo after every action.
+Plan carefully: track each truck, its cargo, and every package after every action.
+Load a package before driving it away. When a truck is full, deliver or unload
+its cargo before loading another package. Return for any packages left behind.
+Before finishing, check that every listed package is at its own destination.
 Return only a JSON object with an "actions" array. Each action must use exactly
 one of these forms, replacing the example values with instance names:
 {{"action":"drive","truck":"truck1","from":"a","to":"b"}}
