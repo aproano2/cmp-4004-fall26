@@ -167,6 +167,11 @@ def run(problem, algorithm, evaluations, seed):
     return budget
 
 
+def logged_trace(trace, every=1):
+    """(evaluation, best-so-far) pairs every `every` evaluations, plus the final one."""
+    return [(i, best) for i, best in enumerate(trace, 1) if i % every == 0 or i == len(trace)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--problem", choices=("rastrigin", "rosenbrock", "tsp"), required=True)
@@ -176,14 +181,18 @@ def main():
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--instance-seed", type=int, default=42)
     parser.add_argument("--output", type=Path, required=True, help="CSV path for this run")
+    parser.add_argument("--log-every", type=int, default=1,
+                        help="write best-so-far every N evaluations (the last one is always written)")
     args = parser.parse_args()
+    if args.log_every < 1:
+        parser.error("--log-every must be at least 1")
     problem = make_problem(args.problem, args.dim, args.instance_seed)
     budget = run(problem, args.algorithm, args.evaluations, args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["problem", "dimension", "instance_seed", "algorithm", "seed", "budget", "evaluation", "best"])
-        for evaluation, best in enumerate(budget.trace, 1):
+        for evaluation, best in logged_trace(budget.trace, args.log_every):
             writer.writerow([args.problem, args.dim, args.instance_seed, args.algorithm,
                              args.seed, args.evaluations, evaluation, best])
     print(f"best={budget.best:.8g}; evaluations={budget.used}; output={args.output}")

@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from optimization import (ALGORITHMS, Budget, BudgetExhausted, make_problem,
-                          rastrigin, rosenbrock, run)
+from optimization import (ALGORITHMS, Budget, BudgetExhausted, logged_trace,
+                          make_problem, rastrigin, rosenbrock, run)
 
 
 class OptimizationTests(unittest.TestCase):
@@ -40,6 +40,11 @@ class OptimizationTests(unittest.TestCase):
         self.assertGreater(problem.objective(keys), 0)
         self.assertEqual(problem.objective(keys), make_problem("tsp", 5, 42).objective(keys))
         self.assertAlmostEqual(problem.objective(keys), problem.objective(-keys))
+
+    def test_logged_trace_subsamples_and_keeps_last(self):
+        trace = [5, 4, 4, 3, 2, 2, 1]
+        self.assertEqual(logged_trace(trace, 3), [(3, 4), (6, 2), (7, 1)])
+        self.assertEqual(logged_trace(trace, 1), list(enumerate(trace, 1)))
 
     def test_invalid_budgets(self):
         with self.assertRaises(ValueError):
