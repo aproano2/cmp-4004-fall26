@@ -15,6 +15,19 @@ Select `rastrigin`, `rosenbrock`, or `tsp` and `ga`, `sa`, `pso`, or `random`. E
 
 Continuous bounds are [-5.12, 5.12] for Rastrigin and [-5, 10] for Rosenbrock. TSP points are uniformly generated in the unit square using `--instance-seed` (default 42), independently of the algorithm seed. A vector of random keys represents a tour: sort the keys to get the city order and include the return edge. This lets all three algorithms run on TSP, but their moves in key space differ from direct tour moves. Record and discuss that choice in the report.
 
+## Agreed protocol
+
+- **Budget:** 1 000 objective evaluations per decision variable, identical for every method in a configuration.
+  Continuous: 2 000 (2D), 10 000 (10D), 30 000 (30D). TSP: 20 000 (20), 30 000 (30), 50 000 (50), 80 000 (80 cities).
+- **Algorithm seeds:** 0–9 for all reported results. Hyperparameter tuning uses separate seeds 100–104.
+- **TSP instances:** `instance_seed` 1000–1009, i.e. 10 instances per size, sizes 20, 30, 50, 100.
+- **Hyperparameters:** all methods use the code defaults in the main comparison. Tuned SA is reported separately.
+- **Hill climbing baseline:** step 0.1 × range, restart after 100 non-improving steps.
+- **Logging:** best-so-far every `budget / 200` evaluations (200 points per run).
+- **Results:** one raw CSV per problem and size in `results/`, containing every method, seed and instance.
+
+All values live in `code/config.py`.
+
 ## Still needed
 
 The current code supports individual runs, not the full study. Agree on the budget, settings and TSP instances. Run at least 10 seeds per configuration, add the problem-specific baselines, aggregate results, create plots and the hyperparameter study, and implement the LLM experiment. Do not treat the smoke tests as experimental results. See `REPORT.md` for the remaining report sections and `AI_LOG.md` for the required disclosure and student reflection.
