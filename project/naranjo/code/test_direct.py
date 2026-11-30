@@ -50,7 +50,7 @@ class DirectTest(unittest.TestCase):
         self.assertTrue(second["cached"])
         self.assertFalse(third["cached"])
         self.assertEqual(first["generation_seconds"], second["generation_seconds"])
-        self.assertEqual(second["elapsed_seconds"], first["generation_seconds"])
+        self.assertGreaterEqual(second["elapsed_seconds"], 0)
         self.assertIsNotNone(second["cache_lookup_seconds"])
         self.assertEqual(len(list(self.cache.glob("*.json"))), 3)
         sent = json.loads(urlopen.call_args.args[0].data)
@@ -68,6 +68,36 @@ class DirectTest(unittest.TestCase):
         self.assertEqual(timeout["status"], "timeout")
         self.assertIsNone(timeout["raw_response"])
 
+    @patch("direct.urllib.request.urlopen")
+    def test_revision_separates_cache_and_truncation_is_reported(self, urlopen):
+        urlopen.return_value = self.reply({"response": '{"actions": []}', "done_reason": "length"})
+        first = direct.run_one(INSTANCE, 1, model_revision="digest-a", **self.options)
+        urlopen.return_value = self.reply()
+        second = direct.run_one(INSTANCE, 1, model_revision="digest-b", **self.options)
+        self.assertEqual(first["status"], "truncated")
+        self.assertEqual(second["status"], "ok")
+        self.assertNotEqual(first["cache_key"], second["cache_key"])
+        self.assertEqual(urlopen.call_count, 2)
+
+    @patch("direct.urllib.request.urlopen")
+    def test_invalid_envelope_is_not_cached(self, urlopen):
+        urlopen.return_value = self.reply({"error": "bad envelope"})
+        first = direct.run_one(INSTANCE, 1, **self.options)
+        self.assertEqual(first["status"], "error")
+        self.assertEqual(list(self.cache.glob("*.json")), [])
+        urlopen.return_value = self.reply()
+        second = direct.run_one(INSTANCE, 1, **self.options)
+        self.assertEqual(second["status"], "ok")
+        self.assertEqual(urlopen.call_count, 2)
+
+    @patch("direct.urllib.request.urlopen")
+    def test_corrupt_cache_reports_error(self, urlopen):
+        urlopen.return_value = self.reply()
+        first = direct.run_one(INSTANCE, 1, **self.options)
+        (self.cache / (first["cache_key"] + ".json")).write_text("{")
+        second = direct.run_one(INSTANCE, 1, **self.options)
+        self.assertEqual(second["status"], "error")
+        self.assertEqual(urlopen.call_count, 1)
     @patch("direct.urllib.request.urlopen")
     def test_cli_writes_jsonl_and_refuses_overwrite(self, urlopen):
         urlopen.side_effect = lambda *args, **kwargs: self.reply()

@@ -56,13 +56,12 @@ def cache_key(request):
     encoded = json.dumps(request, sort_keys=True, separators=(",", ":")).encode()
     return hashlib.sha256(encoded).hexdigest()
 
-
 def run_one(instance, seed, *, model, url, timeout, temperature, num_predict,
-            cache_dir, bypass_cache=False):
+            cache_dir, bypass_cache=False, model_revision="unverified"):
     request = {"model": model, "prompt": make_prompt(instance), "stream": False,
                "options": {"seed": seed, "temperature": temperature,
                            "num_predict": num_predict}}
-    key = cache_key({"url": url, "request": request})
+    key = cache_key({"url": url, "request": request, "model_revision": model_revision})
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_path = cache_dir / (key + ".json")
     start = time.monotonic()
@@ -72,6 +71,7 @@ def run_one(instance, seed, *, model, url, timeout, temperature, num_predict,
     lookup_seconds = None
     error = None
     status = "ok"
+    plan = None
     try:
         if not bypass_cache and cache_path.exists():
             with cache_path.open(encoding="utf-8") as file:
@@ -89,18 +89,21 @@ def run_one(instance, seed, *, model, url, timeout, temperature, num_predict,
             with urllib.request.urlopen(http_request, timeout=timeout) as reply:
                 response = json.load(reply)
             generation_seconds = time.monotonic() - generation_start
-            # Keep each uncached generation, including reproducibility checks.
+            if not isinstance(response, dict) or not isinstance(response.get("response"), str):
+                raise ValueError("Ollama response has no response string")
             entry = {"url": url, "request": request, "response": response,
-                     "generation_seconds": generation_seconds}
+                     "model_revision": model_revision, "generation_seconds": generation_seconds}
             archive = cache_dir / (key + "-" + uuid.uuid4().hex + ".json")
             with archive.open("x", encoding="utf-8") as file:
                 json.dump(entry, file, indent=2, ensure_ascii=False)
             if not bypass_cache:
+                temporary = cache_dir / (key + "-" + uuid.uuid4().hex + ".tmp")
                 try:
-                    with cache_path.open("x", encoding="utf-8") as file:
+                    with temporary.open("x", encoding="utf-8") as file:
                         json.dump(entry, file, indent=2, ensure_ascii=False)
-                except FileExistsError:
-                    pass
+                    temporary.replace(cache_path)
+                finally:
+                    temporary.unlink(missing_ok=True)
         if not isinstance(response, dict) or not isinstance(response.get("response"), str):
             raise ValueError("Ollama response has no response string")
         try:
@@ -108,9 +111,9 @@ def run_one(instance, seed, *, model, url, timeout, temperature, num_predict,
             if not isinstance(plan, dict) or not isinstance(plan.get("actions"), list):
                 raise ValueError('expected an object with an "actions" array')
         except (json.JSONDecodeError, ValueError) as exc:
-            status = "malformed_plan"
-            error = str(exc)
-            plan = None
+            status, error, plan = "malformed_plan", str(exc), None
+        if response.get("done_reason") == "length":
+            status, error = "truncated", "generation stopped at the output token limit"
     except (TimeoutError, socket.timeout) as exc:
         status, error, plan = "timeout", str(exc), None
     except urllib.error.URLError as exc:
@@ -122,9 +125,9 @@ def run_one(instance, seed, *, model, url, timeout, temperature, num_predict,
     return {"instance_id": instance["id"], "arm": "direct", "seed": seed,
             "status": status, "error": error, "plan": plan,
             "raw_response": response, "request": request, "url": url,
-            "cache_key": key, "cached": cached,
-            "elapsed_seconds": generation_seconds if cached else elapsed,
-            "generation_seconds": generation_seconds, "cache_lookup_seconds": lookup_seconds,
+            "cache_key": key, "cached": cached, "model_revision": model_revision,
+            "elapsed_seconds": elapsed, "generation_seconds": generation_seconds,
+            "cache_lookup_seconds": lookup_seconds,
             "prompt_eval_count": response.get("prompt_eval_count") if isinstance(response, dict) else None,
             "eval_count": response.get("eval_count") if isinstance(response, dict) else None}
 
@@ -136,6 +139,7 @@ def main(argv=None):
     parser.add_argument("instances", type=Path, help="JSON instance object or array")
     parser.add_argument("--output", type=Path, required=True, help="JSONL file; created exclusively unless --resume is set")
     parser.add_argument("--resume", action="store_true", help="append missing instance/seed rows to an existing matching run")
+    parser.add_argument("--model-revision", default="unverified", help="recorded model digest; use a new digest after changing model weights")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--model", default="qwen2.5:3b")
     parser.add_argument("--url", default="http://127.0.0.1:11434/api/generate")
@@ -160,7 +164,7 @@ def main(argv=None):
         parser.error("seeds must be unique")
     # Bind resume to the complete inputs, prompts and settings, not just row keys.
     config = {"instances": instances, "prompts": [make_prompt(i) for i in instances],
-              "seeds": args.seeds, "model": args.model, "url": args.url,
+              "seeds": args.seeds, "model": args.model, "model_revision": args.model_revision, "url": args.url,
               "timeout": args.timeout, "temperature": args.temperature,
               "num_predict": args.num_predict, "bypass_cache": args.bypass_cache,
               "cache_dir": str(args.cache_dir.resolve())}
@@ -192,7 +196,7 @@ def main(argv=None):
                 result = run_one(instance, seed, model=args.model, url=args.url,
                                  timeout=args.timeout, temperature=args.temperature,
                                  num_predict=args.num_predict, cache_dir=args.cache_dir,
-                                 bypass_cache=args.bypass_cache)
+                                 bypass_cache=args.bypass_cache, model_revision=args.model_revision)
                 result["run_config_hash"] = fingerprint
                 output.write(json.dumps(result, ensure_ascii=False) + "\n")
                 output.flush()

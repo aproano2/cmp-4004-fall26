@@ -1,0 +1,4790 @@
+[
+  {
+    "id": "provisional-l1-01",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-02",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-03",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-04",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-05",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-06",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-07",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-08",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-09",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-10",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-11",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-12",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-13",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-14",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-15",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-16",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-17",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-18",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-19",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-20",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-21",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-22",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-23",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-24",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l1-25",
+    "level": 1,
+    "locations": [
+      "a",
+      "b",
+      "c"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-01",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-02",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-03",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-04",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "d"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-05",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "d"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-06",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-07",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-08",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-09",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "d"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-10",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-11",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-12",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-13",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-14",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-15",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-16",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-17",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "d"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-18",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-19",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-20",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-21",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-22",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-23",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "a"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-24",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "b"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l2-25",
+    "level": 2,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "c"
+    },
+    "capacity": 1,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-01",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-02",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "e",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-03",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-04",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "e",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-05",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-06",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-07",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "a",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-08",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "e",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "e"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-09",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "a",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-10",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-11",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-12",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-13",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "e",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-14",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-15",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "a",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-16",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-17",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-18",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-19",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-20",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-21",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "c",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-22",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "c",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-23",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "e"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-24",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l3-25",
+    "level": 3,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-01",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "f",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "f"
+      },
+      "p3": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-02",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "f",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "c",
+        "destination": "f"
+      },
+      "p4": {
+        "origin": "f",
+        "destination": "a"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-03",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "f"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "d"
+      },
+      "p4": {
+        "origin": "d",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-04",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "f",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "c",
+        "destination": "a"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-05",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "f"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "e"
+      },
+      "p4": {
+        "origin": "e",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-06",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "d",
+        "destination": "f"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "f"
+      },
+      "p3": {
+        "origin": "c",
+        "destination": "f"
+      },
+      "p4": {
+        "origin": "e",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-07",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "f",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "f",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "f"
+      },
+      "p4": {
+        "origin": "e",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-08",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "d",
+        "f"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "f",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "f"
+      },
+      "p3": {
+        "origin": "f",
+        "destination": "c"
+      },
+      "p4": {
+        "origin": "e",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-09",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "f",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "a"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-10",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "c",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "a",
+        "destination": "f"
+      },
+      "p4": {
+        "origin": "f",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-11",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "a",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "f"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "f",
+        "destination": "c"
+      },
+      "p4": {
+        "origin": "e",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-12",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "f",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "f"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "e"
+      },
+      "p3": {
+        "origin": "f",
+        "destination": "d"
+      },
+      "p4": {
+        "origin": "b",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-13",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "f"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-14",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "e"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "f",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "d",
+        "destination": "e"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p4": {
+        "origin": "f",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-15",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "d"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-16",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "f",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "e",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "a"
+      },
+      "p4": {
+        "origin": "b",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-17",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "e",
+      "t2": "f"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "e"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-18",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "f"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "f",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "f",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "b",
+        "destination": "e"
+      },
+      "p4": {
+        "origin": "f",
+        "destination": "e"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-19",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "d"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "a"
+      },
+      "p3": {
+        "origin": "a",
+        "destination": "f"
+      },
+      "p4": {
+        "origin": "d",
+        "destination": "b"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-20",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "c",
+        "destination": "a"
+      },
+      "p2": {
+        "origin": "a",
+        "destination": "b"
+      },
+      "p3": {
+        "origin": "c",
+        "destination": "b"
+      },
+      "p4": {
+        "origin": "b",
+        "destination": "f"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-21",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "f"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "e",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "d",
+        "destination": "b"
+      },
+      "p4": {
+        "origin": "a",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-22",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "d",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "a",
+      "t2": "b"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "e",
+        "destination": "d"
+      },
+      "p2": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "f",
+        "destination": "c"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-23",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "c"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "f",
+        "destination": "b"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "d"
+      },
+      "p3": {
+        "origin": "c",
+        "destination": "d"
+      },
+      "p4": {
+        "origin": "e",
+        "destination": "c"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-24",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "b",
+      "t2": "a"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "c"
+      },
+      "p2": {
+        "origin": "e",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "e",
+        "destination": "c"
+      },
+      "p4": {
+        "origin": "c",
+        "destination": "d"
+      }
+    }
+  },
+  {
+    "id": "provisional-l4-25",
+    "level": 4,
+    "locations": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "roads": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "c",
+        "e"
+      ],
+      [
+        "e",
+        "f"
+      ]
+    ],
+    "trucks": {
+      "t1": "d",
+      "t2": "e"
+    },
+    "capacity": 2,
+    "packages": {
+      "p1": {
+        "origin": "b",
+        "destination": "e"
+      },
+      "p2": {
+        "origin": "b",
+        "destination": "c"
+      },
+      "p3": {
+        "origin": "f",
+        "destination": "e"
+      },
+      "p4": {
+        "origin": "d",
+        "destination": "c"
+      }
+    }
+  }
+]
