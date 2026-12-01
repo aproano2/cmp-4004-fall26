@@ -90,10 +90,11 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, default=ROOT / 'data' / 'instances.json')
     args = parser.parse_args(argv)
     instances = generate(args.packages, args.per_level, args.seed)
-    text = json.dumps(instances, indent=2) + '\n'
-    with args.output.open('x', encoding='utf-8') as f:  # nunca sobrescribe
-        f.write(text)
-    digest = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    data = (json.dumps(instances, indent=2) + '\n').encode('utf-8')
+    # Modo binario: mismos bytes (saltos LF) y mismo hash en Windows, Linux y macOS.
+    with args.output.open('xb') as f:  # 'x' = nunca sobrescribe
+        f.write(data)
+    digest = hashlib.sha256(data).hexdigest()
     print(f'{len(instances)} instancias -> {args.output}')
     print(f'sha256 {digest}')
 
