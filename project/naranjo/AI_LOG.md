@@ -40,3 +40,27 @@
 **What I did with it:** Installed pyperplan 2.1, ran A* + LM-cut and greedy best-first + hFF on the 100 instances with 3 repeats, and checked every plan with the independent verifier. A* + LM-cut matched the BFS length on all 284 runs it finished but hit the 60 s limit on 16 level-4 runs; greedy + hFF solved all 300 runs, but 103 plans were longer than optimal. Added the commands and results to `README.md`.
 
 **Did I understand it?** Yes, I understand how can PDDL + pyperplan fits in this part to solve in a classical way the problem.
+
+## Instances, PDDL model and classical arm (BFS over PDDL)
+
+**Author:** Diego Changotasig
+
+**Tool:** Claude (Claude Opus 5.5) in claude.ai
+
+**What I asked:** Review the project against the capstone rubric, plan the work split, and help me
+build the data and classical parts: the official instance generator, the PDDL domain and converter,
+our own BFS over PDDL, and the reference-plan script. Also how to run the final direct-LLM run.
+
+**What I got:** `code/generate_instances.py` (per-instance seeds, 2/4/6/7 packages),
+`data/pddl/domain.pddl` (capacity as level objects), `code/to_pddl.py`, `code/classical_pddl.py`
+(own BFS, pyperplan only for parsing/grounding, goal test at generation, bit-encoded states),
+`code/reference_plans.py`, their tests, and a BFS feasibility pilot that showed 8 packages
+was too slow (about 327 s and 3.6 GB per instance), so level 8 became 7.
+The AI reported a cross-check: plans from the PDDL model matched the optimal length of an
+independent BFS over JSON on 53 instances, and removing the capacity constraint broke 21/25.
+
+**What I did with it:** Ran all tests on my machine (including the real-pyperplan tests),
+regenerated `data/instances.json` and confirmed the same sha256 as the AI's run, ran the final
+direct-LLM run (300 calls) and the level-7 BFS pilot (25/25 within 120 s).
+
+**Did I understand it?** Yes, I understand how the instance generator ensures reproducibility, how PDDL represents the logistics problem and its constraints, and how BFS finds optimal plans when the search completes. I also understand why increasing the number of packages makes the search more computationally expensive and why the pilot results justified reducing the maximum difficulty from eight to seven packages. Finally, I understand how our BFS can be reused in the hybrid approach.

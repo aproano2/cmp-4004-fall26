@@ -16,10 +16,10 @@ Son 4 ubicaciones conectadas, 2 camiones, capacidad 2 por camión y 25 instancia
 El campo `level` es el número de paquetes. Cada instancia tiene su propia semilla,
 así que cambiar un nivel no altera los demás. No se debe regenerar ni editar a mano.
 
-Los niveles 2, 4 y 6 son definitivos. El nivel 7 depende del piloto con nuestro BFS:
-si no se puede resolver dentro del límite de tiempo, se reemplaza y se justifica el
-cambio en el informe. `data/direct-eval.json` y sus 300 ejecuciones quedan como
-piloto del prompt, no como resultados del experimento.
+Los cuatro niveles son definitivos. El piloto con nuestro BFS sobre PDDL (`code/classical_pddl.py`)
+resolvió las 25 instancias del nivel 7 dentro del límite de 120 s (ver "Ejecuciones registradas").
+`data/direct-eval.json` y sus ejecuciones (del LLM y de `classical.py`/`pyperplan_arm.py`) quedan
+como pruebas de desarrollo, no como resultados del experimento.
 
 ## Ejecuciones registradas
 
@@ -36,6 +36,15 @@ piloto del prompt, no como resultados del experimento.
 
 Con 2 camiones el modelo queda en el piso desde el nivel más fácil, así que no se observa
 una caída progresiva. Las 300 ejecuciones de `data/direct-eval.json` quedan como piloto del prompt.
+
+### Piloto del enfoque clásico, nivel 7 (2026-12-01, Diego)
+
+- Comando: `python code/classical_pddl.py data/instances.json --levels 7 --seeds 1 --output results/pilot-bfs-7.jsonl`
+- BFS propio sobre PDDL (pyperplan solo lee e instancia), estados codificados como enteros de bits.
+- Resultado: 25/25 `ok`, tiempo máximo 31.56 s, promedio 24.45 s, límite 120 s.
+- Equipo: el mismo de la ejecución del enfoque directo (Ryzen 9 270, 16 GB).
+- Decisión: el nivel 7 se mantiene; el conjunto de instancias queda cerrado.
+
 
 ## Integración y trabajo pendiente
 
