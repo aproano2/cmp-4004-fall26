@@ -47,8 +47,7 @@
 
 **Tool:** Claude (Claude Opus 5.5) in claude.ai
 
-**What I asked:** Review the project against the capstone rubric, plan the work split, and help me
-build the data and classical parts: the official instance generator, the PDDL domain and converter,
+**What I asked:** Help to build the data and classical parts: the official instance generator, the PDDL domain and converter,
 our own BFS over PDDL, and the reference-plan script. Also how to run the final direct-LLM run.
 
 **What I got:** `code/generate_instances.py` (per-instance seeds, 2/4/6/7 packages),

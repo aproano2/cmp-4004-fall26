@@ -21,6 +21,40 @@ resolvió las 25 instancias del nivel 7 dentro del límite de 120 s (ver "Ejecuc
 `data/direct-eval.json` y sus ejecuciones (del LLM y de `classical.py`/`pyperplan_arm.py`) quedan
 como pruebas de desarrollo, no como resultados del experimento.
 
+## Decisiones del equipo (2026-12-01)
+
+- **Enfoque clásico oficial:** BFS propio sobre PDDL, `code/classical_pddl.py`, con el dominio
+  `data/pddl/domain.pddl` y el conversor `code/to_pddl.py`. Es lo que planteaba la propuesta
+  (PDDL + BFS propio, pyperplan solo para leer) y el híbrido lo necesita para resolver el PDDL
+  que escribe el LLM.
+- **BFS sobre JSON (`code/classical.py`, Andrés):** solo como verificación cruzada de los largos
+  óptimos (`code/crosscheck_optimal.py`). Es una implementación independiente.
+- **No se repiten A* + LM-cut ni búsqueda voraz + hFF** sobre el conjunto oficial: la rúbrica no
+  los pide. Sus corridas sobre `data/direct-eval.json` se conservan como pruebas de desarrollo.
+  `data/logistics-domain.pddl` y `code/pddl.py` quedan solo para esas pruebas; el trabajo nuevo
+  usa `data/pddl/domain.pddl` y `code/to_pddl.py`, para no tener dos modelos.
+- **Condiciones comunes:** las 100 instancias de `data/instances.json`, el mismo verificador
+  (`code/evaluate_direct.py`), 120 s por instancia y 3 semillas en todos los enfoques.
+- **Roles:** Diego, enfoque clásico y datos; Andrés, híbrido y ablación; Nicolás, integración,
+  evaluación conjunta (Scorecard, figuras) e informe.
+
+## Interfaz para el híbrido: `solve()`
+
+```python
+from classical_pddl import solve, DEFAULT_DOMAIN
+res = solve(DEFAULT_DOMAIN, ruta_al_problema_pddl, time_limit=120)
+```
+
+- `res["status"]`: `ok`, `no_plan` (agotó los estados: el problema no tiene plan),
+  `timeout` o `error` (pyperplan no pudo leer o instanciar el PDDL; detalle en `res["error"]`).
+- `res["plan"]`: plan en el formato compartido (`{"actions": [...]}`) o `None`.
+- También devuelve `plan_length`, `expanded`, `generated`, `stored`, `ground_seconds`,
+  `search_seconds` y `elapsed_seconds`. El límite de tiempo incluye leer e instanciar.
+- El plan es óptimo **para el PDDL que se le da**. Si el LLM tradujo mal la instancia, el plan
+  resuelve otro problema: hay que validarlo siempre con `evaluate_plan` contra la instancia JSON
+  original. Ese es el fallo silencioso que interesa medir en el híbrido.
+- El LLM debe escribir solo el problema; el dominio es siempre `data/pddl/domain.pddl`.
+
 ## Ejecuciones registradas
 
 ### Enfoque directo, ejecución final (2026-12-01, Diego)
@@ -48,7 +82,7 @@ una caída progresiva. Las 300 ejecuciones de `data/direct-eval.json` quedan com
 
 ## Integración y trabajo pendiente
 
-Nicolás trabaja en el enfoque directo con LLM. Los demás integrantes pueden repartirse el planificador clásico, el verificador independiente, el enfoque híbrido, los datos y la evaluación como prefieran. Aún faltan esas implementaciones, las instancias finales, el análisis y las figuras.
+Hechos: conjunto de instancias, verificador, enfoque directo (ejecución final) y enfoque clásico (piloto; falta la corrida completa). Faltan: corrida completa del clásico y verificación cruzada (Diego), híbrido y ablación (Andrés), Scorecard, figuras e informe (Nicolás, con secciones 2 y 5 de Diego).
 
 El verificador debe aplicar las precondiciones de cada acción y comprobar el estado final independientemente del LLM. El estado `ok` del generador directo solo confirma que se pudo extraer una lista `actions`, no que el plan sea válido. Conserven errores, tiempos y respuestas originales, incluidos los fallos, para el análisis.
 
@@ -56,4 +90,4 @@ El enfoque directo escribe un registro JSONL por instancia y semilla. `plan.acti
 
 El proyecto requiere al menos 100 instancias en cuatro niveles de dificultad, tres semillas para componentes estocásticos, barras de error en agregados, una ablación del híbrido, una taxonomía de fallos para cada enfoque y al menos cinco figuras. Consulten `../capstone.md` para todos los requisitos y el formato de entrega, incluidos los resultados en CSV. Documenten los comandos para reproducir los resultados en el README.
 
-Antes del experimento, acuerden el conjunto de instancias, la medición de tiempos y las condiciones comunes. Prueben más casos de desarrollo antes de fijar el prompt. Las ejecuciones actuales son pruebas de desarrollo, no resultados del experimento. Conserven las ejecuciones y respuestas originales y registren la ayuda sustancial de IA en `AI_LOG.md`.
+Las ejecuciones sobre `data/direct-eval.json` son pruebas de desarrollo, no resultados del experimento. Conserven las ejecuciones y respuestas originales y registren la ayuda sustancial de IA en `AI_LOG.md`.

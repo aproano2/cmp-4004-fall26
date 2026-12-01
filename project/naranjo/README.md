@@ -18,39 +18,50 @@ Cada plan es un objeto JSON con una lista `actions`. Las acciones tienen las sig
 ]
 ```
 
-## Enfoque clásico (BFS)
+## Conjunto de instancias
 
-`code/classical.py` hace una búsqueda en anchura sobre el espacio de estados (posición de cada camión y de cada paquete). Como todas las acciones cuestan un paso, devuelve un plan de longitud mínima si existe, o `unsolvable` si agotó los estados alcanzables. La garantía depende de terminar dentro de los límites de expansiones y de tiempo; si no, la fila tiene estado `limit` y no tiene plan. El BFS es determinista: `--repeats` repite la búsqueda solo para medir la variación del tiempo, y la repetición se guarda en el campo `seed` para reutilizar el verificador y el análisis del enfoque directo.
-
-```sh
-python -m unittest discover -s code -p 'test_classical.py' -v
-python code/classical.py data/direct-eval.json --output results/classical-eval-new.jsonl --repeats 3 --ground-truth data/direct-eval-optimal-new.json
-python code/evaluate_direct.py data/direct-eval.json results/classical-eval-new.jsonl results/classical-evaluated-new.jsonl
-python code/analyze_direct.py data/direct-eval.json results/classical-evaluated-new.jsonl results/classical-summary-new
-```
-
-Los archivos registrados son `results/classical-eval.jsonl`, `results/classical-evaluated.jsonl` y `results/classical-summary.{json,csv}`. `data/direct-eval-optimal.json` contiene la longitud óptima de cada instancia (ground truth). Los 300 planes del BFS son válidos según el verificador.
-
-### Variante con PDDL y pyperplan
-
-El BFS es el brazo clásico oficial. Como variante y como base del enfoque híbrido, el mismo problema se modela en PDDL y se resuelve con pyperplan 2.1 (`pip install -r requirements.txt`). El dominio está en `data/logistics-domain.pddl`. STRIPS no tiene números, por lo que la carga de cada camión se representa con objetos de nivel `n0` … `nc`, con `c` igual a la capacidad. `code/pddl.py` traduce cada instancia JSON a un problema PDDL y los planes de pyperplan de vuelta a JSON. `code/pyperplan_arm.py` ejecuta cada búsqueda en un proceso separado para poder aplicar el tiempo límite, que incluye el análisis y la instanciación (*grounding*).
-
-Se usan dos configuraciones:
-
-- `astar` con `lmcut`: LM-cut es admisible, por lo que el plan es óptimo, igual que con el BFS.
-- `gbf` con `hff`: búsqueda voraz, más rápida pero sin garantía de optimalidad.
+El conjunto oficial, compartido por los tres enfoques, es `data/instances.json`: 100 instancias, 25 por nivel, con 4 ubicaciones conectadas, 2 camiones y capacidad 2 por camión. El nivel (`level`) es el número de paquetes: 2, 4, 6 y 7. Cada instancia tiene su propia semilla, derivada de la semilla base 4004, del número de paquetes y del índice, así que el archivo se regenera byte a byte en cualquier sistema:
 
 ```sh
-python -m unittest discover -s code -p 'test_pyperplan_arm.py' -v
-python code/pyperplan_arm.py data/direct-eval.json --output results/pyperplan-astar-lmcut-new.jsonl --search astar --heuristic lmcut --repeats 3
-python code/pyperplan_arm.py data/direct-eval.json --output results/pyperplan-gbf-hff-new.jsonl --search gbf --heuristic hff --repeats 3
-python code/evaluate_direct.py data/direct-eval.json results/pyperplan-astar-lmcut-new.jsonl results/pyperplan-astar-lmcut-evaluated-new.jsonl
-python code/analyze_direct.py data/direct-eval.json results/pyperplan-astar-lmcut-evaluated-new.jsonl results/pyperplan-astar-lmcut-summary-new
+pip install -r requirements.txt
+python code/generate_instances.py --packages 2 4 6 7 --output data/instances-check.json
+# sha256 esperado: 625206858b79caaca2239bf3eae297abd8b73e972281847163881b090e054071
+python code/to_pddl.py data/instances.json data/pddl-check
 ```
 
-Repita los dos últimos comandos para `gbf-hff`. Los planes de pyperplan pasan por el mismo verificador independiente que los demás enfoques.
+La propuesta planteaba 8 paquetes en el nivel más difícil. Un piloto mostró que BFS necesitaba unos 19 millones de estados, unos 327 s y 3,6 GB por instancia, así que el último nivel se fijó en 7 paquetes antes de correr el experimento. El piloto con nuestro BFS resolvió las 25 instancias del nivel 7 en un máximo de 31,6 s (`results/pilot-bfs-7.jsonl`).
 
-En la ejecución registrada (`results/pyperplan-*.jsonl`, `*-evaluated.jsonl` y `*-summary.{json,csv}`, tiempo límite de 60 s), todos los planes devueltos son válidos. `astar-lmcut` alcanzó el tiempo límite en 16 de las 75 ejecuciones del nivel 4 (6 instancias; en `provisional-l4-19`, solo en 1 de 3 repeticiones). Los 284 planes restantes tienen la misma longitud que el BFS. `gbf-hff` resolvió las 300 ejecuciones, pero 103 planes son más largos que el óptimo.
+## Enfoque clásico oficial: BFS propio sobre PDDL
+
+El dominio está en `data/pddl/domain.pddl` y cada instancia en `data/pddl/{id}.pddl` (generados con `code/to_pddl.py`). STRIPS no tiene números, así que la carga de cada camión se representa con objetos de nivel `n0` … `nc` encadenados por `next`. pyperplan 2.1 solo lee e instancia el PDDL; la búsqueda en anchura está implementada en `code/classical_pddl.py`. Los estados se codifican como enteros de bits y la meta se comprueba al generar cada estado.
+
+**Garantía.** Con costo unitario y un espacio de estados finito, si BFS termina dentro del límite de tiempo devuelve un plan con el menor número de acciones. Si agota los estados alcanzables, la instancia no tiene plan (`no_plan`). Si alcanza el límite (`timeout`), no se garantiza nada. La garantía es respecto al modelo PDDL, por eso todo plan pasa por el verificador independiente.
+
+```sh
+python -m unittest discover -s code -p 'test*.py' -v
+python code/classical_pddl.py data/instances.json --output results/classical-pddl-new.jsonl
+python code/evaluate_direct.py data/instances.json results/classical-pddl-new.jsonl results/classical-pddl-evaluated-new.jsonl
+python code/analyze_direct.py data/instances.json results/classical-pddl-evaluated-new.jsonl results/classical-pddl-summary-new
+python code/export_jsonl_csv.py results/classical-pddl-evaluated-new.jsonl results/classical-pddl-new.csv
+python code/reference_plans.py data/instances.json results/classical-pddl-evaluated-new.jsonl data/reference_plans-new.json
+```
+
+Por defecto usa las semillas 1, 2 y 3 y un límite de 120 s por instancia, que incluye la instanciación. BFS es determinista: las semillas solo miden la variación del tiempo. `data/reference_plans.json` guarda el largo óptimo de cada instancia, que es el ground truth para medir la calidad de los planes del LLM y del híbrido.
+
+La función `solve(domain_file, problem_file, time_limit)` de `code/classical_pddl.py` lee, instancia y resuelve un problema PDDL, y devuelve `status` (`ok`, `no_plan`, `timeout` o `error` si el PDDL no se puede leer), `plan` en el formato compartido, `plan_length` y estadísticas. El enfoque híbrido la usa para resolver el PDDL que escribe el LLM.
+
+### Verificación cruzada de los óptimos
+
+`code/classical.py` es un BFS independiente que trabaja directo sobre el JSON, sin PDDL. Se usa solo para confirmar los largos óptimos:
+
+```sh
+python code/classical.py data/instances.json --output results/crosscheck-bfs-json.jsonl --repeats 1 --time-limit 120 --max-expansions 20000000 --ground-truth results/crosscheck-bfs-json-optimal.json
+python code/crosscheck_optimal.py data/reference_plans.json results/crosscheck-bfs-json-optimal.json results/crosscheck-optimal.json
+```
+
+### Pruebas de desarrollo del enfoque clásico (no oficiales)
+
+Durante el desarrollo se corrieron, sobre el conjunto provisional `data/direct-eval.json`, el BFS sobre JSON (`results/classical-eval*.jsonl`, `results/classical-summary.*`) y dos buscadores de pyperplan con un dominio equivalente (`data/logistics-domain.pddl`, `code/pddl.py`, `code/pyperplan_arm.py`): A* con LM-cut alcanzó el límite de 60 s en 16 de 75 ejecuciones del nivel 4 y coincidió con el óptimo en las demás, y la búsqueda voraz con hFF resolvió las 300 ejecuciones, pero 103 planes fueron más largos que el óptimo (`results/pyperplan-*`). No forman parte del experimento y no se repitieron sobre el conjunto oficial.
 
 ## Enfoque directo con LLM
 
