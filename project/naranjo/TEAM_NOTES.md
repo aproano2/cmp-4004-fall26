@@ -6,6 +6,21 @@ El formato de instancias y acciones está documentado en `README.md` y ejemplifi
 
 Las rutas son bidireccionales, cada acción cuesta un paso, la capacidad es por camión y las descargas intermedias están permitidas. La segunda versión del prompt directo pidió descargar únicamente en el destino. La versión actual eliminó esa restricción adicional.
 
+
+## Conjunto de instancias
+
+El conjunto oficial es `data/instances.json`, generado con
+`python3 code/generate_instances.py --packages 2 4 6 7`
+(sha256 `625206858b79caaca2239bf3eae297abd8b73e972281847163881b090e054071`).
+Son 4 ubicaciones conectadas, 2 camiones, capacidad 2 por camión y 25 instancias por nivel.
+El campo `level` es el número de paquetes. Cada instancia tiene su propia semilla,
+así que cambiar un nivel no altera los demás. No se debe regenerar ni editar a mano.
+
+Los niveles 2, 4 y 6 son definitivos. El nivel 7 depende del piloto con nuestro BFS:
+si no se puede resolver dentro del límite de tiempo, se reemplaza y se justifica el
+cambio en el informe. `data/direct-eval.json` y sus 300 ejecuciones quedan como
+piloto del prompt, no como resultados del experimento.
+
 ## Integración y trabajo pendiente
 
 Nicolás trabaja en el enfoque directo con LLM. Los demás integrantes pueden repartirse el planificador clásico, el verificador independiente, el enfoque híbrido, los datos y la evaluación como prefieran. Aún faltan esas implementaciones, las instancias finales, el análisis y las figuras.
