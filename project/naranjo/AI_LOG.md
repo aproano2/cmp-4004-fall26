@@ -11,3 +11,32 @@
 **What I did with it:** Review the plan to make sure it aligns with the project ideals, look at the structure to make sure its correct, verify the functionality of the code and the results to verify they make sense.
 
 **Did I understand it?** Yes, i understood the scope of the project and its design. I also verified the code looked correct and worked properly.
+
+
+## Classical arm: breadth-first search
+
+**Author:** Andres Vega
+
+**Tool:** Claude Code (Claude Opus 5.5) in VS Code
+
+**What I asked:** Implement the recommended classical arm.
+
+**What I got:** `code/classical.py` (BFS over truck and package positions, with expansion and time limits, output in the same JSONL format as the direct arm), `code/test_classical.py` (6 tests, including a brute-force optimality check on a small instance), `data/direct-eval-optimal.json` (optimal plan length per instance), and results in `results/classical-*`. The AI initially wrote a wrong expected optimum (9) in one test; the correct value is 8, and the test was fixed before running.
+
+**What I did with it:** Ran all unit tests (29 passing), ran BFS on the 100 provisional instances with 3 timing repeats, checked all 300 plans with the team's independent verifier (all valid), and compared the 8 valid LLM plans against the optimum (6 optimal, 2 one step longer). Added the reproduction commands to `README.md`.
+
+**Did I understand it?** Yes, I understand how BFS can help to solve this problem also with the limitations of the algorithm.
+
+## Classical variant: PDDL + pyperplan
+
+**Author:** Andres Vega
+
+**Tool:** Claude Code (Claude Opus 5.5) in VS Code
+
+**What I asked:** Also implement PDDL + pyperplan in the classical arm.
+
+**What I got:** `data/logistics-domain.pddl` (capacity encoded with level objects because STRIPS has no numbers), `code/pddl.py` (JSON → PDDL problem and pyperplan plan → JSON), `code/pyperplan_arm.py` (runs each search in a separate process with a time limit and records expansions and timing), `code/test_pyperplan_arm.py` (6 tests, including A* + LM-cut matching the BFS optimum), and `requirements.txt` pinning `pyperplan==2.1`. The AI also fixed a possible deadlock (reading the result queue before joining the process).
+
+**What I did with it:** Installed pyperplan 2.1, ran A* + LM-cut and greedy best-first + hFF on the 100 instances with 3 repeats, and checked every plan with the independent verifier. A* + LM-cut matched the BFS length on all 284 runs it finished but hit the 60 s limit on 16 level-4 runs; greedy + hFF solved all 300 runs, but 103 plans were longer than optimal. Added the commands and results to `README.md`.
+
+**Did I understand it?** Yes, I understand how can PDDL + pyperplan fits in this part to solve in a classical way the problem.
