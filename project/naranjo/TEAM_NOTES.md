@@ -21,6 +21,22 @@ si no se puede resolver dentro del límite de tiempo, se reemplaza y se justific
 cambio en el informe. `data/direct-eval.json` y sus 300 ejecuciones quedan como
 piloto del prompt, no como resultados del experimento.
 
+## Ejecuciones registradas
+
+### Enfoque directo, ejecución final (2026-12-01, Diego)
+
+- Instancias: `data/instances.json` (sha256 6252…4071), 100 instancias × semillas 1, 2, 3 = 300 llamadas.
+- Modelo: `qwen2.5:3b`, ID `357c53fb659c` (comprobado con `ollama list`), prompt v3 sin cambios.
+- Parámetros: temperatura 0.2, `--num-predict 1500`, `--timeout 120`, sin `--bypass-cache`
+  (las respuestas quedan en `.llm_cache/` y se pueden reproducir sin Ollama).
+- Equipo: Windows, CPU AMD Ryzen 9 270 w/ Radeon 780M Graphics, 16 GB de RAM, Python 3.12 (`.venv312`).
+- Estado de generación: 298 `ok`, 2 `truncated` (p6-13, p7-12), 0 `error`.
+- Resultado del verificador: 1/300 planes válidos (p2, semilla 2). En los niveles 4, 6 y 7: 0/25 en cada semilla.
+- Archivos: `results/direct-final.jsonl`, `-evaluated.jsonl`, `-summary.json/.csv`, `-validity.svg`.
+
+Con 2 camiones el modelo queda en el piso desde el nivel más fácil, así que no se observa
+una caída progresiva. Las 300 ejecuciones de `data/direct-eval.json` quedan como piloto del prompt.
+
 ## Integración y trabajo pendiente
 
 Nicolás trabaja en el enfoque directo con LLM. Los demás integrantes pueden repartirse el planificador clásico, el verificador independiente, el enfoque híbrido, los datos y la evaluación como prefieran. Aún faltan esas implementaciones, las instancias finales, el análisis y las figuras.
