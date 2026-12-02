@@ -28,6 +28,19 @@ Continuous bounds are [-5.12, 5.12] for Rastrigin and [-5, 10] for Rosenbrock. T
 
 All values live in `code/config.py`.
 
-## Still needed
+## Hyperparameter study and LLM arm (option B: LLM as SA tuner)
 
-The current code supports individual runs, not the full study. Agree on the budget, settings and TSP instances. Run at least 10 seeds per configuration, add the problem-specific baselines, aggregate results, create plots and the hyperparameter study, and implement the LLM experiment. Do not treat the smoke tests as experimental results. See `REPORT.md` for the remaining report sections and `AI_LOG.md` for the required disclosure and student reflection.
+Needs [Ollama](https://ollama.com) serving `qwen2.5:3b` (`ollama pull qwen2.5:3b`). The cached client in `aicourse/` is the course harness from homework 1; every model response is stored in `.llm_cache/`, so a rerun with a full cache needs no model at all.
+
+```sh
+python code/sa_tuning.py        # SA grid: 7 T0 x 6 steps x 5 tuning seeds -> results/hparam_sa_runs.csv   (~1 min)
+python code/llm_tuner.py        # LLM vs random vs grid tuner, 12 configs each -> results/tuning_*.csv     (~15 min)
+python code/tuning_report.py    # results/tuning_summary.md, fig/hparam_heatmap_sa.png, tuning_curves.png, llm_proposals.png
+```
+
+`python code/llm_tuner.py --backend echo --out results_echo` exercises the plumbing without a model (every answer fails to parse and falls back to random; never report it).
+
+- **Problems:** Rastrigin 10D, Rosenbrock 10D, TSP 30 cities, at the main-study budget.
+- **Search space:** initial temperature T0 in [1e-3, 1e3] and step in [1e-3, 0.5] (fraction of the range), both log scale.
+- **Equal budget:** every tuner evaluates exactly 12 configurations, each scored by the median of 5 SA runs on the tuning seeds 100-104 (TSP: tuning instances 2000-2004). The LLM also spends tokens and wall-clock, which `results/tuning_llm_calls.csv` logs per call.
+- **Test:** each tuner's chosen configuration is re-run on the reported seeds 0-9 (TSP: instances 1000-1009), as in the main comparison.

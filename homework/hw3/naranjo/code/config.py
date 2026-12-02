@@ -22,3 +22,21 @@ def budget_for(size):
 
 def log_every(budget):
     return max(1, budget // LOG_POINTS)
+
+# --- SA hyperparameter study and LLM-tuner arm (Part 2 study + Part 3, option B) ---
+# Tuning never touches the reported seeds/instances: it uses TUNING_SEEDS and its
+# own TSP instances; the chosen configuration is then re-run on SEEDS (and
+# TSP_INSTANCE_SEEDS), the same runs as the main comparison.
+TUNING_PROBLEMS = (("rastrigin", 10), ("rosenbrock", 10), ("tsp", 30))
+TUNING_TSP_INSTANCE_SEEDS = range(2000, 2005)       # paired with TUNING_SEEDS
+
+SA_TEMPERATURE_RANGE = (1e-3, 1e3)                  # initial temperature T0
+SA_STEP_RANGE = (1e-3, 0.5)                         # Gaussian sigma / variable range
+HPARAM_TEMPERATURES = (1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0)
+HPARAM_STEPS = (0.001, 0.003, 0.01, 0.03, 0.1, 0.3)
+
+TUNER_CONFIGS = 12                # configurations each tuner may evaluate
+TUNER_GRID_SHAPE = (4, 3)         # temperature x step, cell-centred in log space
+TUNER_REPEATS = 5                 # independent runs of the stochastic tuners
+LLM_MODEL = "qwen2.5:3b"
+LLM_TEMPERATURE = 0.7             # > 0 so the 5 repeats differ; seed = repeat
