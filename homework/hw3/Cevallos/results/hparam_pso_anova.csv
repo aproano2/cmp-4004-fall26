@@ -1,0 +1,17 @@
+problem,term,eta_sq
+rastrigin,w,0.1812355618525883
+rastrigin,c,0.09251295336140095
+rastrigin,swarm,0.012642389418363603
+rastrigin,w x c,0.26761149725695343
+rastrigin,w x swarm,0.015912923083539587
+rastrigin,c x swarm,0.018299201935731996
+rastrigin,w x c x swarm,0.08628632364189023
+rastrigin,seed (residual),0.32549914944953195
+rosenbrock,w,0.2536741757014536
+rosenbrock,c,0.06510611613467421
+rosenbrock,swarm,0.025433325827740737
+rosenbrock,w x c,0.3442427724397858
+rosenbrock,w x swarm,0.019950294142654895
+rosenbrock,c x swarm,0.038165621902667486
+rosenbrock,w x c x swarm,0.04005675151203351
+rosenbrock,seed (residual),0.21337094233898957
