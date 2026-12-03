@@ -79,10 +79,22 @@ una caída progresiva. Las 300 ejecuciones de `data/direct-eval.json` quedan com
 - Equipo: el mismo de la ejecución del enfoque directo (Ryzen 9 270, 16 GB).
 - Decisión: el nivel 7 se mantiene; el conjunto de instancias queda cerrado.
 
+### Enfoque clásico, ejecución final (2026-12-02, Diego)
+
+- Comando: `python code/classical_pddl.py data/instances.json --output results/classical-pddl.jsonl`
+  (semillas 1, 2, 3; límite 120 s por instancia, incluida la instanciación).
+- Resultado: 300/300 `ok` y 300/300 válidos según `evaluate_direct.py`.
+- Escalado (mediana por instancia): 2 paq. < 0,01 s; 4 paq. 0,05 s; 6 paq. 2,5 s; 7 paq. 21,2 s.
+  Corrida más lenta: p7-09, 29,8 s. Variación del tiempo entre semillas: CV mediano 2,7 %.
+  Estados expandidos idénticos entre semillas (BFS determinista).
+- Verificación cruzada con el BFS sobre JSON (`code/classical.py`): 100/100 instancias con el
+  mismo largo óptimo (`results/crosscheck-optimal.json`).
+- Ground truth: `data/reference_plans.json`. Tabla de escalado: `results/classical-pddl-scaling.*`.
+- Equipo: el mismo de las ejecuciones anteriores (Ryzen 9 270, 16 GB).s
 
 ## Integración y trabajo pendiente
 
-Hechos: conjunto de instancias, verificador, enfoque directo (ejecución final) y enfoque clásico (piloto; falta la corrida completa). Faltan: corrida completa del clásico y verificación cruzada (Diego), híbrido y ablación (Andrés), Scorecard, figuras e informe (Nicolás, con secciones 2 y 5 de Diego).
+Hechos: conjunto de instancias, verificador, enfoque directo (ejecución final) y enfoque clásico (ejecución final y verificación cruzada). Faltan: híbrido y ablación (Andrés), Scorecard, figuras e informe (Nicolás, con secciones 2 y 5 de Diego).
 
 El verificador debe aplicar las precondiciones de cada acción y comprobar el estado final independientemente del LLM. El estado `ok` del generador directo solo confirma que se pudo extraer una lista `actions`, no que el plan sea válido. Conserven errores, tiempos y respuestas originales, incluidos los fallos, para el análisis.
 

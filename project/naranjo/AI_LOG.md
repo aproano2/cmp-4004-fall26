@@ -58,8 +58,21 @@ was too slow (about 327 s and 3.6 GB per instance), so level 8 became 7.
 The AI reported a cross-check: plans from the PDDL model matched the optimal length of an
 independent BFS over JSON on 53 instances, and removing the capacity constraint broke 21/25.
 
+Later, the AI also wrote `code/crosscheck_optimal.py`, `code/export_jsonl_csv.py` and
+`code/classical_scaling.py` (with tests), and updated the classical sections of `README.md`
+and `TEAM_NOTES.md` after the team decision.
+
 **What I did with it:** Ran all tests on my machine (including the real-pyperplan tests),
 regenerated `data/instances.json` and confirmed the same sha256 as the AI's run, ran the final
 direct-LLM run (300 calls) and the level-7 BFS pilot (25/25 within 120 s).
 
-**Did I understand it?** Yes, I understand how the instance generator ensures reproducibility, how PDDL represents the logistics problem and its constraints, and how BFS finds optimal plans when the search completes. I also understand why increasing the number of packages makes the search more computationally expensive and why the pilot results justified reducing the maximum difficulty from eight to seven packages. Finally, I understand how our BFS can be reused in the hybrid approach.
+Then I ran the full classical experiment (300/300 valid), the cross-check against the JSON BFS
+(100/100 matching optimal lengths) and the scaling table.
+
+**Did I understand it?** Yes, I also understand that our BFS over PDDL and Andrés's BFS over JSON are independent
+implementations, so matching optimal lengths on all 100 instances supports that the PDDL model
+is correct, including the capacity constraint. Since BFS is deterministic, the expanded states
+and plans are identical across seeds and only the time varies. The optimality guarantee only
+holds for the PDDL model, so every plan is still checked by the independent verifier.
+
+

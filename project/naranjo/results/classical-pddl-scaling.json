@@ -1,0 +1,147 @@
+{
+  "levels": [
+    {
+      "level": 2,
+      "instances": 25,
+      "seeds_per_instance": [
+        3
+      ],
+      "elapsed_seconds": {
+        "median": 0.0030467333272099495,
+        "p95": 0.0033873600264390305,
+        "min": 0.0024317333785196147,
+        "max": 0.01751023344695568,
+        "mean": 0.003564800036450227,
+        "mean_ci95_low": 0.0029166150583575167,
+        "mean_ci95_high": 0.0047668008240871135
+      },
+      "expanded": {
+        "median": 187.0,
+        "p95": 292.8,
+        "min": 90.0,
+        "max": 294.0,
+        "mean": 181.6,
+        "mean_ci95_low": 153.599,
+        "mean_ci95_high": 209.92099999999996
+      },
+      "plan_length": {
+        "median": 7.0,
+        "p95": 8.0,
+        "min": 5.0,
+        "max": 8.0,
+        "mean": 6.72,
+        "mean_ci95_low": 6.36,
+        "mean_ci95_high": 7.08
+      }
+    },
+    {
+      "level": 4,
+      "instances": 25,
+      "seeds_per_instance": [
+        3
+      ],
+      "elapsed_seconds": {
+        "median": 0.050971366775532566,
+        "p95": 0.06440159324556588,
+        "min": 0.02646913332864642,
+        "max": 0.06763439998030663,
+        "mean": 0.050704057340820625,
+        "mean_ci95_low": 0.04653683404484764,
+        "mean_ci95_high": 0.05458426680928096
+      },
+      "expanded": {
+        "median": 13351.0,
+        "p95": 16725.0,
+        "min": 6137.0,
+        "max": 17005.0,
+        "mean": 12770.84,
+        "mean_ci95_low": 11654.352,
+        "mean_ci95_high": 13816.522
+      },
+      "plan_length": {
+        "median": 13.0,
+        "p95": 14.0,
+        "min": 11.0,
+        "max": 19.0,
+        "mean": 13.2,
+        "mean_ci95_low": 12.72,
+        "mean_ci95_high": 13.84
+      }
+    },
+    {
+      "level": 6,
+      "instances": 25,
+      "seeds_per_instance": [
+        3
+      ],
+      "elapsed_seconds": {
+        "median": 2.499618733456979,
+        "p95": 3.113576626622428,
+        "min": 1.5273389665720363,
+        "max": 3.1639791334358356,
+        "mean": 2.488543355986476,
+        "mean_ci95_low": 2.306761162951123,
+        "mean_ci95_high": 2.662575010808961
+      },
+      "expanded": {
+        "median": 503839.0,
+        "p95": 594058.8,
+        "min": 331931.0,
+        "max": 609240.0,
+        "mean": 505034.04,
+        "mean_ci95_low": 474140.49100000004,
+        "mean_ci95_high": 534405.985
+      },
+      "plan_length": {
+        "median": 18.0,
+        "p95": 20.0,
+        "min": 16.0,
+        "max": 20.0,
+        "mean": 18.0,
+        "mean_ci95_low": 17.52,
+        "mean_ci95_high": 18.48
+      }
+    },
+    {
+      "level": 7,
+      "instances": 25,
+      "seeds_per_instance": [
+        3
+      ],
+      "elapsed_seconds": {
+        "median": 21.23751173339163,
+        "p95": 23.729719046658527,
+        "min": 15.262429466471076,
+        "max": 24.263286499927442,
+        "mean": 20.57517751865089,
+        "mean_ci95_low": 19.5964100452542,
+        "mean_ci95_high": 21.481361731055966
+      },
+      "expanded": {
+        "median": 3217178.0,
+        "p95": 3474606.0,
+        "min": 2338126.0,
+        "max": 3608966.0,
+        "mean": 3179589.2,
+        "mean_ci95_low": 3060233.853,
+        "mean_ci95_high": 3282255.505
+      },
+      "plan_length": {
+        "median": 21.0,
+        "p95": 24.0,
+        "min": 19.0,
+        "max": 25.0,
+        "mean": 21.04,
+        "mean_ci95_low": 20.48,
+        "mean_ci95_high": 21.68
+      }
+    }
+  ],
+  "slowest_run": {
+    "instance_id": "p7-09",
+    "seed": 1,
+    "elapsed_seconds": 29.75142570026219
+  },
+  "time_cv_between_seeds_median": 0.05262946869315092,
+  "note": "Estad\u00edsticos sobre instancias; el tiempo de cada instancia es la media de sus semillas. IC del 95 % por bootstrap de la media (10 000 remuestreos)."
+}
