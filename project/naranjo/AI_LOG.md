@@ -2,6 +2,8 @@
 
 ## Project plan and initial implementation
 
+**Author:** Nicolás Naranjo
+
 **Tool:** Autolith with GPT 6.1 terra
 
 **What I asked:** Read the capstone instructions, proposal, course resources, and homework examples. Plan the project, then start the project skeleton and direct LLM approach.
@@ -76,3 +78,16 @@ and plans are identical across seeds and only the time varies. The optimality gu
 holds for the PDDL model, so every plan is still checked by the independent verifier.
 
 
+## Integration of official results
+
+**Author:** Nicolás Naranjo
+
+**Tool:** Autolith with GPT 6.1 terra
+
+**Request:** Prepare the comparison, figures, documentation and presentation using the completed official direct and classical runs, leaving the hybrid and ablation for later.
+
+**What I got:** AI-assisted analysis and documentation of the existing results, including the distinction between the official dataset and the earlier pilot. The generated analysis and documentation are subject to team review.
+
+**What I did with it:** Check that the information and figures created where correct. Finally, made some changes to make sure the wording on the documentation that was created was correct.
+
+**Did I understand it?** Yes. It just helped me save time, but i confirmed manually that the information created was correct.

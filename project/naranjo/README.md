@@ -1,6 +1,6 @@
 # Planificación logística
 
-Proyecto final de CMP 4004: comparación entre búsqueda en anchura, planificación directa con un LLM y traducción de lenguaje natural a PDDL mediante un LLM seguida de búsqueda. El proyecto está en desarrollo. La evaluación del método directo es provisional.
+Proyecto final de CMP 4004: comparación entre búsqueda en anchura, planificación directa con un LLM y traducción de lenguaje natural a PDDL mediante un LLM seguida de búsqueda. El conjunto oficial y las evaluaciones directa y clásica están completos; el híbrido y su ablación están pendientes.
 
 ## Formato compartido de las instancias
 
@@ -11,16 +11,16 @@ Los paquetes empiezan en sus lugares de origen, fuera de los camiones. Un plan e
 Cada plan es un objeto JSON con una lista `actions`. Las acciones tienen las siguientes formas:
 
 ```json
-[
+{"actions": [
   {"action": "load", "truck": "t1", "package": "p1", "location": "a"},
   {"action": "drive", "truck": "t1", "from": "a", "to": "b"},
   {"action": "unload", "truck": "t1", "package": "p1", "location": "b"}
-]
+]}
 ```
 
 ## Conjunto de instancias
 
-El conjunto oficial, compartido por los tres enfoques, es `data/instances.json`: 100 instancias, 25 por nivel, con 4 ubicaciones conectadas, 2 camiones y capacidad 2 por camión. El nivel (`level`) es el número de paquetes: 2, 4, 6 y 7. Cada instancia tiene su propia semilla, derivada de la semilla base 4004, del número de paquetes y del índice, así que el archivo se regenera byte a byte en cualquier sistema:
+El conjunto oficial, compartido por los tres enfoques, es `data/instances.json`: 100 instancias, 25 por nivel, con 4 ubicaciones conectadas, 2 camiones y capacidad 2 por camión. El nivel (`level`) es el número de paquetes: 2, 4, 6 y 7. Cada instancia tiene su propia semilla, derivada de la semilla base 4004, del número de paquetes y del índice. La regeneración se comprobó con Python 3.12; verifique el hash, ya que el comportamiento del generador aleatorio puede variar entre versiones de Python:
 
 ```sh
 pip install -r requirements.txt
@@ -80,6 +80,31 @@ Elija un nombre de salida nuevo para cada ejecución. Use `--resume` con los arg
 
 El estado `ok` solo indica que la respuesta contiene una lista `actions`; `truncated` indica que se alcanzó el límite de salida. El verificador independiente comprueba las precondiciones y la meta. El tiempo límite corresponde al socket HTTP y no garantiza un límite de tiempo total.
 
+### Evaluación oficial del enfoque directo
+
+La ejecución oficial utiliza `data/instances.json`, las semillas 1, 2 y 3, `qwen2.5:3b`, temperatura 0.2 y un límite de 1500 tokens de salida. El identificador de modelo registrado fue `357c53fb659c`. El verificador aceptó 1 de 300 planes; `ok` en la generación no implica validez. La ejecución clásica oficial produjo 300 de 300 planes válidos; sus longitudes óptimas se cotejaron para las 100 instancias mediante el BFS independiente sobre JSON.
+
+Para repetir la generación se necesita Ollama con el modelo indicado. Compruebe su identificador y use archivos nuevos para conservar la ejecución original:
+
+```sh
+ollama list
+python code/direct.py data/instances.json --output results/direct-final-new.jsonl --seeds 1 2 3 --model-revision ID_DEL_MODELO --temperature 0.2 --num-predict 1500 --timeout 120 --bypass-cache
+python code/export_direct_csv.py results/direct-final-new.jsonl results/direct-final-new.csv
+python code/evaluate_direct.py data/instances.json results/direct-final-new.jsonl results/direct-final-evaluated-new.jsonl
+python code/analyze_direct.py data/instances.json results/direct-final-evaluated-new.jsonl results/direct-final-summary-new
+```
+
+Los registros originales están en `results/direct-final.jsonl`, `results/direct-final.csv`, `results/direct-final-evaluated.jsonl` y `results/direct-final-summary.json`/`.csv`. El comando anterior solicita respuestas nuevas, sin usar la caché. Las respuestas y los tiempos pueden diferir de los originales. La comparación completa espera el híbrido y su ablación.
+
+### Comparación y figuras oficiales
+
+El Scorecard parcial está en `results/official-comparison-v2/scorecard.csv` y `.json`. Las figuras finales de los dos enfoques están en `fig/01-validity.png` a `fig/05-plan-length.png`. Para regenerarlos sin ejecutar los solvers, con el entorno Nix del proyecto:
+
+```sh
+nix develop --command python code/compare_official.py --output results/comparacion-nueva --figures fig/comparacion-nueva
+```
+
+Use nombres de directorios nuevos. El script comprueba las instancias y los registros originales, y guarda las figuras en el directorio indicado. Para una entrega, copie los PNG a `fig/` con nombres que no sobrescriban los existentes. Los intervalos de validez son bootstrap del 95 % sobre instancias, después de promediar las semillas de cada instancia. Un intervalo de anchura cero cuando todas las observaciones son iguales no implica certeza. Los tiempos de generación directa y de ejecución clásica miden trabajos distintos; las longitudes de planes se comparan solo entre planes válidos, de los cuales hay uno en el enfoque directo.
 ### Evaluación provisional del enfoque directo
 
 El archivo `data/direct-eval.json` contiene 100 instancias generadas con semilla 4004, 25 por cada nivel. Los niveles usan de 3 a 6 ubicaciones y de 1 a 4 paquetes. Para generar planes nuevos con las mismas opciones, ejecute:
@@ -96,7 +121,7 @@ Las llamadas se hacen secuencialmente. El conjunto es provisional y los resultad
 
 El análisis produce JSON y CSV por nivel y semilla, con intervalos de Wilson del 95 % calculados sobre las instancias. Consulte `code/DIRECT_ANALYSIS.md` para los denominadores y las limitaciones. El verificador conserva las respuestas originales y registra el primer fallo de cada plan.
 
-La ejecución provisional registrada produjo 8 planes válidos en 300 ejecuciones sobre 100 instancias repetidas con tres semillas. Los resultados y sus límites se describen en `REPORT.md`. Los archivos originales están en `results/direct-eval.jsonl`, `results/direct-eval.csv`, `results/direct-evaluated.jsonl`, `results/direct-summary.json`, `results/direct-summary.csv` y `results/direct-validity.svg`.
+La ejecución provisional produjo 8 planes válidos en 300 ejecuciones sobre 100 instancias repetidas con tres semillas. Estos datos no son los resultados oficiales. Los archivos originales están en `results/direct-eval.jsonl`, `results/direct-eval.csv`, `results/direct-evaluated.jsonl`, `results/direct-summary.json`, `results/direct-summary.csv` y `results/direct-validity.svg`.
 ### Pruebas de prompts durante el desarrollo
 
 Se probaron dos prompts con `data/example.json`, semilla 1, temperatura 0 y un límite de salida de 700 tokens. La primera respuesta desplazó un camión antes de cargar su paquete, por lo que fue inválida. El segundo prompt añadió una indicación para seguir el estado de cada camión y su carga, y cargar antes de circular. Su respuesta de seis acciones es válida según una revisión manual de este ejemplo. El segundo prompt también pide descargar solo en los destinos, aunque el dominio permite descargas intermedias. Las solicitudes y respuestas se guardaron en `results/direct-example.jsonl` y `results/direct-example-v2.jsonl`. Estas son observaciones de desarrollo, no resultados del experimento.
