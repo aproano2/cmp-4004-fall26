@@ -1,0 +1,20 @@
+problem,size,best_metaheuristic,vs,median_best,median_vs,best_wins,p_mann_whitney
+rastrigin,2,ABC,RS,0,0.4935,True,7.34773e-09
+rastrigin,2,ABC,HC-restarts,0,2.59348e-13,True,7.3072e-09
+rastrigin,2,SA,RS (pierde o empata),0.994959,0.4935,False,0.014912
+rastrigin,10,ABC,RS,0,61.9313,True,7.34773e-09
+rastrigin,10,ABC,HC-restarts,0,16.4168,True,7.34773e-09
+rastrigin,30,ABC,RS,5.68434e-14,315.348,True,1.03568e-08
+rastrigin,30,ABC,HC-restarts,5.68434e-14,120.887,True,1.03568e-08
+rosenbrock,2,PSO,RS,1.1646e-14,0.0499392,True,6.30185e-08
+rosenbrock,2,PSO,HC-restarts,1.1646e-14,4.80078e-05,True,6.30185e-08
+rosenbrock,10,ABC,RS,0.0266835,5898.91,True,6.30185e-08
+rosenbrock,10,ABC,HC-restarts,0.0266835,0.0119973,False,0.828675
+rosenbrock,30,ABC,RS,0.00985739,337110,True,6.30185e-08
+rosenbrock,30,ABC,HC-restarts,0.00985739,5.11462,True,8.51233e-08
+tsp,20,ABC,RS,375.037,700.34,True,1.79246e-08
+tsp,20,ABC,NN+2opt,375.037,375.037,False,0.0753633
+tsp,30,ACO,RS,501.579,1084.14,True,5.42276e-08
+tsp,30,ACO,NN+2opt,501.579,501.467,False,0.0117739
+tsp,50,ACO,RS,593.784,1745.78,True,6.29292e-08
+tsp,50,ACO,NN+2opt,593.784,602.613,True,1.10994e-06
