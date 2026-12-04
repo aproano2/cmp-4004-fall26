@@ -1,5 +1,8 @@
 # Homework 3: Optimization Duel
 
+**CMP-4004 · Inteligencia Artificial · USFQ**
+**Equipo:** Diego Changotasig, Nicolas Naranjo y Andrés Vega.
+
 ## Setup and methods
 
 **Problems and instances.** Rastrigin and Rosenbrock were minimized at dimensions D = 2, 10 and 30, with domains [-5.12, 5.12]^D and [-5, 10]^D, respectively. Both have a known global minimum of zero. The Traveling Salesman Problem (TSP) minimizes the length of a closed tour visiting each city once. We generated ten instances per size, with cities uniformly distributed in the unit square (`instance_seed` 1000–1009). We added 100 cities to the required sizes (20, 30 and 50) to meet the Duel Scorecard's four-size requirement for TSP.
