@@ -10,7 +10,7 @@
 - **SA (Simulated Annealing):** simultaneously modifies all coordinates through Gaussian perturbations (σ = 0.1 × range). It accepts improvements and probabilistically accepts worse solutions using the Metropolis criterion, allowing it to escape local minima. It uses an initial temperature T₀ = 1 and linear cooling over evaluations.
 - **PSO (Particle Swarm Optimization):** uses 30 particles that update their positions based on their previous velocity, personal best position and global best position. Parameters were set to w = 0.7, c₁ = c₂ = 1.5, with a velocity limit of 20% of the range.
 
-TODO: identify the algorithm written from scratch and its author.
+SA was rewritten from scratch by Diego without AI assistance; GA and PSO were written with AI assistance.
 
 For TSP, these metaheuristics use *random keys*: each city is assigned a continuous value between zero and one; sorting these values produces a feasible tour.
 

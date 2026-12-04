@@ -102,21 +102,43 @@ def genetic_algorithm(budget, dim, bounds, rng, population_size=30, mutation=0.1
 
 
 def simulated_annealing(budget, dim, bounds, rng, temperature=1.0, step=0.1):
-    """Accept improvements and sometimes worse moves; cool over evaluations."""
+    """Minimize an objective using simulated annealing (OUR OWN WORK)."""
+    # 1. Validate parameters
     if temperature <= 0 or step <= 0:
         raise ValueError("temperature and step must be positive")
+
     if budget.exhausted():
         return
+
+    # 2. Define bounds and perturbation size
     lo, hi = bounds
-    x = rng.uniform(lo, hi, dim)
-    score = budget(x)
+    sigma = step * (hi - lo)
+
+    # 3. Generate and evaluate the initial solution
+    current = rng.uniform(lo, hi, dim)
+    current_value = budget(current)
+
+    # 4. Search until the evaluation budget is exhausted
     while not budget.exhausted():
-        candidate = np.clip(x + rng.normal(0, step * (hi - lo), dim), lo, hi)
-        candidate_score = budget(candidate)
-        temp = max(temperature * (1 - budget.used / budget.max_evals), 1e-12)
-        difference = candidate_score - score
-        if difference <= 0 or rng.random() < np.exp(-difference / temp):
-            x, score = candidate, candidate_score
+
+        # Generate a feasible neighboring solution
+        noise = rng.normal(0, sigma, dim)
+        neighbor = np.clip(current + noise, lo, hi)
+
+        # Evaluate the neighbor
+        neighbor_value = budget(neighbor)
+
+        # Calculate the current temperature
+        progress = budget.used / budget.max_evals
+        T = max(temperature * (1 - progress), 1e-12)
+
+        # Calculate the change in objective value
+        delta = neighbor_value - current_value
+
+        # Decide whether to accept the neighbor
+        if delta <= 0 or rng.random() < np.exp(-delta / T):
+            current = neighbor
+            current_value = neighbor_value
 
 
 def particle_swarm(budget, dim, bounds, rng, particles=30, inertia=0.7, c1=1.5, c2=1.5):

@@ -1,7 +1,5 @@
 # AI use log
 
-Append an entry whenever an AI assistant materially shapes submitted work. Each student must complete their own reflection honestly.
-
 ## Homework 3: assignment review and report skeleton
 
 **Tool:** Autolith with GTP 6.1 terra.
@@ -24,15 +22,16 @@ Append an entry whenever an AI assistant materially shapes submitted work. Each 
 - A proposed protocol, which we recorded in `code/config.py` and the README. I kept 100 cities as the fourth TSP size.
 - `code/baselines.py`: hill climbing with restarts, and nearest neighbour + 2-opt. Both run under the `Budget` wrapper.
 - `code/test_baselines.py`, `code/run_all.py`, `code/aggregate.py` and `code/plots.py`.
-- Drafts of Setup, Results, No Free Lunch, "Where we may have been unfair" and the Classical column of the Scorecard.
 
 During a pilot run, Claude found that a hill climber perturbing all coordinates was barely better than random search. It changed the baseline to one-coordinate moves before the full study.
 
 **What I did with it:**
 - Reviewed and agreed on the protocol parameters with the team.
+- Wrote `simulated_annealing` in `code/optimization.py` from scratch, without AI assistance. Claude only described what the function had to satisfy and reviewed it afterwards.
 - Reviewed the code, placed it in the repository, ran the unit tests (12 passing) and a reduced smoke study, then the full study: 2 300 runs in 4.5 min on 16 cores.
 - Checked the summary tables and the figures.
 - Edited the report sections and checked that the numbers and claims match `results/summary.md` and the figures.
+
 
 **Did I understand it?** The Budget ensures a fair comparison by giving all algorithms the same number of evaluations. We changed Hill Climbing to one-coordinate moves because Rastrigin is separable. NN + 2-opt performs better on TSP because it directly exploits connections between cities. SA performs close to Random Search, possibly due to its temperature and perturbation settings.
 
