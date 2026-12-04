@@ -1,0 +1,251 @@
+run,sample,status,score,best_so_far,tokens_in,tokens_out,llm_s,eval_s,duplicate,cached,error,code_sha1,elapsed_s
+0,0,seed,1.0,1.0,0,0,0.0,0.596,False,False,,ff703d51f8cd,0.6
+0,1,ok,3.900209422577337,1.0,385,52,9.295,0.544,False,False,,64f6149a49dd,10.44
+0,2,ok,2.7942377820815505,1.0,396,50,1.193,0.51,False,False,,ebbdc346cdfc,12.14
+0,3,ok,2.8767831788896903,1.0,394,50,1.175,0.54,False,False,,ecd06683c084,13.86
+0,4,runtime_error,,1.0,394,66,1.342,0.579,False,False,"ValueError: operands could not be broadcast together with shapes (29,) (28,) ",d4ff123ba597,15.78
+0,5,runtime_error,,1.0,396,60,1.306,0.581,False,False,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),627459217b54,17.67
+0,6,runtime_error,,1.0,396,63,1.239,0.544,False,False,TypeError: 'numpy.float64' object is not iterable,4d2e9b78ef5f,19.46
+0,7,ok,2.7942377820815505,1.0,394,63,1.362,0.591,False,False,,74ea4122b9f7,21.41
+0,8,ok,2.7942377820815505,1.0,394,85,1.634,0.533,False,False,,914d55c2bba2,23.58
+0,9,runtime_error,,1.0,394,67,1.538,0.551,False,False,NameError: name 'priority_v1' is not defined,edbcef65bd2c,25.67
+0,10,runtime_error,,1.0,394,68,1.349,0.513,False,False,NameError: name 'priority_v1' is not defined,1e0ea10bf33c,27.53
+0,11,ok,1.930717480974093,1.0,394,53,1.12,0.472,False,False,,3cec4617f3f6,29.13
+0,12,syntax_error,,1.0,394,147,2.677,0.0,False,False,"'(' was never closed (<unknown>, line 4)",7c89801eebd6,31.81
+0,13,runtime_error,,1.0,429,91,1.536,0.623,False,False,ValueError: max() iterable argument is empty,c0e02939692b,33.97
+0,14,ok,2.307215945835992,1.0,394,80,1.512,0.553,False,False,,713b2006a254,36.03
+0,15,ok,2.307215945835992,1.0,424,79,1.637,0.614,False,False,,2b0448e37e74,38.28
+0,16,syntax_error,,1.0,394,57,1.182,0.0,False,False,"'(' was never closed (<unknown>, line 3)",9a430fb3fcb6,39.47
+0,17,ok,2.8767831788896903,1.0,424,97,1.664,0.573,False,False,,0641fa3b1b25,41.71
+0,18,ok,1.930717480974093,1.0,424,74,1.532,0.499,False,False,,6840221504fd,43.74
+0,19,ok,2.307215945835992,1.0,424,79,1.61,0.495,True,False,,2b0448e37e74,45.84
+0,20,ok,2.307215945835992,1.0,424,80,1.649,0.509,True,False,,713b2006a254,48.0
+0,21,ok,1.1302741635536095,1.0,397,63,1.449,0.521,False,False,,b9bd668648f8,49.98
+0,22,invalid_output,,1.0,407,74,1.676,0.484,False,False,priority devolvió ndarray,4d3344e6e9e3,52.14
+0,23,ok,2.307215945835992,1.0,424,96,1.913,0.471,False,False,,764ffce44682,54.52
+0,24,ok,2.307215945835992,1.0,424,80,1.688,0.535,True,False,,713b2006a254,56.75
+0,25,ok,2.307215945835992,1.0,424,80,1.624,0.49,True,False,,713b2006a254,58.86
+0,26,ok,1.0,1.0,418,69,1.459,0.49,False,False,,ff50972ad7f6,60.81
+0,27,ok,1.930717480974093,1.0,418,82,1.544,0.539,False,False,,1d8214b3ee1b,62.9
+0,28,ok,2.9972854927359,1.0,407,93,1.709,0.464,False,False,,9f69edad9c54,65.07
+0,29,ok,1.1718982271159595,1.0,407,70,1.427,0.512,False,False,,6a3045330328,67.01
+0,30,ok,1.0,1.0,397,58,1.318,0.46,False,False,,e03de4e8da82,68.79
+0,31,ok,2.8894834890913934,1.0,413,91,1.78,0.672,False,False,,4d9c0a748b56,71.24
+0,32,ok,1.2954884330680905,1.0,404,57,1.336,0.493,False,False,,9ddf57d0b3f0,73.07
+0,33,ok,1.1662528800030798,1.0,413,66,1.371,0.503,False,False,,7de78acd26c3,74.95
+0,34,runtime_error,,1.0,404,87,1.653,0.602,False,False,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),eae8727d481c,77.21
+0,35,ok,1.1662528800030798,1.0,410,73,1.523,0.652,False,False,,11d54e140b5e,79.38
+0,36,ok,0.9522371630458385,0.9522371630458385,413,83,1.846,0.494,False,False,,8ce2b9927201,81.73
+0,37,ok,1.0394147266880602,0.9522371630458385,455,87,1.653,0.578,False,False,,197da0023120,83.96
+0,38,runtime_error,,0.9522371630458385,455,96,1.99,0.503,False,False,IndexError: index 1 is out of bounds for axis 0 with size 1,a58d7d817bbd,86.45
+0,39,ok,0.9522371630458385,0.9522371630458385,473,94,1.933,0.502,False,False,,e58a6e8f2b02,88.89
+0,40,ok,1.1718982271159595,0.9522371630458385,480,40,1.005,0.524,False,False,,b1359704bc0a,90.42
+0,41,ok,0.9522371630458385,0.9522371630458385,455,92,1.788,0.53,False,False,,3d260fcffab1,92.74
+0,42,runtime_error,,0.9522371630458385,478,91,2.042,0.523,False,False,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),204eed54f05b,95.3
+0,43,ok,1.550476604485582,0.9522371630458385,480,38,0.795,0.615,False,False,,e7c93a2d491e,96.72
+0,44,ok,1.1455969613677648,0.9522371630458385,455,87,1.666,0.578,False,False,,96f21b7e7b98,98.96
+0,45,ok,1.0671592445249374,0.9522371630458385,480,70,1.457,0.527,False,False,,1a70e7aaefd9,100.95
+0,46,ok,1.0,0.9522371630458385,478,69,1.416,0.558,False,False,,8298217ebc71,102.92
+0,47,runtime_error,,0.9522371630458385,478,86,1.832,0.533,False,False,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),c539fc31525c,105.29
+0,48,runtime_error,,0.9522371630458385,478,68,1.456,0.521,False,False,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),b867732748f2,107.27
+0,49,runtime_error,,0.9522371630458385,480,87,1.685,0.504,False,False,ValueError: min() iterable argument is empty,5586555e1e18,109.46
+1,0,seed,1.0,1.0,0,0,0.0,0.513,False,False,,ff703d51f8cd,0.51
+1,1,ok,1.1718982271159595,1.0,385,64,1.453,0.498,False,False,,5864e7ff131c,2.47
+1,2,runtime_error,,1.0,408,61,1.527,0.472,False,False,ValueError: min() iterable argument is empty,ef9e90256de8,4.47
+1,3,ok,1.0,1.0,408,77,1.745,0.555,False,False,,ca7c37492b7c,6.77
+1,4,invalid_output,,1.0,421,85,1.798,0.552,False,False,priority devolvió NaN/inf,eb0e4a5043f9,9.12
+1,5,ok,3.4398597859446873,1.0,408,61,1.256,0.61,False,False,,b93db1bc6307,10.99
+1,6,invalid_output,,1.0,421,84,1.614,0.582,False,False,priority devolvió NaN/inf,0fac1696f337,13.18
+1,7,ok,1.1718982271159595,1.0,408,81,1.522,0.572,False,False,,5a0a64a0f65d,15.28
+1,8,ok,1.0108663767993282,1.0,405,59,1.384,0.566,False,False,,27dc7bc53273,17.23
+1,9,ok,1.1718982271159595,1.0,408,64,1.244,0.604,True,False,,5864e7ff131c,19.08
+1,10,ok,1.0,1.0,421,53,1.126,0.529,False,False,,f8c82f2865fe,20.74
+1,11,runtime_error,,1.0,408,90,1.665,0.549,False,False,ValueError: min() iterable argument is empty,a32bbc9296f5,22.95
+1,12,invalid_output,,1.0,408,107,2.006,0.551,False,False,priority devolvió NaN/inf,0a198561bddf,25.51
+1,13,ok,1.1718982271159595,1.0,408,73,1.354,0.58,False,False,,71e8a1efaaf0,27.45
+1,14,runtime_error,,1.0,421,63,1.279,0.688,False,False,ValueError: max() iterable argument is empty,a165dc2e829e,29.41
+1,15,ok,1.0108663767993282,1.0,403,70,1.414,0.564,False,False,,c0b661ba05d2,31.39
+1,16,ok,2.1347060619425133,1.0,397,62,1.438,0.533,False,False,,dea327a6d845,33.37
+1,17,ok,1.6568030792418793,1.0,397,65,1.217,0.596,False,False,,559bd24ba9d7,35.18
+1,18,ok,2.8767831788896903,1.0,421,58,1.413,0.522,False,False,,f4c81dc4a3f5,37.12
+1,19,ok,1.1718982271159595,1.0,397,50,1.162,0.531,False,False,,6340f3cd85be,38.81
+1,20,ok,2.3394932366608536,1.0,397,97,1.783,0.599,False,False,,3317296a6d55,41.19
+1,21,runtime_error,,1.0,421,75,1.47,0.547,False,False,IndexError: list index out of range,f46b8329a135,43.21
+1,22,ok,1.1718982271159595,1.0,414,71,1.547,0.566,False,False,,a9ea084b4368,45.33
+1,23,ok,1.1117266362713965,1.0,403,91,1.827,0.543,False,False,,94f947e3447b,47.7
+1,24,ok,1.1718982271159595,1.0,397,70,1.434,0.535,False,False,,19a3955c48e2,49.67
+1,25,invalid_output,,1.0,421,85,1.842,0.588,False,False,priority devolvió NaN/inf,e9d68363a7a2,52.1
+1,26,ok,1.4642894053005062,1.0,414,66,1.488,0.535,False,False,,3574aa1dd022,54.13
+1,27,ok,2.8767831788896903,1.0,421,71,1.499,0.58,False,False,,b6f2e288a408,56.21
+1,28,ok,2.1347060619425133,1.0,414,66,1.377,0.541,False,False,,093e7f3fed5a,58.13
+1,29,ok,1.0,1.0,403,53,1.237,0.553,False,False,,c4230a3ca9e4,59.92
+1,30,ok,1.0,1.0,397,58,1.414,0.528,False,False,,864d9bda7649,61.86
+1,31,ok,2.8767831788896903,1.0,397,57,1.374,0.617,False,False,,9974ab6f2690,63.86
+1,32,ok,2.1347060619425133,1.0,421,43,1.242,0.621,False,False,,539240bfb353,65.72
+1,33,syntax_error,,1.0,402,81,1.775,0.0,False,False,"closing parenthesis ')' does not match opening parenthesis '[' (<unknown>, line 3)",376f334e8cb2,67.5
+1,34,ok,1.1718982271159595,1.0,397,69,1.196,0.631,False,False,,3ebdaba158f2,69.33
+1,35,ok,1.0108663767993282,1.0,397,58,1.344,0.644,False,False,,b5772255140f,71.31
+1,36,ok,1.0,1.0,402,56,1.282,0.63,False,False,,eb748a35c5a1,73.23
+1,37,ok,1.0,1.0,402,56,1.206,0.59,False,False,,e5559a8dbe52,75.03
+1,38,ok,2.9972854927359,1.0,397,59,1.308,0.751,False,False,,9ec9910d439a,77.09
+1,39,ok,1.1718982271159595,1.0,397,70,1.514,0.583,False,False,,f00d20eedc44,79.19
+1,40,ok,2.8767831788896903,1.0,402,58,1.177,0.544,False,False,,21be27950a01,80.91
+1,41,ok,1.1718982271159595,1.0,397,64,1.555,0.525,False,False,,0457c211eb84,82.99
+1,42,invalid_output,,1.0,421,86,1.803,0.549,False,False,priority devolvió NaN/inf,ff7b91e50ea4,85.34
+1,43,ok,3.3318968962620943,1.0,397,49,1.097,0.572,False,False,,a154171f37bb,87.01
+1,44,ok,2.9972854927359,1.0,402,62,1.304,0.603,False,False,,427aee2f2b01,88.92
+1,45,ok,1.1718982271159595,1.0,397,65,1.634,0.663,False,False,,f6458562e52a,91.22
+1,46,ok,2.8767831788896903,1.0,397,57,1.311,0.6,True,False,,9974ab6f2690,93.13
+1,47,runtime_error,,1.0,402,60,1.381,0.625,False,False,TypeError: Cannot cast array data from dtype('int64') to dtype('bool') according to the rule 'safe',e36471d5ee4f,95.14
+1,48,ok,1.0108663767993282,1.0,397,61,1.395,0.582,False,False,,e6612fb10bc6,97.12
+1,49,ok,1.1718982271159595,1.0,402,54,1.269,0.604,False,False,,bb6ba47c1bcc,98.99
+2,0,seed,1.0,1.0,0,0,0.0,0.596,False,False,,ff703d51f8cd,0.6
+2,1,runtime_error,,1.0,385,72,1.343,0.624,False,False,ValueError: min() iterable argument is empty,6b166ff7b5ec,2.56
+2,2,runtime_error,,1.0,385,67,1.328,0.618,False,False,TypeError: unsupported operand type(s) for -: 'int' and 'set',47dc9c32bae8,4.51
+2,3,runtime_error,,1.0,385,82,1.664,0.547,False,False,ValueError: max() iterable argument is empty,0bbfbd2626a0,6.72
+2,4,ok,2.1347060619425133,1.0,385,50,1.074,0.577,False,False,,784b4ff49847,8.38
+2,5,ok,2.1347060619425133,1.0,394,49,1.119,0.568,False,False,,2d011c7cf4ff,10.07
+2,6,ok,1.0,1.0,394,56,1.147,0.559,False,False,,de83db81bbdd,11.77
+2,7,ok,1.7097929893401957,1.0,394,55,1.24,0.522,False,False,,a3ea77d12924,13.54
+2,8,ok,3.3318968962620943,1.0,399,61,1.297,0.545,False,False,,f24970d5c792,15.38
+2,9,ok,3.3318968962620943,1.0,393,70,1.427,0.535,False,False,,d26c99d58e0a,17.34
+2,10,ok,3.3318968962620943,1.0,399,68,1.58,0.517,False,False,,e110718d1f1f,19.44
+2,11,ok,2.3394932366608536,1.0,400,54,1.506,0.479,False,False,,7653e7447ff4,21.43
+2,12,ok,1.2245488507173574,1.0,400,60,1.459,0.506,False,False,,4dc40fb1754c,23.4
+2,13,ok,1.3620634261620095,1.0,406,72,1.724,0.492,False,False,,0298290c8824,25.61
+2,14,ok,1.1718982271159595,1.0,406,58,1.374,0.465,False,False,,82bb8a396009,27.45
+2,15,ok,1.1370379253368617,1.0,416,75,1.91,0.59,False,False,,2df594cd50a6,29.96
+2,16,ok,1.0,1.0,402,75,1.601,0.567,False,False,,cd63814c0a44,32.12
+2,17,runtime_error,,1.0,400,71,1.394,0.572,False,False,TypeError: object of type 'int' has no len(),8f3f7f30261b,34.09
+2,18,ok,1.0,1.0,419,86,1.819,0.542,False,False,,2339f39590de,36.45
+2,19,syntax_error,,1.0,419,86,1.765,0.0,False,False,"closing parenthesis ')' does not match opening parenthesis '[' (<unknown>, line 3)",01211a31f6e0,38.22
+2,20,ok,1.1284669155280813,1.0,419,83,1.431,0.699,False,False,,01a8f68d2e64,40.35
+2,21,ok,1.0224127310699298,1.0,427,83,1.653,0.698,False,False,,b94913e129b4,42.71
+2,22,ok,1.0,1.0,419,77,1.612,0.647,False,False,,c2cac7b677cf,44.97
+2,23,invalid_output,,1.0,430,94,1.841,0.625,False,False,priority devolvió NaN/inf,9193628f1668,47.43
+2,24,ok,1.0,1.0,430,92,1.693,0.583,False,False,,0f7656c01f9a,49.71
+2,25,ok,1.0,1.0,419,86,1.767,0.56,False,False,,a4bc98b3cfca,52.04
+2,26,ok,1.0,1.0,419,85,1.82,0.621,False,False,,258b525c94cc,54.48
+2,27,ok,1.0,1.0,421,77,1.583,0.57,False,False,,5243d8ea5f50,56.64
+2,28,ok,1.0,1.0,430,94,1.867,0.568,False,False,,cfc39cfe6088,59.07
+2,29,ok,1.0,1.0,421,79,1.493,0.615,False,False,,30ace8d991c4,61.18
+2,30,ok,1.0,1.0,421,55,1.125,0.583,False,False,,11f6766802b3,62.89
+2,31,ok,1.0,1.0,421,76,1.549,0.561,False,False,,98a39a14faa8,65.0
+2,32,ok,2.3394932366608536,1.0,400,55,1.247,0.646,False,False,,dac78b70db87,66.9
+2,33,ok,1.0,1.0,400,68,1.404,0.577,False,False,,372b35f529c8,68.88
+2,34,ok,1.0,1.0,421,113,2.199,0.6,False,False,,e848bdc53660,71.68
+2,35,invalid_output,,1.0,419,82,1.612,0.68,False,False,priority devolvió NaN/inf,2de36ac3f0cb,73.98
+2,36,ok,1.3321295929785633,1.0,400,61,1.397,0.571,False,False,,7fc996ed9242,75.95
+2,37,ok,1.0,1.0,419,80,1.62,0.626,False,False,,7072e7a8a426,78.19
+2,38,ok,2.8767831788896903,1.0,421,46,1.035,0.7,False,False,,59852e1862d3,79.93
+2,39,ok,1.0,1.0,421,95,2.077,0.66,False,False,,fea96f212197,82.67
+2,40,ok,1.0868016714944573,1.0,400,61,1.308,0.599,False,False,,ab73ad059c44,84.58
+2,41,ok,1.0,1.0,400,61,1.261,0.59,False,False,,37fd6d09e6a4,86.43
+2,42,ok,1.0,1.0,419,86,1.76,0.625,False,False,,7e976c98a768,88.82
+2,43,ok,1.0,1.0,421,83,1.695,0.609,False,False,,35c9ee39cf7c,91.12
+2,44,ok,1.0,1.0,419,85,1.652,0.668,True,False,,258b525c94cc,93.44
+2,45,ok,1.0,1.0,419,85,1.654,0.564,True,False,,258b525c94cc,95.66
+2,46,ok,1.0,1.0,419,95,1.804,0.572,False,False,,3cd03075ab1f,98.04
+2,47,ok,1.0,1.0,419,89,1.712,0.643,False,False,,f38aff05965e,100.4
+2,48,ok,3.7436877180190935,1.0,421,58,1.272,0.592,False,False,,c4081d95d0d8,102.26
+2,49,ok,2.8767831788896903,1.0,430,74,1.538,0.575,False,False,,ffd59a430e9a,104.38
+3,0,seed,1.0,1.0,0,0,0.0,0.633,False,False,,ff703d51f8cd,0.63
+3,1,invalid_output,,1.0,385,107,2.139,0.543,False,False,priority devolvió NaN/inf,7750200f3e6a,3.32
+3,2,ok,1.0,1.0,385,56,1.207,0.551,False,False,,c29e15b71c77,5.08
+3,3,ok,1.0,1.0,400,53,1.247,0.523,False,False,,5f21b862c340,6.85
+3,4,ok,2.7942377820815505,1.0,400,61,1.273,0.562,False,False,,2e0a278a6d21,8.68
+3,5,invalid_output,,1.0,397,70,1.503,0.531,False,False,priority devolvió NaN/inf,a68770e2a4a7,10.72
+3,6,ok,1.0,1.0,400,62,1.415,0.517,False,False,,b8c1b7afa193,12.65
+3,7,ok,1.4330655429795196,1.0,405,69,1.533,0.512,False,False,,cceb3b17b1cc,14.7
+3,8,runtime_error,,1.0,397,69,1.424,0.503,False,False,IndexError: index 1 is out of bounds for axis 0 with size 1,a64e91ecc243,16.63
+3,9,runtime_error,,1.0,400,60,1.253,0.537,False,False,IndexError: boolean index did not match indexed array along axis 1; size of axis is 30 but size of corresponding boolean axis is 29,bf9c4fc326b4,18.42
+3,10,ok,2.8767831788896903,1.0,413,57,1.396,0.568,False,False,,ddc6f5173c6d,20.38
+3,11,ok,1.0,1.0,408,61,1.345,0.534,False,False,,c61c7e08916b,22.26
+3,12,ok,1.0,1.0,408,64,1.272,0.558,False,False,,a9434051d025,24.09
+3,13,ok,1.0,1.0,400,57,1.215,0.601,False,False,,e4816a7f888b,25.91
+3,14,ok,1.0,1.0,400,69,1.386,0.586,False,False,,1ce7f6320dc3,27.89
+3,15,runtime_error,,1.0,405,84,1.718,0.606,False,False,"IndexError: shape mismatch: indexing arrays could not be broadcast together with shapes (29,) (0,) ",08e68e04e78e,30.21
+3,16,ok,3.8229909172128966,1.0,400,82,1.722,0.594,False,False,,0257cef02bd2,32.53
+3,17,invalid_output,,1.0,397,68,1.552,0.578,False,False,priority devolvió ndarray,69e5faadfc91,34.66
+3,18,ok,1.1718982271159595,1.0,400,62,1.483,0.523,False,False,,08667ec07ce6,36.67
+3,19,ok,2.8767831788896903,1.0,405,47,1.097,0.56,False,False,,7af846898e7f,38.33
+3,20,ok,1.0,1.0,397,55,1.211,0.605,False,False,,4a87ed88b7e9,40.15
+3,21,runtime_error,,1.0,397,83,1.68,0.584,False,False,IndexError: index 1 is out of bounds for axis 0 with size 0,f57448168c6d,42.41
+3,22,invalid_output,,1.0,408,57,1.523,0.568,False,False,priority devolvió ndarray,9aa82d187960,44.5
+3,23,ok,1.0,1.0,397,114,2.397,0.575,False,False,,661c698493da,47.48
+3,24,ok,2.8767831788896903,1.0,405,47,1.071,0.565,False,False,,f0e1ddece895,49.11
+3,25,runtime_error,,1.0,397,64,1.426,0.536,False,False,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),97e098a4d1ee,51.08
+3,26,ok,1.0,1.0,400,56,1.302,0.55,False,False,,68c4d0491aa7,52.93
+3,27,ok,1.0,1.0,397,66,1.346,0.556,False,False,,03a82974564d,54.83
+3,28,ok,1.0,1.0,400,62,1.315,0.535,False,False,,c65c04ec9647,56.69
+3,29,ok,1.145345033638763,1.0,397,55,1.158,0.545,False,False,,dfa2647a7894,58.39
+3,30,ok,1.0,1.0,400,58,1.306,0.617,False,False,,483d7f2f9d92,60.32
+3,31,ok,2.7942377820815505,1.0,405,52,1.197,0.531,False,False,,07d73b289cad,62.05
+3,32,ok,1.0,1.0,405,81,1.653,0.549,False,False,,8156e182fc03,64.25
+3,33,runtime_error,,1.0,408,66,1.435,0.571,False,False,"IndexError: shape mismatch: indexing arrays could not be broadcast together with shapes (29,) (30,) ",90cd5a6ca262,66.26
+3,34,ok,1.0,1.0,408,65,1.269,0.575,False,False,,79e56bd3928d,68.1
+3,35,ok,1.0,1.0,397,53,1.152,0.68,False,False,,f57254f5ac06,69.94
+3,36,ok,3.3318968962620943,1.0,400,55,1.074,0.621,False,False,,df887487e0b5,71.63
+3,37,ok,1.0,1.0,400,49,1.017,0.636,False,False,,84548f4912f9,73.29
+3,38,ok,1.0,1.0,397,53,1.038,0.625,False,False,,22003786da33,74.95
+3,39,ok,1.0,1.0,397,69,1.293,0.575,False,False,,300f42097f92,76.82
+3,40,ok,2.8767831788896903,1.0,405,50,1.223,0.605,False,False,,d2bc38fe9803,78.65
+3,41,ok,1.0,1.0,397,77,1.681,0.541,False,False,,6f046e61f235,80.87
+3,42,ok,1.111526854802733,1.0,397,66,1.321,0.543,False,False,,2ec6e385583c,82.74
+3,43,invalid_output,,1.0,408,72,1.5,0.526,False,False,priority devolvió ndarray,8b470255cebd,84.77
+3,44,ok,1.0,1.0,408,64,1.252,0.533,False,False,,54e1f555a0e2,86.55
+3,45,ok,1.0,1.0,405,74,1.553,0.577,False,False,,485c8c386a48,88.68
+3,46,ok,1.0,1.0,408,53,1.104,0.56,False,False,,d99883fd9179,90.35
+3,47,ok,1.0,1.0,408,67,1.505,0.511,False,False,,4be82765f714,92.37
+3,48,ok,1.0,1.0,408,66,1.456,0.533,False,False,,8b023127a72f,94.36
+3,49,runtime_error,,1.0,400,101,1.933,0.559,False,False,IndexError: list index out of range,4300b725485c,96.85
+4,0,seed,1.0,1.0,0,0,0.0,0.643,False,False,,ff703d51f8cd,0.64
+4,1,ok,2.8767831788896903,1.0,385,86,1.719,0.558,False,False,,64c221030c89,2.92
+4,2,ok,3.4986656534588696,1.0,430,95,2.047,0.554,False,False,,4fa68ebdd392,5.52
+4,3,ok,3.4986656534588696,1.0,439,106,2.169,0.618,False,False,,38838226427b,8.31
+4,4,runtime_error,,1.0,439,120,2.373,0.543,False,False,NameError: name 'total_distance' is not defined,d0aae0e4750d,11.23
+4,5,ok,2.6709476178966485,1.0,439,80,1.546,0.554,False,False,,fec63e3e2212,13.33
+4,6,ok,2.7942213117155026,1.0,424,91,1.883,0.576,False,False,,a098dd04072d,15.79
+4,7,ok,3.4986656534588696,1.0,439,95,1.835,0.553,True,False,,4fa68ebdd392,18.18
+4,8,ok,2.7942213117155026,1.0,424,90,1.755,0.564,False,False,,5e1b903db1fc,20.5
+4,9,ok,2.7942213117155026,1.0,435,96,2.12,0.633,False,False,,0327b8d164ae,23.26
+4,10,ok,2.6709476178966485,1.0,434,80,1.593,0.6,False,False,,255d1ab2ca58,25.45
+4,11,ok,2.7942213117155026,1.0,424,90,1.75,0.553,True,False,,5e1b903db1fc,27.76
+4,12,ok,2.6709476178966485,1.0,426,92,1.858,0.571,False,False,,7804a3455be8,30.19
+4,13,ok,2.7942213117155026,1.0,436,97,1.904,0.545,False,False,,9e29d8889e6e,32.64
+4,14,ok,2.7942213117155026,1.0,436,97,1.858,0.517,False,False,,f037d9b4d8d3,35.01
+4,15,ok,2.7942213117155026,1.0,424,90,1.675,0.512,False,False,,46b70dae0736,37.2
+4,16,ok,2.7942213117155026,1.0,424,91,1.741,0.608,False,False,,69fc02067706,39.55
+4,17,ok,2.7942213117155026,1.0,435,89,1.857,0.572,False,False,,4e73f3079211,41.98
+4,18,ok,2.103520411997133,1.0,435,81,1.621,0.602,False,False,,93ef7ac3a947,44.21
+4,19,ok,2.7942213117155026,1.0,436,97,2.038,0.535,True,False,,f037d9b4d8d3,46.78
+4,20,ok,2.7942213117155026,1.0,426,93,1.891,0.586,False,False,,579a487396c2,49.26
+4,21,ok,2.7942213117155026,1.0,436,97,1.927,0.552,True,False,,f037d9b4d8d3,51.74
+4,22,ok,2.7942213117155026,1.0,426,97,1.824,0.525,True,False,,f037d9b4d8d3,54.09
+4,23,ok,2.7942213117155026,1.0,426,93,1.664,0.554,True,False,,579a487396c2,56.31
+4,24,invalid_output,,1.0,424,115,2.283,0.615,False,False,priority devolvió NaN/inf,938e519eb5c1,59.21
+4,25,ok,2.103520411997133,1.0,425,82,1.653,0.544,False,False,,18a4ba1327e4,61.41
+4,26,ok,1.8744420104523947,1.0,426,93,1.862,0.518,False,False,,aee8758148be,63.79
+4,27,ok,2.103520411997133,1.0,437,81,1.678,0.518,False,False,,e552bb60c167,65.99
+4,28,invalid_output,,1.0,426,67,1.468,0.548,False,False,priority devolvió ndarray,5b2ca6e7e9dd,68.01
+4,29,ok,2.96571417748385,1.0,426,81,1.538,0.543,False,False,,72ce871e4b43,70.09
+4,30,ok,2.103520411997133,1.0,437,81,1.628,0.653,True,False,,e552bb60c167,72.37
+4,31,ok,2.96571417748385,1.0,425,81,1.674,0.549,True,False,,72ce871e4b43,74.6
+4,32,ok,1.8744420104523947,1.0,425,95,1.821,0.617,False,False,,6b2e42827854,77.04
+4,33,ok,1.8744420104523947,1.0,426,96,1.927,0.586,False,False,,c1669ef0cb05,79.55
+4,34,ok,2.103520411997133,1.0,439,80,1.689,0.531,False,False,,d6836780554f,81.77
+4,35,ok,2.103520411997133,1.0,439,80,1.527,0.566,True,False,,d6836780554f,83.87
+4,36,ok,2.103520411997133,1.0,439,80,1.397,0.59,True,False,,d6836780554f,85.86
+4,37,ok,2.103520411997133,1.0,439,80,1.51,0.593,True,False,,d6836780554f,87.96
+4,38,ok,2.103520411997133,1.0,437,82,1.526,0.704,True,False,,18a4ba1327e4,90.19
+4,39,ok,2.103520411997133,1.0,425,82,1.713,0.529,True,False,,18a4ba1327e4,92.44
+4,40,ok,2.103520411997133,1.0,439,80,1.627,0.522,True,False,,d6836780554f,94.59
+4,41,ok,2.103520411997133,1.0,439,80,1.789,0.548,True,False,,d6836780554f,96.93
+4,42,ok,2.103520411997133,1.0,439,80,1.602,0.539,True,False,,d6836780554f,99.07
+4,43,ok,1.8744420104523947,1.0,440,96,1.924,0.529,True,False,,c1669ef0cb05,101.52
+4,44,ok,2.103520411997133,1.0,439,84,1.74,0.505,False,False,,efea339eeb79,103.77
+4,45,ok,1.8744420104523947,1.0,440,96,2.107,0.575,True,False,,c1669ef0cb05,106.45
+4,46,ok,1.8744420104523947,1.0,440,96,2.197,0.565,True,False,,c1669ef0cb05,109.22
+4,47,ok,2.103520411997133,1.0,437,81,1.756,0.546,True,False,,e552bb60c167,111.52
+4,48,ok,2.103520411997133,1.0,437,82,1.798,0.597,True,False,,18a4ba1327e4,113.92
+4,49,ok,2.103520411997133,1.0,440,81,1.663,0.596,True,False,,93ef7ac3a947,116.18
