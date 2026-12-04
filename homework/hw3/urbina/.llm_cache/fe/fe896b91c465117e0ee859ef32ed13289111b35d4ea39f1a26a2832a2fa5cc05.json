@@ -1,0 +1,15 @@
+{
+  "text": "{\"combo\": [\"P10\", \"P02\"], \"precio_final\": 2.00, \"puntaje_total\": 19}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Eres el cajero de una cafetería. Arma el combo con el MAYOR puntaje total posible que cumpla todas las reglas.\n\nCatálogo (id | nombre | categoría | precio | puntaje | etiquetas):\nP01 | Sopa del día | acompañante | $1.25 | puntaje 1 | -\nP02 | Chocolate caliente | bebida | $1.25 | puntaje 2 | vegetariano, lácteos\nP03 | Cola | bebida | $1.25 | puntaje 4 | vegetariano, cafeína\nP04 | Higos con queso | postre | $3.25 | puntaje 7 | vegetariano, lácteos\nP05 | Tostado | acompañante | $0.50 | puntaje 1 | vegetariano\nP06 | Choclo con queso | acompañante | $2.50 | puntaje 6 | vegetariano, lácteos\nP07 | Helado de paila | postre | $1.75 | puntaje 3 | vegetariano\nP08 | Limonada | bebida | $1.75 | puntaje 3 | vegetariano\nP09 | Wrap de pollo | plato | $3.75 | puntaje 8 | -\nP10 | Lasaña de vegetales | plato | $4.50 | puntaje 10 | vegetariano, lácteos\nP11 | Wrap vegetal | plato | $3.75 | puntaje 7 | vegetariano\nP12 | Brownie | postre | $1.50 | puntaje 3 | vegetariano, lácteos\n\nReglas:\n1. Exactamente 1 plato y exactamente 1 bebida.\n2. Como máximo 1 acompañante y como máximo 1 postre (son opcionales).\n3. Como máximo 1 producto con cafeína en todo el combo.\n4. Si el combo tiene plato, bebida, acompañante y postre, se descuentan $1.00 del total.\n5. El precio final debe ser menor o igual a $7.75.\n\nResponde SOLO con JSON, sin texto adicional, con este formato: {\"combo\": [\"P01\", \"P02\"], \"precio_final\": 0.00, \"puntaje_total\": 0}",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed": 19.732741199986776,
+  "meta": {
+    "eval_count": 34,
+    "prompt_eval_count": 560,
+    "total_duration": 17535265100
+  },
+  "cached_at": "2026-11-30T23:02:21"
+}
