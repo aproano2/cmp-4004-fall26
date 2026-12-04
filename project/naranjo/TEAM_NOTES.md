@@ -90,11 +90,28 @@ una caída progresiva. Las 300 ejecuciones de `data/direct-eval.json` quedan com
 - Verificación cruzada con el BFS sobre JSON (`code/classical.py`): 100/100 instancias con el
   mismo largo óptimo (`results/crosscheck-optimal.json`).
 - Ground truth: `data/reference_plans.json`. Tabla de escalado: `results/classical-pddl-scaling.*`.
-- Equipo: el mismo de las ejecuciones anteriores (Ryzen 9 270, 16 GB).s
+- Equipo: el mismo de las ejecuciones anteriores (Ryzen 9 270, 16 GB).
+
+### Enfoque híbrido, ejecución final (2026-12-03, Andrés)
+
+- Comando: `python code/hybrid.py data/instances.json --output results/hybrid.jsonl --seeds 1 2 3 --model-revision 357c53fb659c`
+  (prompt v5, temperatura 0.2, `--num-predict 1500`, `--timeout 120`, 2 intentos, 120 s por llamada al BFS).
+- El LLM escribe solo el problema PDDL para `data/pddl/domain.pddl`, `solve()` de `classical_pddl.py` lo resuelve
+  y `evaluate_plan` valida el plan contra el JSON original. Si falla, el error y los hallazgos del revisor
+  (`lint()` en `code/translation_diff.py`, que solo usa el PDDL y las reglas del dominio) vuelven al LLM.
+- Modelo: `qwen2.5:3b`, ID `357c53fb659c` (comprobado con la API de Ollama). 300 respuestas nuevas, en `.llm_cache/`.
+- Equipo: Windows 11, AMD Family 25 Model 68, Python 3.13.7. **No es el mismo equipo** que el directo y el clásico.
+- Resultado: 152/300 válidos (35, 57 y 60 por semilla) y 0 planes inválidos entregados. Fallos: 72 PDDL ilegible,
+  68 rechazados por el verificador, 5 sin plan, 3 con el BFS en el límite. 146/152 planes son óptimos.
+- Ablación (`code/hybrid_ablation.py`, sin llamadas nuevas al LLM): sin reparación 137/300; sin verificador 150/300
+  válidos, pero 85 planes inválidos entregados; sin BFS es el directo, con 1/300.
+- Prompt: v1 a v5 probados solo con 6 instancias de `data/direct-eval.json` (`results/hybrid-dev-v*.jsonl`).
+- Archivos: `results/hybrid.jsonl`, `.log`, `-evaluated.jsonl`, `.csv`, `-summary.*`, `results/hybrid-analysis/`,
+  `fig/06-hybrid-ablation.png`, `fig/07-hybrid-failures.png`, `fig/08-translation-errors.png`.
 
 ## Integración y trabajo pendiente
 
-Hechos: conjunto de instancias, verificador, enfoque directo (ejecución final) y enfoque clásico (ejecución final y verificación cruzada). Faltan: híbrido y ablación (Andrés), Scorecard, figuras e informe (Nicolás, con secciones 2 y 5 de Diego).
+Hechos: conjunto de instancias, verificador, enfoque directo (ejecución final), enfoque clásico (ejecución final y verificación cruzada), híbrido y ablación (Andrés, ejecución final; figuras 06-08). En el informe y las slides ya están las partes del híbrido: sección de arquitectura, resultados, ablación, Scorecard de 10 filas con los tres enfoques, taxonomía de fallos del híbrido y nuevas injusticias. Faltan: recomendación de despliegue y "tres meses más" (informe y slides, Nicolás), y revisar el informe completo (≤ 4000 palabras; hoy unas 2750). Si se quiere el Scorecard también en `compare_official.py`, los datos del híbrido están en `results/hybrid-evaluated.jsonl` y `results/hybrid-analysis/`.
 
 El verificador debe aplicar las precondiciones de cada acción y comprobar el estado final independientemente del LLM. El estado `ok` del generador directo solo confirma que se pudo extraer una lista `actions`, no que el plan sea válido. Conserven errores, tiempos y respuestas originales, incluidos los fallos, para el análisis.
 

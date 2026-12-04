@@ -1,0 +1,30 @@
+{
+  "method": "Variants rebuilt from the logged attempts of the full hybrid run (no new LLM calls). Mean over seeds within each instance; percentile bootstrap over instances, 5000 replicates, seed 4004 (same as compare_official.py). Wilson intervals per seed in ablation-by-seed.csv. Zero-width intervals mean identical observations, not certainty.",
+  "accepted_with_inexact_translation": 37,
+  "plan_quality": {
+    "accepted": 152,
+    "optimal": 146,
+    "shorter_than_optimal": 0,
+    "length_ratio_mean": 1.0025692628309906,
+    "length_ratio_max": 1.0952380952380953
+  },
+  "reproducibility": {
+    "distinct_first_pddl_per_instance": {
+      "3": 45,
+      "2": 50,
+      "1": 5
+    },
+    "distinct_final_status_per_instance": {
+      "1": 38,
+      "2": 54,
+      "3": 8
+    }
+  },
+  "inputs_sha256": {
+    "data\\instances.json": "09d1f67294579c7a5e2c75dfcb5c68c37d1ac22bcb83c3c13c7b545f2362f829",
+    "results\\hybrid.jsonl": "276bdd2643eda9f5fbefea0c65bd9b442b1d850e28bb261106d3653861aa24f4",
+    "results\\direct-final-evaluated.jsonl": "b754ac2ccfe07f9e312e6a428d50e4bff5b9e31b312a8ceff98ed187fb2fd55d",
+    "results\\classical-pddl-evaluated.jsonl": "0bd2d265f8d79345f0759e20a43a36189568de749ad6ac88adea655f419f68a5",
+    "data\\reference_plans.json": "39816f1f91c03336abfb801368c8cac8cd2e50ca0c37fda47b0ef956d4a0a0cc"
+  }
+}

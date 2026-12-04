@@ -1,6 +1,6 @@
 # Planificación logística
 
-Proyecto final de CMP 4004: comparación entre búsqueda en anchura, planificación directa con un LLM y traducción de lenguaje natural a PDDL mediante un LLM seguida de búsqueda. El conjunto oficial y las evaluaciones directa y clásica están completos; el híbrido y su ablación están pendientes.
+Proyecto final de CMP 4004: comparación entre búsqueda en anchura, planificación directa con un LLM y traducción de lenguaje natural a PDDL mediante un LLM seguida de búsqueda. El conjunto oficial y las evaluaciones de los tres enfoques, incluida la ablación del híbrido, están completos.
 
 ## Formato compartido de las instancias
 
@@ -131,3 +131,80 @@ En `data/dev-two-packages.json`, un camión de capacidad 1 debe entregar dos paq
 Se probó una cuarta versión que pedía un borrador de razonamiento antes del plan. También intentó cargar el segundo paquete en `a` cuando el camión estaba en `b`. Se conservó esa prueba en `results/direct-dev-reasoning.jsonl` y se volvió a la tercera versión. Con esta versión, `results/direct-dev-current.jsonl` contiene una ejecución adicional de `data/example.json`; sus seis acciones son válidas según revisión manual. Estas pruebas no sustituyen la validación independiente.
 
 Se repitió cinco veces la ejecución de `data/example.json` con la tercera versión, semilla 1, temperatura 0, límite de 700 tokens y `--bypass-cache`. Las cinco respuestas de texto fueron idénticas. Los registros están en `results/repeatability-1.jsonl` a `results/repeatability-5.jsonl`. Esta observación corresponde a un solo caso y una sola configuración.
+
+## Enfoque híbrido: el LLM traduce a PDDL y BFS resuelve
+
+`code/hybrid.py` reparte el trabajo así:
+
+1. **LLM** (`qwen2.5:3b`): recibe los mismos hechos de la instancia que el enfoque directo y escribe **solo el problema PDDL** para el dominio fijo `data/pddl/domain.pddl`. No planifica.
+2. **BFS** (`solve()` de `code/classical_pddl.py`): resuelve ese PDDL. El plan es óptimo para el modelo escrito por el LLM, no necesariamente para la instancia real.
+3. **Verificador** (`evaluate_plan` de `code/evaluate_direct.py`): simula el plan sobre la instancia JSON original. Si la traducción fue infiel, el plan se rechaza.
+4. **Reparación**: si el PDDL no se puede leer, si BFS demuestra que no tiene plan o si el verificador lo rechaza, el error vuelve al LLM y se pide otra traducción (2 intentos en total). El mensaje incluye lo que detecta `lint()` de `code/translation_diff.py`, un revisor que usa solo el PDDL y las reglas del dominio (rutas en ambos sentidos, cadena de niveles, posición inicial de cada camión y paquete), nunca la respuesta correcta.
+
+Si ningún intento produce un plan verificado, el híbrido no responde: es un fallo detectable, no una respuesta incorrecta.
+
+Requiere Ollama con `qwen2.5:3b` y pyperplan 2.1 (`pip install -r requirements.txt`). Las respuestas del LLM quedan en `.llm_cache/`, así que repetir el comando con los mismos argumentos reproduce la ejecución sin generar de nuevo (`--bypass-cache` pide respuestas nuevas):
+
+```sh
+python -m unittest discover -s code -p 'test_hybrid*.py' -v
+python code/hybrid.py data/instances.json --output results/hybrid-new.jsonl --seeds 1 2 3 --model-revision 357c53fb659c
+python code/evaluate_direct.py data/instances.json results/hybrid-new.jsonl results/hybrid-evaluated-new.jsonl
+python code/analyze_direct.py data/instances.json results/hybrid-evaluated-new.jsonl results/hybrid-summary-new
+python code/hybrid_ablation.py --hybrid results/hybrid-new.jsonl --output results/hybrid-analysis-new --figures fig/hybrid-new
+```
+
+Parámetros de la ejecución oficial: prompt `v5`, temperatura 0.2, 1500 tokens de salida, 120 s de tiempo límite HTTP y 120 s por llamada al BFS. Cada fila de `results/hybrid.jsonl` guarda todos los intentos: solicitud, respuesta, PDDL extraído, hallazgos del revisor, resultado del BFS, veredicto del verificador y mensaje de reparación.
+
+### Ejecución oficial del híbrido (2026-12-03, Andrés)
+
+- Instancias: `data/instances.json`, 100 instancias × semillas 1, 2 y 3, con `qwen2.5:3b` (ID `357c53fb659c`, comprobado con la API de Ollama). Todas las respuestas son nuevas (`cached: false`) y quedaron en `.llm_cache/`.
+- Equipo: Windows 11, CPU AMD Family 25 Model 68, Python 3.13.7.
+- **Planes válidos: 152/300.** Por semilla: 35/100 [26,4 %, 44,7 %], 57/100 [47,2 %, 66,3 %] y 60/100 [50,2 %, 69,1 %] (Wilson 95 %). Por nivel, de 75 ejecuciones: 59 (2 paquetes), 36 (4), 30 (6) y 27 (7). Ningún plan entregado fue inválido, porque el verificador los rechaza antes de entregarlos.
+- Calidad: 146 de los 152 planes tienen el largo óptimo de `data/reference_plans.json`; los otros 6 son a lo sumo un 10 % más largos.
+- Resultado final de los 148 fallos: 72 PDDL ilegible, 68 plan rechazado por el verificador, 5 problemas sin plan y 3 veces el BFS alcanzó el límite de tiempo. No hubo errores ni respuestas truncadas del LLM.
+- Tiempo de extremo a extremo (LLM + BFS): mediana 6,5 s y percentil 95 de 43,7 s; en el nivel 7, mediana 14,7 s y percentil 95 de 109,5 s. Tokens por ejecución: mediana de 2 493 de entrada y 417 de salida.
+- La semilla 1 rinde menos porque en 38 de sus primeras traducciones el modelo declaró un nivel de carga de más (capacidad 3 en lugar de 2), frente a 12 en cada una de las otras semillas. BFS resuelve ese modelo con planes que cargan 3 paquetes y el verificador los rechaza.
+
+Archivos: `results/hybrid.jsonl`, `results/hybrid.log`, `results/hybrid-evaluated.jsonl`, `results/hybrid.csv`, `results/hybrid-summary.{json,csv}` y `results/hybrid-analysis/`.
+
+### Ablación
+
+`code/hybrid_ablation.py` reconstruye cada variante a partir de los intentos registrados, sin llamar de nuevo al LLM. Es exacto porque cada variante hace las mismas llamadas que el híbrido completo hasta el punto en que se separa de él:
+
+| Variante | Qué se quita |
+|---|---|
+| `no_repair` | la reparación: solo cuenta el primer intento |
+| `no_verifier` | el verificador: se entrega el primer plan que encuentre BFS |
+| `no_verifier_no_repair` | ambos |
+| `no_solver` | BFS: el LLM planifica directamente, que es el enfoque directo oficial |
+
+Resultados (300 ejecuciones; media por instancia con IC bootstrap del 95 %):
+
+| Variante | Válidos | Entregados pero inválidos |
+|---|---|---|
+| Híbrido completo | 152 (50,7 % [43,0, 58,0]) | 0 |
+| Sin reparación | 137 (45,7 %) | 0 |
+| Sin verificador | 150 (50,0 %) | 85 (28,3 % [22,0, 35,0]) |
+| Sin verificador ni reparación | 137 (45,7 %) | 51 (17,0 %) |
+| Sin BFS (= LLM directo) | 1 (0,3 %) | 297 (99,0 %) |
+
+- La **reparación** aporta +5,0 puntos [2,7, 7,7]: de 160 reintentos, 15 terminaron en un plan aceptado.
+- El **verificador** casi no cambia la cantidad de planes válidos (+0,7 puntos [0, 2,0]), pero evita entregar 85 planes incorrectos sin ningún aviso. En el nivel 6, sin verificador, el 41 % de las ejecuciones entregaría un plan inválido.
+- **BFS** aporta +50,3 puntos [43,0, 57,7].
+- Las pistas del revisor dentro de la reparación no se ablacionaron por separado, porque eso exigiría nuevas llamadas al LLM.
+
+Un plan "silenciosamente incorrecto" es uno que se entrega como solución y que el verificador rechaza. Salidas en `results/hybrid-analysis/`: `ablation.csv` (bootstrap 95 % por instancia, igual que `compare_official.py`), `ablation-by-seed.csv` (Wilson por semilla), `failures.csv` (taxonomía con las categorías del Duel Scorecard), `translation-errors.csv` y `exact-translations.csv` (diferencias contra el PDDL de referencia, solo para análisis), `repair-transitions.csv`, `cost.csv` y `summary.json` (reproducibilidad entre semillas). Figuras: `fig/06-hybrid-ablation.png`, `fig/07-hybrid-failures.png` y `fig/08-translation-errors.png`.
+
+### Pruebas de desarrollo del prompt
+
+Se probaron cinco versiones del prompt con la semilla 1 en seis instancias de desarrollo de `data/direct-eval.json` (niveles 3 y 4), nunca con el conjunto oficial. Los registros están en `results/hybrid-dev-v*.jsonl`:
+
+| Versión | Cambio | Resultado (de 6) | Fallo principal |
+|---|---|---|---|
+| v1 | solo reglas | 0 | nombres inventados, faltan niveles, `not` en la meta |
+| v2 | + ejemplo con una instancia inventada | 0 | `(not (in p _))` en la meta |
+| v3 | + dominio sin comentarios y reglas de meta | 0 | cada ruta en un solo sentido |
+| v4 | + una línea por ruta con los dos sentidos | 2 | `not` en el estado inicial |
+| v5 | + prohibido `not` en todo el archivo | 3 | rutas en un solo sentido |
+
+`results/hybrid-dev-v5-lint.jsonl` repite v5 con las pistas del revisor en la reparación (3 de 6). En esas pruebas, la reparación no corrigió las rutas faltantes. En una instancia produjo un PDDL resoluble con capacidad 3 en lugar de 2, que el verificador rechazó.

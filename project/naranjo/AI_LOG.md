@@ -91,3 +91,17 @@ holds for the PDDL model, so every plan is still checked by the independent veri
 **What I did with it:** Check that the information and figures created where correct. Finally, made some changes to make sure the wording on the documentation that was created was correct.
 
 **Did I understand it?** Yes. It just helped me save time, but i confirmed manually that the information created was correct.
+
+## Hybrid arm and ablation
+
+**Author:** Andres Vega
+
+**Tool:** Claude Code (Claude Opus 5.5) in VS Code
+
+**What I asked:** Check what my teammates had added and finish my part from `TEAM_NOTES.md`: the hybrid arm and its ablation.
+
+**What I got:** `code/hybrid.py` (the LLM writes only the PDDL problem, our BFS `solve()` solves it, `evaluate_plan` checks the plan against the original JSON, and failures go back to the LLM once), `code/translation_diff.py` (`lint()`, a checker that uses only the PDDL and the domain rules, plus a diff against the reference PDDL used only for analysis), `code/hybrid_ablation.py` (rebuilds the ablation variants from the logged attempts without new LLM calls), 13 tests, figures 06–08, and the hybrid parts of README, REPORT, slides and TEAM_NOTES. The prompt went through five versions on six development instances, never on the official set: without an example the model invented names; a comment in the domain ("outside any truck") made it write `not` in the goal; and it kept writing each road in only one direction. A clear limitation: the 3B model almost never fixes its PDDL when given the error message (15 of 160 retries).
+
+**What I did with it:** Ran the official experiment (100 instances × 3 seeds, same model and settings as the direct arm): 152/300 valid plans and no wrong plan delivered. Checked every plan with the shared verifier. Investigated why seed 1 scored lower (it declared capacity 3 in 38 translations). Reviewed the ablation: the solver adds about 50 points, repair adds 5, and the verifier adds almost no valid plans but prevents 85 silently wrong answers.
+
+**Did I understand it?** TODO (Andres): answer in your own words.
