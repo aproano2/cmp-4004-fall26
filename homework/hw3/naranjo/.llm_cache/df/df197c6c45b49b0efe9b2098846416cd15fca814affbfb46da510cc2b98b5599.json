@@ -1,0 +1,15 @@
+{
+  "text": "{\"temperature\": 100, \"step\": 0.05, \"reason\": \"slightly increase step to explore more directions\"}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "You are tuning a simulated annealing (SA) optimizer. Lower objective values are better.\n\nProblem: a travelling salesman problem with 30 random cities in the unit square. A solution is a vector of 30 random keys in [0, 1]; sorting the keys gives the visiting order, and the objective is the closed tour length.\nEach SA run gets 30000 objective evaluations.\nSA rules: every iteration perturbs ALL coordinates with Gaussian noise of standard deviation step * (upper bound - lower bound), clipped to the bounds. A better candidate is always accepted; a worse one is accepted with probability exp(-delta / T). T falls linearly from the initial temperature to 0 over the budget.\n\nYou choose two parameters (both can span several orders of magnitude):\n- temperature: initial temperature T, between 0.001 and 1000\n- step: noise size as a fraction of the variable range, between 0.001 and 0.5\n\nConfigurations tried so far (each scored by 5 SA runs; values are medians; \"best@p%\" is the best value found after p% of the budget):\n#1: temperature=100 step=0.02 -> final 10.62 | best@1%=12.25 best@10%=11.45 best@25%=11.45 best@50%=11.09 best@100%=10.62\n#2: temperature=100 step=0.03 -> final 10.81 | best@1%=13.04 best@10%=11.65 best@25%=11.17 best@50%=11.17 best@100%=10.81\n#3: temperature=100 step=0.04 -> final 10.48 | best@1%=12.49 best@10%=11.62 best@25%=11.38 best@50%=10.93 best@100%=10.48\nBest so far: #3 with final 10.48.\n\nYou may try 12 configurations in total; this is number 4. Propose the next configuration.\nAnswer with ONE line of JSON only, for example {\"temperature\": 3.0, \"step\": 0.05, \"reason\": \"one short sentence\"}",
+  "temperature": 0.7,
+  "seed": 3,
+  "elapsed": 2.866458599999987,
+  "meta": {
+    "eval_count": 31,
+    "prompt_eval_count": 567,
+    "total_duration": 823884900
+  },
+  "cached_at": "2026-12-02T00:30:26"
+}

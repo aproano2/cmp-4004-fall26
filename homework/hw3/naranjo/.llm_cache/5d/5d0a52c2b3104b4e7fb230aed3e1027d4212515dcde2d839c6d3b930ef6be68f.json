@@ -1,0 +1,15 @@
+{
+  "text": "{\"temperature\": 1, \"step\": 0.15, \"reason\": \"to explore a slightly larger step size and lower temperature combination\"}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "You are tuning a simulated annealing (SA) optimizer. Lower objective values are better.\n\nProblem: the Rastrigin function in 10 dimensions, x in [-5.12, 5.12]^10. It is highly multimodal (a regular grid of local minima).\nEach SA run gets 10000 objective evaluations.\nSA rules: every iteration perturbs ALL coordinates with Gaussian noise of standard deviation step * (upper bound - lower bound), clipped to the bounds. A better candidate is always accepted; a worse one is accepted with probability exp(-delta / T). T falls linearly from the initial temperature to 0 over the budget.\n\nYou choose two parameters (both can span several orders of magnitude):\n- temperature: initial temperature T, between 0.001 and 1000\n- step: noise size as a fraction of the variable range, between 0.001 and 0.5\n\nConfigurations tried so far (each scored by 5 SA runs; values are medians; \"best@p%\" is the best value found after p% of the budget):\n#1: temperature=1 step=0.1 -> final 43.79 | best@1%=105.1 best@10%=66.57 best@25%=53.96 best@50%=48.7 best@100%=43.79\n#2: temperature=10 step=0.07 -> final 48.55 | best@1%=100.8 best@10%=69.94 best@25%=61.91 best@50%=56.42 best@100%=48.55\n#3: temperature=1 step=0.12 -> final 44.63 | best@1%=99.51 best@10%=70.97 best@25%=57.6 best@50%=48.42 best@100%=44.63\n#4: temperature=1 step=0.13 -> final 52.91 | best@1%=99.11 best@10%=70.79 best@25%=70.79 best@50%=60.96 best@100%=52.91\n#5: temperature=1 step=0.14 -> final 47.84 | best@1%=103.2 best@10%=68.8 best@25%=55.58 best@50%=47.84 best@100%=47.84\n#6: temperature=1 step=0.24 -> final 62.19 | best@1%=105.9 best@10%=80.32 best@25%=76.19 best@50%=63.39 best@100%=62.19\n#7: temperature=1 step=0.06 -> final 60.32 | best@1%=117.4 best@10%=64.51 best@25%=64.51 best@50%=64.51 best@100%=60.32\n#8: temperature=1 step=0.11 -> final 45.27 | best@1%=105.4 best@10%=53.69 best@25%=52.23 best@50%=46.24 best@100%=45.27\n#9: temperature=1 step=0.16 -> final 46.96 | best@1%=94.01 best@10%=53.84 best@25%=53.84 best@50%=53.84 best@100%=46.96\n#10: temperature=1 step=0.18 -> final 55.01 | best@1%=94.86 best@10%=69.15 best@25%=61.05 best@50%=61.05 best@100%=55.01\n#11: temperature=1 step=0.19 -> final 53.03 | best@1%=96.66 best@10%=66.69 best@25%=59.83 best@50%=57.99 best@100%=53.03\nBest so far: #1 with final 43.79.\n\nYou may try 12 configurations in total; this is number 12. Propose the next configuration.\nAnswer with ONE line of JSON only, for example {\"temperature\": 3.0, \"step\": 0.05, \"reason\": \"one short sentence\"}",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed": 2.989892300000065,
+  "meta": {
+    "eval_count": 32,
+    "prompt_eval_count": 1129,
+    "total_duration": 951173400
+  },
+  "cached_at": "2026-12-02T00:20:20"
+}
