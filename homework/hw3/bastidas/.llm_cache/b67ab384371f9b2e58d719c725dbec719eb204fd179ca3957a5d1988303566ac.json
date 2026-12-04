@@ -1,0 +1,23 @@
+{
+ "text": "```python\ndef priority_v2(i, j, unvisited, D, start):\n    \"\"\"Improve greedy approach by considering the shortest path through other cities.\"\"\"\n    shortest_paths = [D[i, k] + D[k, j] for k in unvisited if k != start]\n    return -min(shortest_paths) if shortest_paths else float('inf')\n```",
+ "status": "ok",
+ "tokens_in": 408,
+ "tokens_out": 77,
+ "ollama_total_s": 1.743,
+ "done_reason": "stop",
+ "backend": "ollama",
+ "model": "qwen2.5:3b",
+ "temperature": 0.8,
+ "seed": 1003,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert in combinatorial optimization. You write short, correct Python functions. You answer with one Python code block only."
+  },
+  {
+   "role": "user",
+   "content": "We build a Travelling Salesman tour greedily. Starting at city `start`, we repeatedly move from the current city `i` to the unvisited city `j` with the HIGHEST value of `priority(i, j, unvisited, D, start)`.\n\nArguments:\n- i, j, start: integer city indices.\n- unvisited: numpy int array with the cities not visited yet (it contains j).\n- D: numpy array (n x n) of Euclidean distances, D[a, b].\nThe function must return one finite float. `np` (numpy) and `math` are already available; do not import anything else, do not read files.\n\nScore = average tour length divided by the nearest-neighbour tour length, over 8 random instances with 30 cities. LOWER is better; 1.000 means the same as nearest neighbour.\n\n```python\n# score = 1.1719\ndef priority_v0(i, j, unvisited, D, start):\n    \"\"\"Improve greedy approach by considering the shortest path through the start city.\"\"\"\n    shortest_path = D[i, j] + D[j, start] + D[start, i]\n    return -shortest_path\n```\n\n```python\n# score = 1.0000\ndef priority_v1(i, j, unvisited, D, start):\n    \"\"\"Nearest neighbour: prefer the closest unvisited city.\"\"\"\n    return -D[i, j]\n```\n\nWrite `priority_v2`, an improved version of `priority_v1` that should get a lower score. Use a different idea if the previous ones did not help. Output only one ```python code block containing `def priority_v2(i, j, unvisited, D, start):`."
+  }
+ ],
+ "latency_s": 1.745
+}

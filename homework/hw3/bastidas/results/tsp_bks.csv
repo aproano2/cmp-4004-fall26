@@ -1,0 +1,4 @@
+n,instance_seed,bks_length,method,tour,wall_s
+20,20250826,375.0371,"300 reinicios de 2-opt+Or-opt (delta, sin presupuesto)",8 7 10 1 4 12 9 13 0 16 14 18 19 3 6 2 5 15 11 17,5.0
+30,20250836,500.4086,"300 reinicios de 2-opt+Or-opt (delta, sin presupuesto)",3 17 19 16 9 12 0 11 14 22 25 23 10 28 27 24 13 8 2 6 20 26 29 1 15 18 5 21 4 7,16.5
+50,20250856,589.4498,"300 reinicios de 2-opt+Or-opt (delta, sin presupuesto)",34 27 3 24 35 23 25 22 8 38 18 10 12 30 44 47 9 1 15 17 28 40 36 0 48 45 32 2 33 46 6 41 4 13 43 37 26 31 49 14 19 7 39 16 29 42 11 5 21 20,84.8
