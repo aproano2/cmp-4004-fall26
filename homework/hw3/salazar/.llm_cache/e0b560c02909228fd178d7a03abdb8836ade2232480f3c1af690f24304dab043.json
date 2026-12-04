@@ -1,0 +1,12 @@
+{
+ "modelo": "qwen2.5:3b",
+ "opciones": {
+  "temperature": 0.7,
+  "seed": 1004
+ },
+ "prompt": "You are helping to design a heuristic for the Travelling Salesman Problem (TSP).\nA tour is built greedily: it starts at city `inicio`, and at every step we call\nprioridad(actual, candidata, dist, sin_visitar, inicio) for every unvisited city\n`candidata` and move to the one with the HIGHEST score.\n- `actual` is the current city (int), `inicio` is the start city (int).\n- `dist` is a numpy n x n matrix of Euclidean distances.\n- `sin_visitar` is the list of unvisited cities (it includes `candidata`).\nThe tour finally returns to `inicio`. Shorter tours are better.\n\nThese are the best versions found so far, with their mean tour length on our\ntraining instances (lower is better):\n\n# version A: mean tour length 541.87\ndef prioridad(actual, candidata, dist, sin_visitar, inicio):\n    \"\"\"Nearest neighbour: prefer the closest unvisited city.\"\"\"\n    return -dist[actual][candidata]\n\nWrite a NEW version of `prioridad` that you expect to produce SHORTER tours than\nall versions above. Rules: keep exactly the same signature; you may only import\nmath or numpy; it is called about n*n times, so keep it fast; return a float.\nReply with a single Python code block and nothing else.",
+ "texto": "```python\nimport numpy as np\nimport math\n\ndef prioridad(actual, candidata, dist, sin_visitar, inicio):\n    \"\"\"Improve heuristic: prefer the second closest unvisited city.\n    If two cities are equally close, prefer the one with the higher distance from the start city.\n    \"\"\"\n    distances = [dist[actual][candidata_i] for candidata_i in sin_visitar]\n    sorted_distances = sorted(distances)\n    if len(sorted_distances) < 2:\n        return -dist[actual][candidata]\n    # Prefer the second closest city (breaking ties based on distance from the start city)\n    nearest_second = sorted_distances[1]\n    return -np.argmin([dist[actual][candidata_i] for candidata_i in sin_visitar if dist[actual][candidata_i] == nearest_second])\n```",
+ "tokens_entrada": 326,
+ "tokens_salida": 181,
+ "tiempo_s": 4.217
+}
