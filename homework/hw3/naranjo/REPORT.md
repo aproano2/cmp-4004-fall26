@@ -2,48 +2,46 @@
 
 ## Setup and methods
 
-**Problems and instances.** Two continuous minimization functions, Rastrigin and Rosenbrock, were evaluated at dimensions D = 2, 10 and 30, with domains [-5.12, 5.12]^D and [-5, 10]^D, respectively. Both have a known global minimum of zero. The Traveling Salesman Problem (TSP) was also evaluated, aiming to minimize the length of a closed tour that visits each city once. Ten instances per size were generated, with cities uniformly distributed in the unit square (`instance_seed` 1000–1009). In addition to the required sizes (20, 30 and 50), we included 100 cities to meet the Duel Scorecard's four-size requirement for TSP.
+**Problems and instances.** Rastrigin and Rosenbrock were minimized at dimensions D = 2, 10 and 30, with domains [-5.12, 5.12]^D and [-5, 10]^D, respectively. Both have a known global minimum of zero. The Traveling Salesman Problem (TSP) minimizes the length of a closed tour visiting each city once. We generated ten instances per size, with cities uniformly distributed in the unit square (`instance_seed` 1000–1009). We added 100 cities to the required sizes (20, 30 and 50) to meet the Duel Scorecard's four-size requirement for TSP.
 
-**Metaheuristics.** Three algorithms were used to minimize the objective function without requiring derivatives:
+**Metaheuristics.** Three derivative-free algorithms were used:
 
-- **GA (Genetic Algorithm):** maintains 30 candidate solutions and selects parents through binary tournaments. It combines their variables through arithmetic crossover and applies Gaussian mutations with probability 1/D per variable (σ = 0.1 × range). The offspring replaces the worst individual if it improves upon it, preserving the best solutions.
-- **SA (Simulated Annealing):** simultaneously modifies all coordinates through Gaussian perturbations (σ = 0.1 × range). It accepts improvements and probabilistically accepts worse solutions using the Metropolis criterion, allowing it to escape local minima. It uses an initial temperature T₀ = 1 and linear cooling over evaluations.
-- **PSO (Particle Swarm Optimization):** uses 30 particles that update their positions based on their previous velocity, personal best position and global best position. Parameters were set to w = 0.7, c₁ = c₂ = 1.5, with a velocity limit of 20% of the range.
+- **GA (Genetic Algorithm):** population of 30, binary tournament selection, arithmetic crossover and Gaussian mutation with probability 1/D per variable (σ = 0.1 × range). A better offspring replaces the worst individual.
+- **SA (Simulated Annealing):** perturbs all coordinates (Gaussian noise, σ = 0.1 × range). It accepts improvements and sometimes worse solutions using the Metropolis criterion, with initial temperature T₀ = 1 and linear cooling over evaluations.
+- **PSO (Particle Swarm Optimization):** 30 particles move using their previous velocity, personal best and global best positions, with w = 0.7, c₁ = c₂ = 1.5 and a velocity limit of 20% of the range.
 
-SA was rewritten from scratch by Diego without AI assistance; GA and PSO were written with AI assistance.
+GA and PSO were developed with AI assistance. SA was rewritten from scratch by Diego without AI assistance (see `AI_LOG.md`).
 
-For TSP, these metaheuristics use *random keys*: each city is assigned a continuous value between zero and one; sorting these values produces a feasible tour.
+For TSP, all three use *random keys*: sorting a vector of continuous values in [0, 1] produces a feasible tour.
 
-**Baselines.** These determine whether the complexity of metaheuristics provides improvements over simpler alternatives:
+**Baselines.**
 
-- **Random Search:** generates solutions through uniform sampling and retains the best one.
-- **Hill Climbing with restarts:** modifies one randomly selected coordinate (σ = 0.1 × range) and accepts only improvements. After 100 consecutive attempts without improvement, it restarts from another random point.
-- **Nearest Neighbour + 2-opt:** constructs a tour by visiting the nearest available city, then exchanges two edges, accepting the first improvement found. Each candidate tour consumes one evaluation. Upon reaching a local optimum, the algorithm restarts from another city.
+- **Random Search:** samples uniformly and retains the best value.
+- **Hill Climbing with restarts:** perturbs one random coordinate (σ = 0.1 × range), accepts only improvements and restarts after 100 unsuccessful steps.
+- **Nearest Neighbour + 2-opt:** constructs a tour by selecting the nearest unvisited city, then accepts the first improving 2-opt move. Each candidate tour costs one evaluation. At a local optimum it restarts from another start city, then uses random tours after exhausting those starts.
 
-**Experimental protocol.** We allocated 1,000 objective evaluations per decision variable using the week-11 `Budget` wrapper. All methods consumed exactly the same budget within each scenario, regardless of their iterations; `run_all.py` verifies this condition. Default hyperparameters and 10 seeds (0–9) were used, yielding 300 continuous-problem runs and 2,000 TSP runs. The best-so-far value was recorded every B/200 evaluations. The study took 4.5 minutes using 16 logical cores, Windows, Python 3.12 and NumPy.
+**Protocol.** The week-11 `Budget` wrapper allocates 1,000 objective evaluations per variable. `run_all.py` checks that every method consumes the full budget within each scenario. Default hyperparameters and ten seeds (0–9) yielded 300 continuous and 2,000 TSP runs. Best-so-far values were logged every B/200 evaluations. The study took 4.5 minutes on 16 logical cores (AMD Ryzen 9 270 w/ Radeon 780M Graphics; Windows, Python 3.12, NumPy).
 
-CPU: AMD Ryzen 9 270 w/ Radeon 780M Graphics
-
-Reproduce: `python code/run_all.py && python code/aggregate.py && python code/plots.py`; hyperparameter study and LLM arm: `python code/sa_tuning.py && python code/llm_tuner.py && python code/tuning_report.py`.
+Reproduce: `python code/run_all.py && python code/aggregate.py && python code/plots.py`; tuning: `python code/sa_tuning.py && python code/llm_tuner.py && python code/tuning_report.py`.
 
 ## Duel Scorecard
 
-Classical = the best classical method per problem (GA, SA, PSO or the problem-specific baselines). LLM and Hybrid: the SA-tuning task (Rastrigin 10D / Rosenbrock 10D / TSP-30); LLM = the model's first configuration, no feedback; Hybrid = the 12-round loop scored by SA.
+Classical = best classical method per problem; LLM = SA with the model's first configuration (no feedback); Hybrid = SA with the configuration selected through 12 proposals. Both LLM columns use SA, not direct LLM optimization. Quality values compare Rastrigin 10D, Rosenbrock 10D and TSP-30, respectively.
 
 | Axis | Classical | LLM | Hybrid | Evidence |
 |---|---|---|---|---|
-| Correctness | Median final value: Rastrigin 30D 0.13 (GA), Rosenbrock 30D 17.9 (PSO), TSP n = 100 gap 1.6 % (NN + 2-opt) | First configuration, test: 55.4 / 276 / 119 % gap (default SA 46 / 260 / 111 %) | 46 / 9.3 / 119 %; random tuner 45 / 4.6 / 99 % | `results/summary.md`, `results/tuning_summary.md` |
-| Guarantee | None: best value found within the evaluation budget, with no optimality certificate | None; 1/181 answers unparsable, 25 clipped | Best of 12 evaluator-scored configurations; no claim on test seeds | `code/llm_tuner.py` |
-| Cost | Fixed at 1 000 evaluations per variable (e.g. 100 000 for TSP n = 100) | ~330 input + 33 output tokens | ~9 000 input + 400 output tokens per run, plus the 60 SA runs every tuner pays | `results/summary.csv`, `results/tuning_llm_calls.csv` |
-| Latency | Median 0.03–7.1 s per run, depending on method and size; p95 in the CSV | 2.9 s per call (p95 3.0 s) | ~35 s model time per run + 26–110 CPU-s of SA | `results/summary.csv`, `results/tuning_llm_calls.csv` |
-| Reproducibility | 1 distinct answer per seed (fixed seeds, checked by unit tests) | Temperature 0.7: 3–4 distinct first answers in 5 seeds; cache replay identical | 3–5 distinct chosen configurations in 5 repeats; rerun identical | `code/test_*.py`, `.llm_cache/` |
-| Scaling | Metaheuristic TSP gaps grow with n (GA 17 % → 89 %); NN + 2-opt stays below 2 % | Not measured (one size per problem) | Prompt grows ~75 tokens per tried configuration | `fig/scaling.png`, `results/tuning_llm_calls.csv` |
-| Interpretability | The final tour or vector can be checked by re-evaluating it, but the search gives no explanation of why it was found | A reason per proposal; matches the change in 39 % of directional claims | Readable trajectory, but explains less than the heatmap | `fig/llm_proposals.png` |
-| Failure mode | Stagnation: SA close to random search on TSP n = 100 and Rastrigin 30D; PSO stalls in a local minimum on Rastrigin | Anchoring: 45 % of temperatures are T₀ = 100 | Stagnation: 62 of 180 slots repeated or clipped | `fig/convergence_*.png`, `results/tuning_summary.md` |
+| Correctness (solution quality) | 0.073 (GA) / 2.81 (PSO) / 0% gap (NN + 2-opt) | 55.4 / 276 / 119% gap | 46.0 / 9.34 / 119% gap | `results/summary.md`, `results/tuning_summary.md` |
+| Guarantee | No global optimality certificate | No optimality guarantee | Best of 12 scored slots; no guarantee on test seeds | `code/llm_tuner.py` |
+| Cost | 1,000 evaluations per variable | ~330 input + 33 output tokens for the first proposal | ~9,000 input + 400 output tokens per tuning repeat; nominal 60 SA runs, with memoization | `results/summary.csv`, `results/tuning_llm_calls.csv` |
+| Latency | Median 0.023–7.1 s per run; p95 in CSV | Model calls: median 2.9 s, p95 3.0 s | ~35 s model time per repeat; SA slot times reported separately | `results/summary.csv`, `results/tuning_llm_calls.csv`, `results/tuning_history.csv` |
+| Reproducibility | Fixed-seed reproducibility checked by unit tests | 3–4 distinct first configurations in five repeats | 3–5 distinct selected configurations in five repeats; cached replay | `code/test_*.py`, `.llm_cache/` |
+| Scaling | TSP gaps grow with n (GA 17% → 89%); NN + 2-opt median below 2% | Not measured across sizes | Not measured across sizes; prompt grows with history | `fig/scaling.png`, `results/tuning_llm_calls.csv` |
+| Interpretability | Objective values logged; final solutions not retained | Short reasons accompany proposals | 39% of directional claims match recorded changes; heatmap provides additional evidence | `code/optimization.py`, `fig/llm_proposals.png` |
+| Failure mode | SA close to random on large TSP; PSO stagnation on Rastrigin | 1/181 calls unparsable | 37 duplicate and 25 clipped slots out of 180 | `fig/convergence_*.png`, `results/tuning_summary.md` |
 
 ## Results and convergence
 
-The table presents the median final best objective values (lower is better). Complete statistics (mean, standard deviation, median and interquartile spread) are available in `results/summary.md`; raw convergence traces are in `results/*_trace.csv`.
+Median final best values (lower is better). Mean, standard deviation and quartiles are in `results/summary.md`; raw convergence traces are in `results/*_trace.csv`. Figures show medians and IQR bands against objective evaluations.
 
 | Problem | Size | GA | SA | PSO | Random | Heuristic baseline |
 |---|---|---|---|---|---|---|
@@ -58,21 +56,21 @@ The table presents the median final best objective values (lower is better). Com
 | TSP gap (%) | 50 | 53.0 | 221 | 125 | 241 | **0.7** |
 | TSP gap (%) | 100 | 88.8 | 424 | 258 | 430 | **1.6** |
 
-The TSP gap represents the percentage of additional distance relative to the best tour found experimentally for each instance. A zero gap does not certify global optimality.
+TSP gaps measure additional distance relative to the best experimentally observed tour per instance, not a certified optimum.
 
 ![Rastrigin convergence](fig/convergence_rastrigin.png)
 ![Rosenbrock convergence](fig/convergence_rosenbrock.png)
 ![TSP convergence](fig/convergence_tsp.png)
 
-**Random Search was competitive against SA.** For TSP with 100 cities, both achieved similar gaps (430% and 424%, respectively). On Rastrigin 30D, SA achieved 246 compared with 339, and its convergence curve nearly stopped improving after the first few thousand evaluations. The predefined flag rule (Random Search outperforms a method in ≥ 25% of paired runs) was triggered only on Rosenbrock 2D, where it outperformed SA and Hill Climbing in 30% of runs.
+**Random Search was competitive against SA.** On TSP-100 their median gaps were 430% and 424%, respectively. On Rastrigin 30D, SA achieved 246 versus 339 for Random Search, with little improvement after the first few thousand evaluations. The flag rule (random wins ≥25% of paired runs or has a median no worse than the method) triggered only on Rosenbrock 2D: random beat SA and Hill Climbing in 30% of paired runs each.
 
-**Scaling.** GA went from 0.073 to 0.13 between Rastrigin 10D and 30D, while PSO's objective value increased approximately sixfold. In TSP, the metaheuristics' gaps increased with problem size, while NN + 2-opt maintained median gaps below 2%, under budgets proportional to dimensionality.
+**Scaling.** From Rastrigin 10D to 30D, GA's median increased from 0.073 to 0.13 and PSO's approximately sixfold. TSP metaheuristic gaps increased with size, while NN + 2-opt remained below 2%, under budgets proportional to size.
 
 ![Scaling](fig/scaling.png)
 
 ## Hyperparameter study
 
-We tuned SA, the weakest metaheuristic: 7 initial temperatures T₀ ∈ {10⁻³, …, 10³} × 6 steps ∈ {0.001, …, 0.3} (σ / range), 5 tuning seeds (100–104) per cell, on Rastrigin 10D, Rosenbrock 10D and TSP n = 30. TSP used separate tuning instances (2000–2004). The variance shares are of log₁₀(final value), from a two-way ANOVA with replication. Full grids are in `results/tuning_summary.md`.
+We tuned SA, the weakest of the three metaheuristics in the main comparison: seven temperatures T₀ ∈ {10⁻³, …, 10³} × six steps ∈ {0.001, …, 0.3} (σ / range), with five tuning seeds (100–104) per cell, on Rastrigin 10D, Rosenbrock 10D and TSP-30. TSP used separate tuning instances (2000–2004). Variance shares refer to log₁₀(final value), from a two-way ANOVA with replication. Full grids: `results/tuning_summary.md`.
 
 | Problem | T₀ | Step | Interaction | Seed noise | Best cell (T₀, step) | Test, seeds 0–9: default → best cell |
 |---|---|---|---|---|---|---|
@@ -82,23 +80,18 @@ We tuned SA, the weakest metaheuristic: 7 initial temperatures T₀ ∈ {10⁻³
 
 ![SA hyperparameter heatmap](fig/hparam_heatmap_sa.png)
 
-**Step mattered most. Temperature mattered only through its interaction with step.**
-
-- **Rosenbrock:** step explains 85 % of the variance. Shrinking it from 0.1 to 0.003 takes SA from 260 to 2.87, level with PSO (2.81), because large moves leave the narrow valley.
-- **Rastrigin:** every T₀ ≤ 0.1 gives identical rows, because SA rejects all uphill moves and becomes greedy. The best cell needs T₀ ≈ 10 (the cosine amplitude) *and* a small step (32 % interaction).
-- **Limits of tuning:** tuned SA still trails hill climbing on Rastrigin (25.2 vs 0.47) and GA on TSP (81 % vs 31 % gap). Perturbing every coordinate at once is the handicap, and no (T₀, step) removes it.
+Step size dominated Rosenbrock (85% of variance); its best tested setting brought SA close to PSO (2.87 vs 2.81). This is consistent with smaller moves in a narrow valley. In Rastrigin, interaction was the largest factor (32%); temperatures ≤0.1 produced identical reported median rows. In TSP, temperature explained more variance than step (31% vs 22%). Tuned SA still trailed Hill Climbing on Rastrigin and GA on TSP; simultaneous coordinate perturbations are a possible limitation.
 
 ## LLM arm
 
-**Choice: option B, the LLM as SA tuner.** SA was our clear loser, and the grid above is a ground truth to judge tuners against. Option B runs no generated code, so it measures the model's judgement alone. Model: `qwen2.5:3b` on CPU through Ollama, using the course harness `aicourse/`, with answers cached in `.llm_cache/`. Sampling temperature 0.7, seed = repeat.
+**Choice: option B, LLM as SA tuner.** SA performed poorly at default settings; the full grid provides an experimental reference. The model proposes parameters rather than executable code. We used `qwen2.5:3b` on CPU through Ollama and the course harness `aicourse/`, caching responses in `.llm_cache/`. Sampling temperature was 0.7, with seed = repeat.
 
 **Protocol and equal budget.**
 
-- **Tuners:** the LLM, log-uniform random search and a cell-centred 4 × 3 grid search the same box (T₀ ∈ [10⁻³, 10³], step ∈ [10⁻³, 0.5]).
-- **Equal budget:** each tuner evaluates **exactly 12 configurations**, each scored by the median of 5 full-budget SA runs, so all spend the same objective evaluations. The LLM's tokens and time come on top.
-- **Prompt:** the problem, SA's update rule, the bounds and, for each configuration tried, its median final value and best-so-far at 1/10/25/50/100 % of the budget.
-- **Answers:** JSON `{temperature, step, reason}`. Out-of-range values are clipped and unparsable answers retried once.
-- **Repeats and test:** LLM and random run 5 times. Each chosen configuration is re-run on the reported seeds.
+- The LLM, log-uniform Random Search and cell-centred 4 × 3 Grid Search used the same bounds (T₀ ∈ [10⁻³, 10³], step ∈ [10⁻³, 0.5]).
+- Each tuner received **12 configuration slots**, scored on the same five tuning seeds using full-budget SA. Repeated configurations consumed a slot but reused earlier evaluations through memoization. Thus the nominal evaluation budget is equal, not necessarily the number of new evaluations executed.
+- The prompt described the problem, SA rules, bounds, previous configurations, median final values and best-so-far at 1/10/25/50/100% of the budget. Responses used JSON `{temperature, step, reason}`; out-of-range values were clipped and unusable answers retried once.
+- LLM and random tuners ran five repeats; grid was deterministic. Selected configurations were tested on seeds 0–9 (TSP: ten instances).
 
 | Test median of the chosen configuration | Rastrigin 10D | Rosenbrock 10D | TSP-30 gap % |
 |---|---|---|---|
@@ -109,46 +102,35 @@ We tuned SA, the weakest metaheuristic: 7 initial temperatures T₀ ∈ {10⁻³
 | Grid 4 × 3 | 53.9 | 4.33 | **78.9** |
 | Reference: full 7 × 6 grid (42 configurations) | 25.2 | 2.87 | 81.1 |
 
-Brackets show the min–max over 5 tuner repeats.
+Brackets show min–max across five repeats. The full grid has a larger budget and is not an equal-budget competitor.
 
 ![Tuning curves](fig/tuning_curves.png)
 
-**Random search beat the LLM tuner on all three problems, and the 12-point grid beat it on two.** The model did use the feedback: on Rosenbrock it shrank the step every round (tuning score 258 → 8.8). It lost for three reasons (`fig/llm_proposals.png`):
-
-1. *Anchoring.* 91 % of its temperatures are powers of ten and 45 % are T₀ = 100, which it never revised.
-2. *One-factor line search.* It changes only the step.
-3. *Wasted slots.* 37 of 180 slots repeat an earlier configuration and 25 are clipped, leaving 4–12 distinct configurations per run.
+**Random search achieved lower test medians than the LLM on all three problems; the 12-point grid did so on two.** On Rosenbrock, the LLM's median tuning score improved from 258 to 8.8. Nevertheless, 91% of proposed temperatures were powers of ten and 45% were T₀ = 100. Several repeats mainly varied step size. Of 180 slots, 37 were flagged duplicate and 25 clipped, with 4–12 distinct configurations per repeat.
 
 ![LLM proposals](fig/llm_proposals.png)
 
-**Cost.** 181 calls, **1 unparsable answer (0.6 %)**, 134 904 input + 6 160 output tokens, 8.7 min of wall-clock (2.9 s per call; Ollama's own timer reports 2.5 min). That is about 35 s of model time per tuning run, similar to the run's 26–110 CPU-seconds of SA.
+**Cost.** 181 calls, one unparsable response (0.6%), 134,904 input and 6,160 output tokens, and 8.7 min accumulated client wall-clock (2.9 s per call on average; Ollama's timer: 2.5 min). This is about 35 s of model time per tuning repeat. SA times in `tuning_history.csv` are sums of elapsed run times, reused for memoized slots; they are not actual total execution time or CPU time.
 
-**Interpretability.** Each proposal carries a reason ("slightly lower step size to potentially improve exploration in narrow valley"). That is the explanation a tuned parameter vector never gives, but checked against the numbers it mostly is not one. Of 160 reasons that state a direction, 62 (39 %) match the change made, 21 contradict it and 77 claim a change that never happened (keyword heuristic). The reasons are generic exploration/exploitation phrases, the same across problems, and never cite the convergence curves. What is interpretable is the logged trajectory (fixed T₀, shrinking step), which also shows why it fails. The heatmap explains why step matters better than all 180 reasons. This 3B model produced plausible text, not a model of the landscape.
+**Interpretability.** The model provided reasons, e.g. "slightly lower step size to potentially improve exploration in narrow valley". A keyword heuristic evaluated 160 directional claims: 62 (39%) matched the parameter change, 21 contradicted it and 77 described a change when the value was unchanged. This is not a complete semantic evaluation. The logged trajectories and heatmap provide clearer evidence of how the parameters affected performance.
 
 ## No Free Lunch
 
-No algorithm dominated all scenarios. The differences can be explained by the mathematical structure of each problem:
+No algorithm dominated all scenarios. Problem structure offers possible explanations:
 
-- **Rastrigin:** is separable and multimodal. Improving one coordinate does not worsen the others, which favors GA's per-variable crossover and mutation and explains Hill Climbing's competitiveness. PSO may converge prematurely to local minima, while SA's simultaneous perturbations make improvements harder to find in higher dimensions.
-- **Rosenbrock:** its variables are coupled in a narrow, curved valley. PSO's coordinated movements may help it navigate this valley, whereas Hill Climbing moves along individual coordinates. PSO achieved the best medians; in 30D, its interquartile interval [4.6, 57.4] overlaps substantially with GA's [14.2, 74.6], leaving no conclusive winner.
-- **TSP:** NN + 2-opt directly exploits the discrete structure of the problem by modifying the edges that determine tour length. In contrast, small changes in multiple *random keys* can alter numerous connections. GA achieved the lowest gap among the metaheuristics at every size, but did not outperform the specialized baseline.
+- **Rastrigin:** separable and multimodal. Independent coordinate improvements favor GA's crossover and mutation and coordinate-wise Hill Climbing. PSO may converge prematurely, while SA's simultaneous perturbations can make improvements harder in high dimensions.
+- **Rosenbrock:** coupled variables form a narrow, curved valley. PSO's coordinated moves may help navigate it, unlike coordinate-wise search. PSO had the lowest medians; at 30D its quartile interval [4.6, 57.4] overlaps GA's [14.2, 74.6], so we do not claim a conclusive winner.
+- **TSP:** NN + 2-opt modifies edges directly. Random-key perturbations may alter many connections at once. GA had the lowest median gap among metaheuristics at every size, but the specialized baseline outperformed it.
 
 ## Where we may have been unfair
 
-- **Budget:** equal evaluations do not imply equal information or time. Nearest Neighbour accesses distances without consuming evaluations during construction; for TSP with 100 cities, GA takes 2.7 times as long as Random Search (`results/summary.csv`).
-- **Baselines:** we strengthened Hill Climbing after the pilot study: modifying all coordinates produced a median near 305 on Rastrigin 30D; modifying only one reduced the result to 4.07 in the final study.
-- **Representation:** random keys may disadvantage the metaheuristics on TSP. We did not evaluate a permutation-based GA or SA with 2-opt moves.
-- **Bias:** arithmetic crossover may favor GA because Rastrigin's optimum lies at the center of the domain. We did not evaluate a shifted version.
-- **Tuning:** only SA was tuned (42 grid cells plus 36 tuner runs). GA, PSO and the baselines ran at their defaults and might gain as much from the same effort. Tuned SA is reported separately and would change one ranking: it ties PSO on Rosenbrock 10D.
-- **LLM arm:** equal configurations is not equal cost (141 k tokens, 8.7 min). In the other direction, a 3B model is a weak tuner, the prompt was written once and never tuned, and sampling at 0.7 adds variance.
+- **Budget:** equal objective evaluations do not imply equal information or time. Nearest Neighbour reads distances without charging objective evaluations during construction. On TSP-100, GA took 2.7 times as long as Random Search (median).
+- **Baselines:** after a pilot, we strengthened Hill Climbing by changing all-coordinate perturbations to single-coordinate moves (Rastrigin 30D median near 305 in the pilot versus 4.07 in the final study).
+- **Representation:** random keys may disadvantage TSP metaheuristics; we did not test permutation GA or SA with 2-opt moves.
+- **Bias:** arithmetic crossover may favor GA on Rastrigin because its optimum is at the domain center. No shifted version was tested.
+- **Tuning:** only SA was tuned; GA, PSO and baselines retained defaults. Tuned SA is reported separately.
+- **LLM arm:** equal configuration slots do not imply equal actual evaluations (memoization), tokens or runtime. We tested one 3B model with one prompt and sampling temperature, limiting generalization.
 
 ## Conclusion: biological metaphors
 
-We ran no ACO or ABC, so we cannot rank ants against bees. For our three algorithms the answer is **memory structure and move operators, not the metaphor.**
-
-- **GA won Rastrigin at 10D and 30D:** its population of 30 with per-coordinate crossover suits a separable function, and elitism never loses the best solution.
-- **PSO won Rosenbrock:** personal and global bests give a correlated move that can follow a curved valley.
-- **SA came last:** it keeps one point and no memory. Tuning showed that its results depend on the step size relative to the valley's width (a factor of 90 on Rosenbrock), not on "annealing".
-- **On TSP, NN + 2-opt beat all three:** it moves in the space of edges.
-
-The metaphors earned their keep as names and as design intuition, not as explanations. The LLM arm says the same about language: the model's explanations sounded right and were mostly unrelated to what it did.
+The experiments suggest that memory and move operators matter more than biological metaphors. GA performed well on separable Rastrigin, PSO on coupled Rosenbrock, and NN + 2-opt on discrete TSP. SA tuning showed the importance of step size, especially on Rosenbrock. Biological metaphors offer design intuition, but do not explain performance independently of these mechanisms. We did not evaluate ACO or ABC. Similarly, the LLM's explanations did not reliably describe its parameter changes.
