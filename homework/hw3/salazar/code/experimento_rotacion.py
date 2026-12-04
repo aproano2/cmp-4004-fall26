@@ -6,6 +6,10 @@ una matriz ortogonal fija, Rastrigin deja de ser separable pero conserva su
 multimodalidad y su óptimo (en 0). Si la ventaja de ABC viene de la separabilidad,
 debería desaparecer al rotar.
 
+Control adicional: Rastrigin desplazada (óptimo movido a un punto fijo lejos del
+centro, sin rotar). Si algún método ganaba solo porque el óptimo está en el
+centro del dominio, debería perder su ventaja al desplazar.
+
 Mismo protocolo: dim 10, 100 000 evaluaciones, semillas 0..9, defaults sin tocar.
 """
 import csv
@@ -27,9 +31,19 @@ def rastrigin_rotada(x):
     return rastrigin(Q @ np.asarray(x))
 
 
+DESPLAZAMIENTO = np.random.default_rng(54321).uniform(-2.0, 2.0, D)
+
+
+def rastrigin_desplazada(x):
+    return rastrigin(np.asarray(x) - DESPLAZAMIENTO)
+
+
+FUNCIONES = {"original": rastrigin, "rotada": rastrigin_rotada, "desplazada": rastrigin_desplazada}
+
+
 def una(tarea):
     alg, variante, s = tarea
-    f = rastrigin if variante == "original" else rastrigin_rotada
+    f = FUNCIONES[variante]
     p = Problema("rastrigin_" + variante, "continuo", D, PRESUPUESTO, f)
     b = Budget(f, PRESUPUESTO)
     ALGORITMOS[alg](b, p, np.random.default_rng(s))
@@ -39,7 +53,7 @@ def una(tarea):
 
 if __name__ == "__main__":
     tareas = [(a, v, s) for a in ("abc", "ga", "pso", "sa", "hill_climbing", "aleatoria")
-              for v in ("original", "rotada") for s in range(10)]
+              for v in FUNCIONES for s in range(10)]
     with Pool(12) as pool:
         filas = pool.map(una, tareas)
     with open(RAIZ / "results" / "rotacion.csv", "w", newline="", encoding="utf-8") as f:
@@ -47,7 +61,7 @@ if __name__ == "__main__":
         w.writeheader()
         w.writerows(filas)
     for a in ("abc", "ga", "pso", "sa", "hill_climbing", "aleatoria"):
-        for v in ("original", "rotada"):
+        for v in FUNCIONES:
             vals = [float(r["mejor_valor"]) for r in filas if r["algoritmo"] == a and r["variante"] == v]
             q1, m, q3 = np.percentile(vals, [25, 50, 75])
             print(f"{a:14s} {v:9s} mediana {m:10.4g} IQR [{q1:.4g}, {q3:.4g}]")

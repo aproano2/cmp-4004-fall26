@@ -8,14 +8,15 @@ Trabajo del equipo (Daniel Salazar, Andretty Ochoa, Jalil Chano) para la [HW3](.
 
 ```
 python -m venv .venv && .venv\Scripts\activate
-pip install numpy matplotlib pytest requests nbformat nbclient ipykernel
+pip install numpy scipy matplotlib pytest requests nbformat nbclient ipykernel
 cd code
 python -m pytest tests -q                 # 258 pruebas
 python correr_todo.py                     # 510 corridas, unos 3 min con 16 procesos
-python experimento_rotacion.py            # Rastrigin rotada, ~1 min
+python experimento_rotacion.py            # Rastrigin rotada y desplazada, ~2 min
+python experimento_escalado.py            # TSP 20/30/50/100 × 10 instancias, ~10 min
 python estudio_hiper.py                   # GA: 160 corridas, ~6 min
 python brazo_llm.py                       # necesita Ollama con qwen2.5:3b; usa .llm_cache/
-python figuras.py && python figuras_llm.py
+python figuras.py && python figuras_llm.py && python figura_escalado.py
 python resumen.py
 python construir_notebook.py              # regenera y ejecuta el notebook
 ```
@@ -30,7 +31,7 @@ Con `.llm_cache/` presente, `brazo_llm.py` reproduce exactamente las mismas resp
 | `code/alg_ga.py`, `alg_sa.py`, `estudio_hiper.py` | GA y SA desde cero, estudio de hiperparámetros | Andretty |
 | `code/alg_pso.py`, `alg_abc.py`, `alg_aco.py`, `figuras.py` | Enjambre adaptado de la semana 11, figuras | Jalil |
 | `code/llm_ollama.py`, `evaluador_heuristicas.py`, `brazo_llm.py`, `figuras_llm.py` | Brazo LLM (opción A) | Daniel |
-| `code/experimento_rotacion.py`, `resumen.py`, `construir_notebook.py` | Experimento extra, tablas y notebook | Daniel |
+| `code/experimento_rotacion.py`, `experimento_escalado.py`, `figura_escalado.py`, `resumen.py`, `construir_notebook.py` | Experimentos extra (rotación, desplazamiento, escalado), pruebas estadísticas, tablas y notebook | Daniel |
 | `code/tests/` | Pruebas (los CSV de `datos_prueba/` son sintéticos, solo para probar figuras) | todos |
 | `results/` | CSV crudos: todas las semillas y configuraciones | — |
 | `fig/` | Figuras PNG | — |

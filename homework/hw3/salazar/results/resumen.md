@@ -139,16 +139,57 @@
 | tsp 30 | 5/5 | 2/5 |
 | tsp 50 | 5/5 | 2/5 |
 
-## Rastrigin 10 original vs rotada (100 000 evaluaciones, 10 semillas)
+## Pruebas de Mann-Whitney (dos colas, 10 contra 10 semillas)
 
-| método | original | rotada |
-|---|---|---|
-| abc | 0 [0, 1.1e-14] | 23.6 [22.5, 27.4] |
-| ga | 4.3e-14 [7.1e-15, 3.9e-13] | 9.45 [8.95, 12.7] |
-| pso | 2.49 [1.99, 2.98] | 12.4 [10.4, 17.7] |
-| sa | 34.6 [30.1, 37.2] | 35.6 [33.3, 37.4] |
-| hill_climbing | 12.4 [11.9, 14.9] | 14.4 [10.4, 15.9] |
-| aleatoria | 57.2 [53.8, 62.5] | 58.2 [53.7, 60.9] |
+p del ganador por mediana contra el segundo, y de la baseline heurística contra la mejor metaheurística. p < 0.05 = diferencia significativa.
+
+| problema | ganador | segundo | p | baseline heurística vs mejor metaheurística | p |
+|---|---|---|---|---|---|
+| rastrigin 2 | abc | ga | 0.17 | hill_climbing vs abc | 6.4e-05 |
+| rastrigin 10 | abc | ga | 0.019 | hill_climbing vs abc | 0.00013 |
+| rastrigin 30 | abc | ga | 0.00018 | hill_climbing vs abc | 0.00018 |
+| rosenbrock 2 | pso | hill_climbing | 0.00018 | hill_climbing vs pso | 0.00018 |
+| rosenbrock 10 | hill_climbing | abc | 0.021 | hill_climbing vs abc | 0.021 |
+| rosenbrock 30 | hill_climbing | abc | 0.026 | hill_climbing vs abc | 0.026 |
+| tsp 20 | aco | nn_2opt | 1 (idénticos) | nn_2opt vs aco | 1 (idénticos) |
+| tsp 30 | sa | nn_2opt | 0.57 | nn_2opt vs sa | 0.57 |
+| tsp 50 | aco | nn_2opt | 0.0021 | nn_2opt vs aco | 0.0021 |
+
+## Estudio de hiperparámetros: qué parte de la varianza explica cada factor
+
+ANOVA de dos vías con réplicas sobre log10(valor + 1e-12), 5 semillas por celda.
+
+| problema | población | mutación | interacción | ruido entre semillas |
+|---|---|---|---|---|
+| rastrigin | 2 % | 69 % | 25 % | 4 % |
+| tsp | 6 % | 46 % | 13 % | 35 % |
+
+## Escalado en TSP: 4 tamaños × 10 instancias (presupuesto 1 000 × n)
+
+Brecha (%) contra el mejor tour visto en cada instancia: mediana [Q1, Q3]. Las construcciones (vecino más cercano y las heurísticas del brazo LLM) no hacen búsqueda.
+
+| método | n = 20 | n = 30 | n = 50 | n = 100 | tiempo mediano n = 100 (s) |
+|---|---|---|---|---|---|
+| aco | 0.0 [0.0, 0.0] | 0.1 [0.0, 0.8] | 0.5 [0.1, 1.3] | 1.0 [0.1, 2.0] | 270.57 |
+| nn_2opt | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.3] | 0.6 [0.0, 1.6] | 1.0 [0.0, 2.0] | 1.89 |
+| sa | 0.0 [0.0, 0.5] | 0.1 [0.0, 0.8] | 1.4 [0.1, 4.3] | 2.9 [0.6, 3.9] | 3.05 |
+| ga_parametrico_mejor | 10.2 [7.1, 14.6] | 9.6 [4.8, 12.3] | 7.1 [5.0, 10.0] | 7.9 [7.1, 9.9] | 0.20 |
+| aleatoria_parametrica_mejor | 5.9 [3.1, 8.9] | 6.5 [4.8, 8.9] | 8.5 [7.8, 10.0] | 11.4 [9.7, 12.4] | 0.19 |
+| funsearch_llm_mejor | 10.0 [3.2, 18.2] | 14.4 [11.8, 17.6] | 18.6 [14.2, 20.5] | 20.0 [17.8, 21.4] | 0.26 |
+| vecino_cercano | 12.3 [7.5, 23.2] | 16.9 [13.6, 21.7] | 24.7 [19.8, 28.8] | 21.9 [18.5, 25.8] | 0.03 |
+| ga | 2.6 [1.6, 3.9] | 3.3 [1.3, 5.2] | 11.6 [9.3, 14.4] | 26.1 [22.9, 28.9] | 5.64 |
+| aleatoria | 77.3 [64.8, 83.9] | 133.3 [124.9, 141.2] | 254.8 [235.5, 260.9] | 429.7 [418.7, 438.5] | 2.20 |
+
+## Rastrigin 10 original, rotada y desplazada (100 000 evaluaciones, 10 semillas)
+
+| método | original | rotada | desplazada |
+|---|---|---|---|
+| abc | 0 [0, 1.1e-14] | 23.6 [22.5, 27.4] | 0 [0, 1.4e-14] |
+| ga | 4.3e-14 [7.1e-15, 3.9e-13] | 9.45 [8.95, 12.7] | 9.9e-14 [4.3e-14, 1.4e-13] |
+| pso | 2.49 [1.99, 2.98] | 12.4 [10.4, 17.7] | 2.98 [2.98, 4.97] |
+| sa | 34.6 [30.1, 37.2] | 35.6 [33.3, 37.4] | 32.9 [29.6, 39] |
+| hill_climbing | 12.4 [11.9, 14.9] | 14.4 [10.4, 15.9] | 12.9 [11.2, 14.4] |
+| aleatoria | 57.2 [53.8, 62.5] | 58.2 [53.7, 60.9] | 59.2 [53.6, 60.4] |
 
 ## Brazo LLM (opción A): 40 heurísticas candidatas por corrida, 10 semillas
 

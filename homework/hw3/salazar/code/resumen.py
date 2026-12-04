@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import mannwhitneyu
 
 RAIZ = Path(__file__).resolve().parents[1]
 RES = RAIZ / "results"
@@ -67,20 +68,93 @@ def principal(out):
     out.append("")
 
 
+def pruebas(out):
+    """Mann-Whitney (dos colas) entre el ganador de cada problema y los demás."""
+    g = defaultdict(list)
+    for r in leer("finales.csv"):
+        g[(r["problema"], int(r["tamano"])), r["algoritmo"]].append(float(r["mejor_valor"]))
+    problemas = sorted({k for k, _ in g})
+    out.append("## Pruebas de Mann-Whitney (dos colas, 10 contra 10 semillas)\n")
+    out.append("p del ganador por mediana contra el segundo, y de la baseline heurística contra "
+               "la mejor metaheurística. p < 0.05 = diferencia significativa.\n")
+    out.append("| problema | ganador | segundo | p | baseline heurística vs mejor metaheurística | p |\n|---|---|---|---|---|---|")
+    for k in problemas:
+        algs = sorted((a for kk, a in g if kk == k), key=lambda a: np.median(g[k, a]))
+        def p(a, b):
+            if np.array_equal(np.sort(g[k, a]), np.sort(g[k, b])):
+                return "1 (idénticos)"
+            return f"{mannwhitneyu(g[k, a], g[k, b], alternative='two-sided').pvalue:.2g}"
+        h = "nn_2opt" if k[0] == "tsp" else "hill_climbing"
+        meta = [a for a in algs if a not in ("aleatoria", "hill_climbing", "nn_2opt")][0]
+        out.append(f"| {k[0]} {k[1]} | {algs[0]} | {algs[1]} | {p(algs[0], algs[1])} | "
+                   f"{h} vs {meta} | {p(h, meta)} |")
+    out.append("")
+
+
+def anova_hiper(out):
+    """Porcentaje de la varianza de log10(f) que explica cada factor (ANOVA de dos vías)."""
+    filas = leer("hiper_ga.csv")
+    out.append("## Estudio de hiperparámetros: qué parte de la varianza explica cada factor\n")
+    out.append("ANOVA de dos vías con réplicas sobre log10(valor + 1e-12), 5 semillas por celda.\n")
+    out.append("| problema | población | mutación | interacción | ruido entre semillas |\n|---|---|---|---|---|")
+    for prob in sorted({r["problema"] for r in filas}):
+        sub = [r for r in filas if r["problema"] == prob]
+        pops = sorted({r["pop"] for r in sub}, key=float)
+        muts = sorted({r["pmut"] for r in sub}, key=float)
+        y = np.array([[[np.log10(float(r["mejor_valor"]) + 1e-12) for r in sub
+                        if r["pop"] == a and r["pmut"] == b] for b in muts] for a in pops])
+        m = y.mean()
+        ss_t = ((y - m) ** 2).sum()
+        n = y.shape[2]
+        ss_a = n * len(muts) * ((y.mean(axis=(1, 2)) - m) ** 2).sum()
+        ss_b = n * len(pops) * ((y.mean(axis=(0, 2)) - m) ** 2).sum()
+        ss_e = ((y - y.mean(axis=2, keepdims=True)) ** 2).sum()
+        ss_ab = ss_t - ss_a - ss_b - ss_e
+        out.append(f"| {prob} | " + " | ".join(f"{100 * v / ss_t:.0f} %" for v in (ss_a, ss_b, ss_ab, ss_e)) + " |")
+    out.append("")
+
+
+def escalado(out):
+    if not (RES / "escalado.csv").exists():
+        return
+    g, t = defaultdict(list), defaultdict(list)
+    filas = leer("escalado.csv")
+    mejor = defaultdict(lambda: float("inf"))
+    for r in filas:
+        mejor[int(r["n"]), int(r["instancia"])] = min(mejor[int(r["n"]), int(r["instancia"])], float(r["largo"]))
+    for r in filas:
+        n, k = int(r["n"]), int(r["instancia"])
+        g[r["metodo"], n].append(100 * (float(r["largo"]) / mejor[n, k] - 1))
+        t[r["metodo"], n].append(float(r["tiempo_s"]))
+    tam = sorted({n for _, n in g})
+    metodos = sorted({m for m, _ in g}, key=lambda m: np.median(g[m, tam[-1]]))
+    out.append("## Escalado en TSP: 4 tamaños × 10 instancias (presupuesto 1 000 × n)\n")
+    out.append("Brecha (%) contra el mejor tour visto en cada instancia: mediana [Q1, Q3]. "
+               "Las construcciones (vecino más cercano y las heurísticas del brazo LLM) no hacen búsqueda.\n")
+    out.append("| método | " + " | ".join(f"n = {n}" for n in tam) + f" | tiempo mediano n = {tam[-1]} (s) |\n|---|" + "---|" * (len(tam) + 1))
+    for m in metodos:
+        cel = []
+        for n in tam:
+            q1, md, q3 = np.percentile(g[m, n], [25, 50, 75])
+            cel.append(f"{md:.1f} [{q1:.1f}, {q3:.1f}]")
+        out.append(f"| {m} | " + " | ".join(cel) + f" | {np.median(t[m, tam[-1]]):.2f} |")
+    out.append("")
+
+
 def rotacion(out):
     if not (RES / "rotacion.csv").exists():
         return
     g = defaultdict(list)
     for r in leer("rotacion.csv"):
         g[r["algoritmo"], r["variante"]].append(float(r["mejor_valor"]))
-    out.append("## Rastrigin 10 original vs rotada (100 000 evaluaciones, 10 semillas)\n")
-    out.append("| método | original | rotada |\n|---|---|---|")
+    out.append("## Rastrigin 10 original, rotada y desplazada (100 000 evaluaciones, 10 semillas)\n")
+    out.append("| método | original | rotada | desplazada |\n|---|---|---|---|")
     for a in ["abc", "ga", "pso", "sa", "hill_climbing", "aleatoria"]:
         cel = []
-        for v in ("original", "rotada"):
+        for v in ("original", "rotada", "desplazada"):
             q1, m, q3 = np.percentile(g[a, v], [25, 50, 75])
             cel.append(f"{fmt(m)} [{fmt(q1)}, {fmt(q3)}]")
-        out.append(f"| {a} | {cel[0]} | {cel[1]} |")
+        out.append(f"| {a} | " + " | ".join(cel) + " |")
     out.append("")
 
 
@@ -126,6 +200,9 @@ def llm(out):
 if __name__ == "__main__":
     out = ["# Resumen numérico del HW3 (generado por code/resumen.py)\n"]
     principal(out)
+    pruebas(out)
+    anova_hiper(out)
+    escalado(out)
     rotacion(out)
     llm(out)
     (RES / "resumen.md").write_text("\n".join(out), encoding="utf-8")

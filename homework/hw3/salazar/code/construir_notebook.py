@@ -99,6 +99,17 @@ display(Image(filename=str(FIG / 'caja_finales.png'), width=900))
 """)
 
 md("""
+### Escalado: TSP con 4 tamaños y 10 instancias por tamaño
+
+La guía del Scorecard pide una curva, no un punto. ACO y NN + 2-opt se degradan suave (1 % a n = 100), pero
+NN + 2-opt tarda 140 veces menos; el GA se cae y a n = 100 queda peor que el vecino más cercano sin búsqueda.
+""")
+
+code("""
+display(Image(filename=str(FIG / 'escalado_tsp.png'), width=900))
+""")
+
+md("""
 ## 3. ¿Por qué gana ABC en Rastrigin? Rotamos el problema
 
 ABC cambia **una coordenada por vez**, y Rastrigin es **separable**. Si rotamos el espacio, el problema
@@ -109,15 +120,16 @@ code("""
 rot = defaultdict(list)
 for r in leer('rotacion.csv'):
     rot[r['algoritmo'], r['variante']].append(float(r['mejor_valor']))
-filas = ['| método | original | rotada |', '|---|---|---|']
+filas = ['| método | original | rotada | desplazada |', '|---|---|---|---|']
 for a in ['abc', 'ga', 'pso', 'sa', 'hill_climbing', 'aleatoria']:
-    filas.append(f"| {a} | {f(np.median(rot[a, 'original']))} | {f(np.median(rot[a, 'rotada']))} |")
+    filas.append(f"| {a} | " + ' | '.join(f(np.median(rot[a, v])) for v in ('original', 'rotada', 'desplazada')) + ' |')
 display(Markdown('\\n'.join(filas)))
 """)
 
 md("""
 ABC pasa de 0 a más de 20, y el GA (que también opera por coordenada) empeora. Los métodos que se
 mueven igual en todas las direcciones no cambian. **La ventaja era la separabilidad, no las abejas.**
+Y al **desplazar** el óptimo lejos del centro (sin rotar) nada cambia: no era un sesgo hacia el centro.
 
 ## 4. Estudio de hiperparámetros del GA (Andretty)
 """)
@@ -128,8 +140,8 @@ for n in ['hiper_ga_rastrigin10.png', 'hiper_ga_tsp30.png']:
 """)
 
 md("""
-La **mutación** es lo que importa: en Rastrigin conviene baja, y en TSP, alta. La población importa menos
-y depende de la mutación. El default del GA está lejos de lo mejor en TSP, así que su resultado ahí es
+La **mutación** es lo que importa (ANOVA: 69 % de la varianza en Rastrigin, 46 % en TSP): en Rastrigin
+conviene baja, y en TSP, alta. La población explica solo el 2 % y el 6 %. El default del GA está lejos de lo mejor en TSP, así que su resultado ahí es
 una cota pesimista (lo discutimos en "dónde pudimos ser injustos").
 
 ## 5. Brazo LLM: el modelo escribe heurísticas para TSP
@@ -194,5 +206,7 @@ nb["cells"] = celdas
 nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
 NotebookClient(nb, timeout=600, kernel_name="python3",
                resources={"metadata": {"path": str(RAIZ)}}).execute()
+for c in nb.cells:  # sin marcas de hora de ejecución
+    c.metadata.pop("execution", None)
 nbf.write(nb, RAIZ / "presentacion_hw3.ipynb")
 print("listo: presentacion_hw3.ipynb")
