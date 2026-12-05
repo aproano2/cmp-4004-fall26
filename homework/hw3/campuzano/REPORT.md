@@ -1,6 +1,6 @@
 # HW3 — Optimización: metaheurísticas, comparación justa y brazo LLM
 
-**Autores:** Giuliana Auqui y Felipe Campuzano · **Código:** `code/` · **Datos crudos:** `results/*.csv` · **Figuras:** `fig/` · **Uso de IA:** `AI_LOG.md`
+**Autores:** Giuliana Auqui y Felipe Campuzano · Uso de IA en `AI_LOG.md`
 
 ## 1. Qué se implementó
 
@@ -12,7 +12,7 @@
 | Combinatorio (TSP 20, 30, 50 ciudades, una instancia fija por tamaño) | ACO oficial (y su ablación **β = 0**, sin visibilidad); GA (OX + inversión), SA (2-opt), ACO-MMAS y ABC (swap/inserción) propios |
 | Baselines obligatorios | Random search (RS); continuo: hill climbing con reinicios; TSP: vecino más cercano + 2-opt (con ILS al agotar arranques) |
 
-**Protocolo.** Se usa el `Budget` **oficial** (subclase mínima que solo añade `batch`, que llama a su propio `__call__`): cuenta cada evaluación de una solución completa y lanza excepción al llegar al tope; un `assert` verifica que *todas* las corridas usaron exactamente el tope. Topes: 5 000 / 25 000 / 75 000 evaluaciones para D = 2 / 10 / 30 y 1 000·n para TSP (20 000 / 30 000 / 50 000). **20 seeds** por configuración (el mínimo pedido era 10). Se reportan media ± std y mediana [Q1–Q3]; contrastes Mann-Whitney unilaterales frente a RS. Las 1 320 corridas están en `results/main_final.csv` y `results/main_convergence.csv`. Hiperparámetros por defecto fijados *a priori* con valores de la literatura, sin modificarlos tras ver resultados.
+**Protocolo.** Se usa el `Budget` **oficial** (con un método `batch` añadido): cuenta cada evaluación de una solución completa y lanza excepción al llegar al tope; un `assert` verifica que *todas* las corridas usaron exactamente el tope. Topes: 5 000 / 25 000 / 75 000 evaluaciones para D = 2 / 10 / 30 y 1 000·n para TSP (20 000 / 30 000 / 50 000). **20 seeds** por configuración. Se reportan media ± std y mediana [Q1–Q3]; contrastes Mann-Whitney unilaterales frente a RS. Las 1 320 corridas están en `results/main_final.csv` y `results/main_convergence.csv`. Hiperparámetros por defecto fijados *a priori* con valores de la literatura, sin modificarlos tras ver resultados.
 
 ## 2. Duel Scorecard
 
@@ -39,15 +39,22 @@ Mediana del mejor valor final en 20 seeds (menor es mejor). Tablas completas (me
 
 ## 3. Convergencia (x = evaluaciones, bandas = IQR en 20 seeds)
 
-`fig/conv_rastrigin.png`, `fig/conv_rosenbrock.png`, `fig/conv_tsp.png` (más `fig/final_boxplots.png` con las distribuciones finales). Lecturas principales:
+![Rastrigin](fig/conv_rastrigin.png)
+![Rosenbrock](fig/conv_rosenbrock.png)
+![TSP](fig/conv_tsp.png)
+![Boxplots](fig/final_boxplots.png)
+
+Lecturas principales:
 
 - **Rastrigin:** ABC oficial avanza como los demás hasta ~5·10³ evaluaciones y entonces cae varios órdenes de magnitud en una ventana corta ("escalón"). GA mejora de forma más suave pero se queda en 1–4.
 - **TSP:** NN+2-opt y ACO (oficial y MMAS) arrancan en niveles que los demás tardan 10³–10⁴ evaluaciones en alcanzar, porque usan las distancias desde el inicio. GA, SA y ABC los alcanzan en n = 20 y 30, no en n = 50.
-- **ACO oficial con β = 0** termina en 18.5 en TSP 50, 3× peor que con β = 2 (6.19) y a ~1.3 de RS (19.8): sin distancias, la feromona sola casi no aporta en este presupuesto.
+- **ACO oficial con β = 0** termina en 18.5 en TSP 50, 3× peor que con β = 2 (6.19) y cerca de RS (19.8; ver §8).
 
 ## 4. Estudio de hiperparámetros (PSO-Clerc propio en Rastrigin D10, 25 000 evals)
 
-Grid 4 × 4 sobre tamaño de enjambre n y inercia w (c₁ = c₂ = 1.496; se usa mi PSO-Clerc porque el oficial trae un calendario de inercia), 5 seeds por celda (seeds 100–104). Heatmap: `fig/heatmap_pso.png`; datos: `results/hyperparam_grid_pso.csv`. Error final medio:
+Grid 4 × 4 sobre tamaño de enjambre n y inercia w (c₁ = c₂ = 1.496; se usa mi PSO-Clerc porque el oficial trae un calendario de inercia), 5 seeds por celda (seeds 100–104); datos: `results/hyperparam_grid_pso.csv`. Error final medio:
+
+![Heatmap](fig/heatmap_pso.png)
 
 | n \ w | 0.3 | 0.5 | 0.7 | 0.9 |
 |---|---|---|---|---|
@@ -69,7 +76,9 @@ Grid 4 × 4 sobre tamaño de enjambre n y inercia w (c₁ = c₂ = 1.496; se usa
 
 **Definición de presupuesto igual (y su defensa).** La unidad es **una configuración evaluada = 5 corridas × 25 000 evaluaciones = 125 000 evaluaciones de la función objetivo**. Los tres métodos tienen 16 configuraciones = 2.0 M de evaluaciones. Una llamada al LLM no equivale a una evaluación, así que tokens y tiempo del modelo se contabilizan *aparte*. Defensa: el coste dominante es el cómputo de las corridas; la desventaja es que ignora que el LLM cuesta más por configuración.
 
-**Resultados** (`fig/tuning_llm_random_grid.png`, `results/tuning_*.csv`):
+![Sintonización](fig/tuning_llm_random_grid.png)
+
+**Resultados** (`results/tuning_*.csv`):
 
 | Método | Mejor error medio (entrenamiento, 5 seeds) | Config. elegida → error en TEST (20 seeds no vistas, 200–219) |
 |---|---|---|
@@ -99,7 +108,7 @@ Grid 4 × 4 sobre tamaño de enjambre n y inercia w (c₁ = c₂ = 1.496; se usa
 - **Definición de presupuesto.** Cada candidato de 2-opt cuenta como una evaluación completa; con evaluación delta, NN+2-opt haría órdenes de magnitud más trabajo por evaluación, así que mi regla *perjudica* a ese baseline, que aun así empata con los mejores. El reloj no entra en la comparación y en el brazo LLM los tokens no se restan del presupuesto (§5).
 - **Quién fue afinado más.** Solo se estudió PSO-Clerc (grid + sintonizador). Los demás usaron defaults (los de `swarm.py` para los oficiales; elegidos a priori para los míos), sin tocarlos tras ver resultados. El tuning no se usó para rehacer la comparación principal. El PSO oficial ajusta su inercia al presupuesto (`iters_hint`), como mi SA con su enfriamiento: ambos conocen el tope de evaluaciones.
 - **Propios vs oficiales.** Mi ACO-MMAS (límites de feromona, depósito del mejor) es más fuerte que el ACO oficial (Ant System); lo hace ver mejor que "el" ACO. El ACO oficial tarda ~10× más en reloj (Python puro) y eso no entra en la comparación.
-- **Baselines.** El hill climbing lleva regla 1/5 para el paso, más fuerte que uno simple, lo que lo favorece (y explica su victoria en Rosenbrock). NN+2-opt con ILS es determinista (std = 0): las 20 seeds no aportan varianza.
+- **Baselines.** El hill climbing lleva regla 1/5 para el paso, más fuerte que uno simple, lo que lo favorece (y explica su victoria en Rosenbrock). NN+2-opt es determinista (std = 0).
 - **Una sola instancia de TSP por tamaño y una sola rotación** en el control.
 - **Contaminación menor:** antes del tuning vi un resultado de PSO-Clerc por defecto con una seed (12.9), y el LLM conoce la configuración clásica de PSO. El LLM tiene una sola trayectoria y solo 5 seeds de entrenamiento.
 
