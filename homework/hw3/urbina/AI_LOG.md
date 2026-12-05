@@ -85,7 +85,7 @@
 **What I did with it:** Revisé cada cifra del reporte contra `results/cafeteria_runs.csv` y escribí la sección de dónde pudimos ser injustos y qué no permite afirmar la evidencia.
 **Did I understand it?** Sí. Aprendí que en un híbrido la sugerencia solo ayuda si es buena: una cota mala no poda nada y hasta puede desordenar la búsqueda. También aprendí a reportar proporciones con intervalo, porque con 10 pedidos por nivel una diferencia de 4/10 a 2/10 no prueba ninguna tendencia.
 
-### Estudio de hiperparámetros de PSO y LLM como ajustador
+### Piloto del estudio de hiperparámetros de PSO y del LLM como ajustador
 
 **Tool:** Claude
 **What I asked:** Ayuda para hacer el estudio de dos parámetros de PSO y la comparación del LLM como ajustador contra grid search y búsqueda aleatoria con el mismo número de configuraciones.

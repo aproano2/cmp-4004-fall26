@@ -1,159 +1,157 @@
 import argparse
 import csv
+import hashlib
 import json
-import os
-import re
-import sys
+from itertools import product
 from pathlib import Path
+from time import perf_counter
+from urllib.request import Request, urlopen
 
 import numpy as np
 
-H3 = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(H3))
+from swarm import SEED
+from tuning import CHECKPOINTS, DIM, MAX_EVALS, TEST_SEEDS, TUNE_SEEDS, evaluate
 
-from aicourse.llm import LLM  # noqa: E402
-from swarm import SEED  # noqa: E402
-from tuning import (CHECKPOINTS, C_RANGE, DIM, MAX_EVALS, N_RANGE, TEST_SEEDS,  # noqa: E402
-                    TUNE_SEEDS, clip_config, evaluate)
-
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+CACHE = ROOT / ".llm_cache" / "tuner_final"
+MODEL = "qwen2.5:3b"
+SYSTEM = "You are a careful optimization researcher."
 K = 9
-START = (30, 1.5)
-GRID = [(n, c) for n in (10, 30, 80) for c in (0.5, 1.5, 2.5)]
-RANDOM_REPS = 10
-RESULTS = H3 / "results"
-COLUMNS = ["method", "rep", "step", "n_particles", "c1_c2", "score", "source",
-           "tokens_in", "tokens_out", "llm_seconds", "cached", "razon", "raw"]
+CONFIGS = list(product([10, 20, 30, 50, 80], [0.5, 1.0, 1.5, 2.0, 2.5]))
+START = CONFIGS.index((30, 1.5))
 
 
-def history_text(history):
-    lines = []
-    for k, h in enumerate(history, 1):
-        cps = ", ".join(f"{e}: {v:.2f}" for e, v in zip(CHECKPOINTS, h["checkpoints"]))
-        lines.append(f"{k}. n={h['n']}, c1=c2={h['c']} -> costo final {h['score']:.3f} "
-                     f"(mejor costo por evaluaciones: {cps})")
+def prompt_for(history, options):
+    lines = [
+        f"Tune PSO for Rastrigin {DIM}D. Minimize cost, budget {MAX_EVALS}.",
+        "n is swarm size; c is the personal and global attraction coefficient.",
+        f"Each row shows median best costs across five seeds at {CHECKPOINTS} evaluations.",
+    ]
+    for idx, values in history:
+        n, c = CONFIGS[idx]
+        scores = ",".join(f"{value:.4g}" for value in values)
+        lines.append(f"id {idx}: n={n}, c={c}, costs=[{scores}]")
+    candidates = ", ".join(f"{i}=({CONFIGS[i][0]},{CONFIGS[i][1]})" for i in options)
+    lines.extend([f"Unused ids mapped to (n,c): {candidates}.",
+                  'Use the observed curves to pick one unused id. Reply only with '
+                  'JSON {"id": <integer>, "reason": "<at most 15 words>"}.'])
     return "\n".join(lines)
 
 
-def prompt_for(history):
-    return f"""Estás ajustando los hiperparámetros de PSO (optimización por enjambre de partículas).
-Problema: minimizar la función Rastrigin en {DIM} dimensiones, dominio [-5.12, 5.12]. El mínimo global es 0.
-Presupuesto fijo: {MAX_EVALS} evaluaciones de la función por corrida. Inercia decreciente de 0.9 a 0.4.
-Cada configuración se mide como la mediana del costo final en {len(TUNE_SEEDS)} semillas. Menor es mejor.
+def ollama_generate(prompt, options):
+    raw = (f"<|im_start|>system\n{SYSTEM}<|im_end|>\n<|im_start|>user\n"
+           f"{prompt}<|im_end|>\n<|im_start|>assistant\n")
+    schema = {"type": "object", "required": ["id", "reason"], "additionalProperties": False,
+              "properties": {"id": {"type": "integer", "enum": options},
+                             "reason": {"type": "string"}}}
+    data = json.dumps({"format": schema, "model": MODEL, "prompt": raw, "raw": True, "stream": False,
+                       "options": {"temperature": 0, "num_ctx": 3072, "num_predict": 100}}).encode()
+    request = Request("http://127.0.0.1:11434/api/generate", data=data,
+                      headers={"Content-Type": "application/json"})
+    start = perf_counter()
+    with urlopen(request, timeout=240) as response:
+        result = json.load(response)
+    return {"model": MODEL, "backend": "Ollama", "response": result["response"],
+            "input_tokens": result["prompt_eval_count"], "output_tokens": result["eval_count"],
+            "elapsed_s": perf_counter() - start}
 
-Parámetros que puedes cambiar:
-- n: número de partículas, entero entre {N_RANGE[0]} y {N_RANGE[1]}. Más partículas = menos iteraciones con el mismo presupuesto.
-- c: coeficiente cognitivo y social (c1 = c2 = c), decimal entre {C_RANGE[0]} y {C_RANGE[1]}.
 
-Configuraciones probadas hasta ahora, con su historial de convergencia:
-{history_text(history)}
+def ask(prompt, options, generate):
+    key = hashlib.sha256(f"{MODEL}\n{SYSTEM}\n{prompt}".encode()).hexdigest()
+    path = CACHE / f"{key}.json"
+    if path.is_file():
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        assert payload["prompt"] == prompt
+    else:
+        if generate is None:
+            raise FileNotFoundError(f"Falta {path.name}. Usa --live con Ollama.")
+        payload = generate(prompt, options)
+        payload["prompt"] = prompt
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return key, payload
 
-Propón UNA configuración nueva que no esté en la lista y que creas que dará menor costo final.
-Responde solo con JSON de esta forma:
-{{"n": <entero>, "c": <decimal>, "razon": "<una oración>"}}"""
 
-
-def parse(text):
-    m = re.search(r"\{.*\}", text or "", re.S)
-    if not m:
-        return None
+def proposal(text, options):
+    begin, end = text.find("{"), text.find("}")
     try:
-        d = json.loads(m.group(0))
-        return float(d["n"]), float(d["c"]), str(d.get("razon", ""))
-    except (ValueError, KeyError, TypeError):
-        return None
+        item = json.loads(text[begin:end + 1])
+        idx = item["id"]
+        if type(idx) is int and idx in options:
+            return idx, str(item.get("reason", ""))
+    except (ValueError, TypeError, KeyError):
+        pass
+    return None, ""
 
 
-def row(method, rep, step, n, c, source, **kw):
-    ev = evaluate(n, c)
-    r = {k: "" for k in COLUMNS}
-    r.update(method=method, rep=rep, step=step, n_particles=n, c1_c2=c,
-             score=f"{ev['score']:.6f}", source=source)
-    r.update({k: v for k, v in kw.items()})
-    return r
-
-
-def run_grid():
-    return [row("grid", 0, k, n, c, "grid") for k, (n, c) in enumerate(GRID, 1)]
-
-
-def run_random():
-    rows = []
-    for rep in range(RANDOM_REPS):
-        rng = np.random.default_rng(SEED + 100 + rep)
-        for k in range(1, K + 1):
-            n, c = clip_config(rng.integers(N_RANGE[0], N_RANGE[1] + 1),
-                               rng.uniform(*C_RANGE))
-            rows.append(row("random", rep, k, n, c, "random"))
-    return rows
-
-
-def run_llm(llm):
-    rows = [row("llm", 0, 1, *START, "inicio")]
-    history = [dict(n=START[0], c=START[1], **evaluate(*START))]
-    fallback = np.random.default_rng(SEED + 999)
-    for k in range(2, K + 1):
-        r = llm.complete(prompt_for(history))
-        parsed = parse(r.text) if not r.error else None
-        if parsed is None:
-            n, c = clip_config(fallback.integers(N_RANGE[0], N_RANGE[1] + 1),
-                               fallback.uniform(*C_RANGE))
-            source, razon = "fallo_respaldo_aleatorio", ""
+def search(method, generate):
+    other = [idx for idx in range(len(CONFIGS)) if idx != START]
+    grid = [START] + [idx for idx in other if
+                     CONFIGS[idx][0] in [10, 30, 80] and CONFIGS[idx][1] in [0.5, 1.5, 2.5]]
+    random = [START, *np.random.default_rng(SEED + 300).permutation(other).tolist()]
+    fallback = np.random.default_rng(SEED + 301).permutation(other).tolist()
+    history, trials, raw = [], [], []
+    for step in range(1, K + 1):
+        key, reason, tin, tout, inference_s = "", "", 0, 0, 0
+        source = method
+        if step == 1:
+            idx, source = START, "initial"
+        elif method == "llm":
+            seen = {idx for idx, _ in history}
+            options = [idx for idx in other if idx not in seen]
+            key, payload = ask(prompt_for(history, options), options, generate)
+            tin, tout, inference_s = payload["input_tokens"], payload["output_tokens"], payload["elapsed_s"]
+            idx, reason = proposal(payload["response"], options)
+            # una salida inválida cuenta como consulta y usamos otro candidato
+            if idx is None:
+                idx = next(i for i in fallback if i in options)
+                source = "fallback"
         else:
-            n, c = clip_config(parsed[0], parsed[1])
-            razon = parsed[2]
-            source = "llm" if (n, c) == (int(round(parsed[0])), round(parsed[1], 2)) else "llm_recortado"
-            if any(h["n"] == n and h["c"] == c for h in history):
-                source += "_repetido"
-        meta = r.meta or {}
-        rows.append(row("llm", 0, k, n, c, source,
-                        tokens_in=meta.get("prompt_eval_count", ""),
-                        tokens_out=meta.get("eval_count", ""),
-                        llm_seconds=f"{meta.get('total_duration', 0) / 1e9:.3f}" if meta.get("total_duration") else "",
-                        cached=int(r.cached), razon=razon, raw=(r.text or r.error or "")[:300]))
-        history.append(dict(n=n, c=c, **evaluate(n, c)))
-        print(f"[{k}/{K}] n={n} c={c} -> {history[-1]['score']:.3f} ({source})", flush=True)
-    return rows
+            idx = (grid if method == "grid" else random)[step - 1]
+
+        n, c = CONFIGS[idx]
+        rows, trace = evaluate(n, c, TUNE_SEEDS)
+        history.append((idx, trace))
+        trials.append([method, step, idx, n, c, trace[-1], source, tin, tout,
+                       inference_s, sum(row[2] for row in rows), key, reason])
+        raw.extend([method, "tune", step, idx, n, c, *row] for row in rows)
+        print(f"{method} {step}/{K}: n={n}, c={c}, costo={trace[-1]:.4f} ({source})", flush=True)
+
+    idx, trace = min(history, key=lambda item: item[1][-1])
+    n, c = CONFIGS[idx]
+    rows, _ = evaluate(n, c, TEST_SEEDS)
+    raw.extend([method, "test", "", idx, n, c, *row] for row in rows)
+    q1, med, q3 = np.percentile([row[-1] for row in rows], [25, 50, 75])
+    summary = [method, n, c, trace[-1], med, q1, q3, sum(row[2] for row in rows)]
+    return trials, raw, summary
 
 
-def test_rows(rows):
-    out = []
-    groups = {}
-    for r in rows:
-        groups.setdefault((r["method"], r["rep"]), []).append(r)
-    for (method, rep), rs in groups.items():
-        best = min(rs, key=lambda r: float(r["score"]))
-        n, c = int(best["n_particles"]), float(best["c1_c2"])
-        ev = evaluate(n, c, TEST_SEEDS)
-        out.append({"method": method, "rep": rep, "n_particles": n, "c1_c2": c,
-                    "tune_score": best["score"], "test_score": f"{ev['score']:.6f}"})
-    return out
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", default="ollama")
-    ap.add_argument("--model", default="qwen2.5:3b")
-    args = ap.parse_args()
-
-    os.environ.setdefault("AICOURSE_NUM_CTX", "8192")
-    cache = H3 / ".llm_cache" if args.backend != "echo" else H3 / ".llm_cache_echo"
-    llm = LLM(backend=args.backend, model=args.model, cache_dir=str(cache),
-              temperature=0.0, seed=0, timeout=900)
-
-    rows = run_grid() + run_random() + run_llm(llm)
+def main(generate=None):
     RESULTS.mkdir(exist_ok=True)
-    suffix = "" if args.backend != "echo" else "_echo"
-    with (RESULTS / f"tuner_configs{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
-        w.writeheader()
-        w.writerows(rows)
-    tests = test_rows(rows)
-    with (RESULTS / f"tuner_test{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(tests[0]))
-        w.writeheader()
-        w.writerows(tests)
-    print(f"Llamadas reales al modelo: {llm.calls_made}")
+    results = [search(method, generate) for method in ["grid", "random", "llm"]]
+    specs = [
+        ("tuner_configs.csv", ["method", "step", "id", "n_particles", "c1_c2", "score",
+         "source", "tokens_in", "tokens_out", "llm_seconds", "pso_seconds", "cache_key", "reason"]),
+        ("tuner_seed_runs.csv", ["method", "phase", "step", "id", "n_particles", "c1_c2",
+         "seed", "evaluations", "pso_seconds", *[f"best_{i}" for i in CHECKPOINTS]]),
+        ("tuner_test.csv", ["method", "n_particles", "c1_c2", "tune_score", "test_score",
+         "q25", "q75", "pso_seconds"]),
+    ]
+    for i, (name, columns) in enumerate(specs):
+        with (RESULTS / name).open("w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(columns)
+            for result in results:
+                if i == 2:
+                    writer.writerow(result[i])
+                else:
+                    writer.writerows(result[i])
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--live", action="store_true", help="pide a Ollama las respuestas que falten")
+    args = parser.parse_args()
+    main(ollama_generate if args.live else None)
+

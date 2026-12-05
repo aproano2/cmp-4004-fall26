@@ -4,12 +4,11 @@ entra al Duel Scorecard: solo sirve para la discusión sobre las metáforas.
 """
 import csv
 import numpy as np
-from benchmark_continuous import RESULTS, SEEDS
+from benchmark_continuous import MAX_EVALS, RESULTS, SEEDS
 from sa import sa_tsp
 from tsp import aco, aco_no_pheromone, make_budget, make_instance, nn_2opt, random_tours
 
 SIZES = [20, 30, 50]
-MAX_EVALS = 10_000
 
 def sa(budget, D, rng):
     return sa_tsp(budget, len(D), rng=rng)

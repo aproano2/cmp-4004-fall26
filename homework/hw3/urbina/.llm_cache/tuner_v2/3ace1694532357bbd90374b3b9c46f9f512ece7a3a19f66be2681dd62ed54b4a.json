@@ -1,0 +1,10 @@
+{
+  "response": "{\"id\": 15, \"reason\": \"Median best cost 6.001 at 1000 evaluations, closest to budget\"}",
+  "input_tokens": 698,
+  "output_tokens": 32,
+  "elapsed_s": 8.340922799999987,
+  "model": "qwen2.5:3b",
+  "backend": "llama.cpp CPU (Ollama bundled DLL, build 52f6e0247)",
+  "model_digest": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+  "prompt": "Tune PSO for Rastrigin 10D. Minimize cost, budget 10000.\nn is swarm size; c is the personal and global attraction coefficient.\nEach row shows median best costs across five seeds at [100, 1000, 3000, 6000, 10000] evaluations.\nid 12: n=30, c=1.5, costs=[84.1,44.51,17.22,7.228,5.97]\nid 1: n=10, c=1.0, costs=[84.85,24.59,11.94,11.94,11.94]\nid 9: n=20, c=2.5, costs=[84.79,55.4,41.09,33.06,15.59]\nid 13: n=30, c=2.0, costs=[71.68,52.64,37.99,15.97,6.132]\nid 5: n=20, c=0.5, costs=[85.27,30.23,22.88,22.88,22.88]\nid 23: n=80, c=2.0, costs=[97.33,54.27,43.63,26.21,7.734]\nid 22: n=80, c=1.5, costs=[99.21,59.54,38.61,10.39,6.001]\nid 21: n=80, c=1.0, costs=[95.72,45.04,19.8,11.27,10.94]\nUnused ids mapped to (n,c): 0=(10,0.5), 2=(10,1.5), 3=(10,2.0), 4=(10,2.5), 6=(20,1.0), 7=(20,1.5), 8=(20,2.0), 10=(30,0.5), 11=(30,1.0), 14=(30,2.5), 15=(50,0.5), 16=(50,1.0), 17=(50,1.5), 18=(50,2.0), 19=(50,2.5), 20=(80,0.5), 24=(80,2.5).\nUse the observed curves to pick one unused id. Reply only with JSON {\"id\": <integer>, \"reason\": \"<at most 15 words>\"}."
+}

@@ -8,7 +8,7 @@ PROBLEMS = [rastrigin, rosenbrock]
 DIMS = [2, 10, 30]
 SEEDS = range(SEED, SEED + 10)
 BOUNDS = (-5.12, 5.12)
-MAX_EVALS = 6000
+MAX_EVALS = 10_000
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
 
