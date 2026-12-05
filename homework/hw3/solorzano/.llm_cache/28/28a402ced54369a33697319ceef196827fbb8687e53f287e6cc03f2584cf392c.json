@@ -1,0 +1,15 @@
+{
+  "text": "{\"combo\": [\"P04\", \"P02\", \"P06\"], \"precio_final\": 4.55, \"puntaje_total\": 13}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Eres el cajero de una cafetería. Arma el combo con el MAYOR puntaje total posible que cumpla todas las reglas.\n\nCatálogo (id | nombre | categoría | precio | puntaje | etiquetas):\nP01 | Humita | acompañante | $2.25 | puntaje 4 | vegetariano, lácteos\nP02 | Limonada | bebida | $1.25 | puntaje 1 | vegetariano\nP03 | Sorbete de mango | postre | $2.00 | puntaje 4 | vegetariano\nP04 | Ensalada César | plato | $4.25 | puntaje 7 | lácteos\nP05 | Flan | postre | $1.25 | puntaje 1 | vegetariano, lácteos\nP06 | Tostado | acompañante | $1.00 | puntaje 5 | vegetariano\nP07 | Té negro | bebida | $1.25 | puntaje 3 | vegetariano, cafeína\nP08 | Mousse de café | postre | $2.50 | puntaje 4 | vegetariano, cafeína, lácteos\nP09 | Wrap de pollo | plato | $3.50 | puntaje 4 | -\nP10 | Tortilla de huevo | plato | $3.25 | puntaje 7 | vegetariano\nP11 | Té de manzanilla | bebida | $1.25 | puntaje 3 | vegetariano\nP12 | Papas fritas | acompañante | $1.50 | puntaje 2 | vegetariano\n\nReglas:\n1. Exactamente 1 plato y exactamente 1 bebida.\n2. Como máximo 1 acompañante y como máximo 1 postre (son opcionales).\n3. Como máximo 1 producto con cafeína en todo el combo.\n4. Si el combo tiene plato, bebida, acompañante y postre, se descuentan $1.00 del total.\n5. El precio final debe ser menor o igual a $6.50.\n6. El cliente es vegetariano: todos los productos deben tener la etiqueta vegetariano.\n\nEl combo puede tener 2, 3 o 4 productos; agregar acompañante y postre sube el puntaje y activa el descuento.\nResponde SOLO con JSON, sin texto adicional: {\"combo\": [<ids elegidos>], \"precio_final\": <precio con descuento>, \"puntaje_total\": <suma de puntajes>}",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed": 8.180797500011977,
+  "meta": {
+    "eval_count": 39,
+    "prompt_eval_count": 606,
+    "total_duration": 6110775800
+  },
+  "cached_at": "2026-11-30T23:21:41"
+}

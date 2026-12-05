@@ -1,0 +1,9 @@
+{
+  "model": "qwen2.5:3b",
+  "model_digest": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+  "backend": "llama.cpp CPU (Ollama bundled DLL, build 52f6e0247)",
+  "startup_wall_seconds": 2.1449160000000234,
+  "sampling": "greedy",
+  "max_response_tokens": 100,
+  "stop": "first closing JSON brace or EOG"
+}
