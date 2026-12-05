@@ -1,0 +1,15 @@
+{
+  "text": "{\"temperature\": 100, \"step\": 0.000625, \"reason\": \"smaller step to potentially explore more details in the valley\"}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "You are tuning a simulated annealing (SA) optimizer. Lower objective values are better.\n\nProblem: the Rosenbrock function in 10 dimensions, x in [-5, 10]^10. Its minimum lies at the end of a long, narrow, curved valley.\nEach SA run gets 10000 objective evaluations.\nSA rules: every iteration perturbs ALL coordinates with Gaussian noise of standard deviation step * (upper bound - lower bound), clipped to the bounds. A better candidate is always accepted; a worse one is accepted with probability exp(-delta / T). T falls linearly from the initial temperature to 0 over the budget.\n\nYou choose two parameters (both can span several orders of magnitude):\n- temperature: initial temperature T, between 0.001 and 1000\n- step: noise size as a fraction of the variable range, between 0.001 and 0.5\n\nConfigurations tried so far (each scored by 5 SA runs; values are medians; \"best@p%\" is the best value found after p% of the budget):\n#1: temperature=100 step=0.1 -> final 258.5 | best@1%=4199 best@10%=559.4 best@25%=494.4 best@50%=364.8 best@100%=258.5\n#2: temperature=100 step=0.05 -> final 71.55 | best@1%=2857 best@10%=112.2 best@25%=92.21 best@50%=92.21 best@100%=71.55\n#3: temperature=100 step=0.025 -> final 25.94 | best@1%=9669 best@10%=53.49 best@25%=43.54 best@50%=37.27 best@100%=25.94\n#4: temperature=100 step=0.0125 -> final 13.87 | best@1%=6.379e+04 best@10%=87.18 best@25%=60.13 best@50%=41.62 best@100%=13.87\n#5: temperature=100 step=0.00625 -> final 11.39 | best@1%=3.958e+05 best@10%=124.9 best@25%=62.57 best@50%=44.02 best@100%=11.39\n#6: temperature=100 step=0.00125 -> final 10.11 | best@1%=1.409e+06 best@10%=1.416e+05 best@25%=642.3 best@50%=106.9 best@100%=10.11\n#7: temperature=100 step=0.001 -> final 13.37 | best@1%=1.483e+06 best@10%=2.698e+05 best@25%=2043 best@50%=219.3 best@100%=13.37\nBest so far: #6 with final 10.11.\n\nYou may try 12 configurations in total; this is number 8. Propose the next configuration.\nAnswer with ONE line of JSON only, for example {\"temperature\": 3.0, \"step\": 0.05, \"reason\": \"one short sentence\"}",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed": 2.9248422000000573,
+  "meta": {
+    "eval_count": 38,
+    "prompt_eval_count": 880,
+    "total_duration": 868374500
+  },
+  "cached_at": "2026-12-02T00:23:52"
+}
