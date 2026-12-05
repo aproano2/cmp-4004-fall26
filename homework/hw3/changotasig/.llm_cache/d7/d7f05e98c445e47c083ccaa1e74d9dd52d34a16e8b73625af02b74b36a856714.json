@@ -1,0 +1,15 @@
+{
+  "text": "{\"temperature\": 0.001, \"step\": 0.45, \"reason\": \"Fine-tuning step size to potentially improve exploration\"}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "You are tuning a simulated annealing (SA) optimizer. Lower objective values are better.\n\nProblem: a travelling salesman problem with 30 random cities in the unit square. A solution is a vector of 30 random keys in [0, 1]; sorting the keys gives the visiting order, and the objective is the closed tour length.\nEach SA run gets 30000 objective evaluations.\nSA rules: every iteration perturbs ALL coordinates with Gaussian noise of standard deviation step * (upper bound - lower bound), clipped to the bounds. A better candidate is always accepted; a worse one is accepted with probability exp(-delta / T). T falls linearly from the initial temperature to 0 over the budget.\n\nYou choose two parameters (both can span several orders of magnitude):\n- temperature: initial temperature T, between 0.001 and 1000\n- step: noise size as a fraction of the variable range, between 0.001 and 0.5\n\nConfigurations tried so far (each scored by 5 SA runs; values are medians; \"best@p%\" is the best value found after p% of the budget):\n#1: temperature=10 step=0.1 -> final 10.12 | best@1%=12.22 best@10%=11.26 best@25%=11.05 best@50%=10.91 best@100%=10.12\n#2: temperature=1 step=0.07 -> final 8.828 | best@1%=11.65 best@10%=10.78 best@25%=10.38 best@50%=10.24 best@100%=8.828\n#3: temperature=0.1 step=0.02 -> final 8.756 | best@1%=11.24 best@10%=10.24 best@25%=9.173 best@50%=8.756 best@100%=8.756\n#4: temperature=0.01 step=0.25 -> final 9.815 | best@1%=11.78 best@10%=10.81 best@25%=10.09 best@50%=10.03 best@100%=9.815\n#5: temperature=0.001 step=0.5 -> final 10.14 | best@1%=12.5 best@10%=11.64 best@25%=11.21 best@50%=11.02 best@100%=10.14\n#6: temperature=0.01 step=0.42 -> final 9.483 | best@1%=12.04 best@10%=10.99 best@25%=10.99 best@50%=10.79 best@100%=9.483\n#7: temperature=0.001 step=0.2 -> final 9.722 | best@1%=12.54 best@10%=11.16 best@25%=10.18 best@50%=9.747 best@100%=9.722\n#8: temperature=0.01 step=0.49 -> final 10.22 | best@1%=11.96 best@10%=10.95 best@25%=10.54 best@50%=10.22 best@100%=10.22\n#9: temperature=0.01 step=0.36 -> final 10.19 | best@1%=11.72 best@10%=10.82 best@25%=10.75 best@50%=10.31 best@100%=10.19\nBest so far: #3 with final 8.756.\n\nYou may try 12 configurations in total; this is number 10. Propose the next configuration.\nAnswer with ONE line of JSON only, for example {\"temperature\": 3.0, \"step\": 0.05, \"reason\": \"one short sentence\"}",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed": 2.967784400000255,
+  "meta": {
+    "eval_count": 34,
+    "prompt_eval_count": 1013,
+    "total_duration": 918565400
+  },
+  "cached_at": "2026-12-02T00:29:58"
+}
