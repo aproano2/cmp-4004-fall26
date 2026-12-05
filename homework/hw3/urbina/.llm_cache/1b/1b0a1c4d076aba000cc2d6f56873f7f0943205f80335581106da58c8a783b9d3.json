@@ -1,0 +1,15 @@
+{
+  "text": "{\"combo\": [\"P02\", \"P09\", \"P04\"], \"precio_final\": 4.55, \"puntaje_total\": 16}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Eres el cajero de una cafetería. Arma el combo con el MAYOR puntaje total posible que cumpla todas las reglas.\n\nCatálogo (id | nombre | categoría | precio | puntaje | etiquetas):\nP01 | Helado de paila | postre | $2.25 | puntaje 2 | vegetariano\nP02 | Wrap de pollo | plato | $3.50 | puntaje 6 | -\nP03 | Arroz blanco | acompañante | $1.00 | puntaje 1 | vegetariano\nP04 | Pan de yuca | acompañante | $1.00 | puntaje 1 | vegetariano, lácteos\nP05 | Café helado | bebida | $3.25 | puntaje 5 | vegetariano, cafeína, lácteos\nP06 | Batido de frutilla | bebida | $2.50 | puntaje 3 | vegetariano, lácteos\nP07 | Espumilla | postre | $1.25 | puntaje 2 | vegetariano\nP08 | Bolón de verde con queso | plato | $3.00 | puntaje 5 | vegetariano, lácteos\nP09 | Hamburguesa de lentejas | plato | $3.75 | puntaje 8 | vegetariano\nP10 | Crema de zapallo | acompañante | $2.25 | puntaje 6 | vegetariano, lácteos\nP11 | Gelatina | postre | $1.25 | puntaje 3 | -\nP12 | Morocho | bebida | $1.75 | puntaje 1 | vegetariano, lácteos\n\nReglas:\n1. Exactamente 1 plato y exactamente 1 bebida.\n2. Como máximo 1 acompañante y como máximo 1 postre (son opcionales).\n3. Como máximo 1 producto con cafeína en todo el combo.\n4. Si el combo tiene plato, bebida, acompañante y postre, se descuentan $1.00 del total.\n5. El precio final debe ser menor o igual a $6.75.\n\nEl combo puede tener 2, 3 o 4 productos; agregar acompañante y postre sube el puntaje y activa el descuento.\nResponde SOLO con JSON, sin texto adicional: {\"combo\": [<ids elegidos>], \"precio_final\": <precio con descuento>, \"puntaje_total\": <suma de puntajes>}",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed": 8.150974899996072,
+  "meta": {
+    "eval_count": 39,
+    "prompt_eval_count": 599,
+    "total_duration": 6103626600
+  },
+  "cached_at": "2026-11-30T23:21:16"
+}
