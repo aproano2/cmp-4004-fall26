@@ -111,7 +111,7 @@ una caída progresiva. Las 300 ejecuciones de `data/direct-eval.json` quedan com
 
 ## Integración y trabajo pendiente
 
-Hechos: conjunto de instancias, verificador, enfoque directo (ejecución final), enfoque clásico (ejecución final y verificación cruzada), híbrido y ablación (Andrés, ejecución final; figuras 06-08). En el informe y las slides ya están las partes del híbrido: sección de arquitectura, resultados, ablación, Scorecard de 10 filas con los tres enfoques, taxonomía de fallos del híbrido y nuevas injusticias. Faltan: recomendación de despliegue y "tres meses más" (informe y slides, Nicolás), y revisar el informe completo (≤ 4000 palabras; hoy unas 2750). Si se quiere el Scorecard también en `compare_official.py`, los datos del híbrido están en `results/hybrid-evaluated.jsonl` y `results/hybrid-analysis/`.
+Hechos: conjunto de instancias, verificador, enfoque directo (ejecución final), enfoque clásico (ejecución final y verificación cruzada), híbrido y ablación (Andrés, ejecución final), comparación de los tres enfoques, informe y slides. El equipo debe revisar la recomendación y ensayar la presentación. Andrés debe completar su reflexión personal en `AI_LOG.md`.
 
 El verificador debe aplicar las precondiciones de cada acción y comprobar el estado final independientemente del LLM. El estado `ok` del generador directo solo confirma que se pudo extraer una lista `actions`, no que el plan sea válido. Conserven errores, tiempos y respuestas originales, incluidos los fallos, para el análisis.
 

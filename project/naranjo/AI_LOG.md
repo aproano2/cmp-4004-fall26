@@ -105,3 +105,18 @@ holds for the PDDL model, so every plan is still checked by the independent veri
 **What I did with it:** Ran the official experiment (100 instances × 3 seeds, same model and settings as the direct arm): 152/300 valid plans and no wrong plan delivered. Checked every plan with the shared verifier. Investigated why seed 1 scored lower (it declared capacity 3 in 38 translations). Reviewed the ablation: the solver adds about 50 points, repair adds 5, and the verifier adds almost no valid plans but prevents 85 silently wrong answers.
 
 **Did I understand it?** TODO (Andres): answer in your own words.
+
+
+## Final integration review
+
+**Author:** Nicolás Naranjo
+
+**Tool:** Autolith with GPT 6.1 terra
+
+**What I asked:** Finish the report and presentation, integrate the hybrid into the comparison, and check reproducibility.
+
+**What I got:** An updated three-arm comparison, figures, report, slides, and Python script for the uncertainty intervals.
+
+**What I did with it:** Check the changes, verify they are correct, and change the wording of some parts.
+
+**Did I understand it?** Yes, the changes where simple, i just made sure they were correct.

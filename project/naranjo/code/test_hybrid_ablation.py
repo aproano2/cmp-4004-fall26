@@ -1,6 +1,9 @@
+import hashlib
+import tempfile
 import unittest
+from pathlib import Path
 
-from hybrid_ablation import variant_answer
+from hybrid_ablation import text_sha256, variant_answer
 
 GOOD = {'actions': ['good']}
 BAD = {'actions': ['bad']}
@@ -15,6 +18,19 @@ def row(*outcomes):
     accepted = final['outcome'] == 'accepted'
     return {'attempts': attempts, 'status': 'ok' if accepted else final['outcome'],
             'plan': GOOD if accepted else None}
+
+
+class ProvenanceTests(unittest.TestCase):
+    def test_lf_and_crlf_checkouts_have_same_digest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            lf = Path(directory) / 'lf.jsonl'
+            crlf = Path(directory) / 'crlf.jsonl'
+            lf.write_bytes(b'{"a":1}\n{"b":2}\n')
+            crlf.write_bytes(b'{"a":1}\r\n{"b":2}\r\n')
+            self.assertEqual(text_sha256(lf), hashlib.sha256(lf.read_bytes()).hexdigest())
+            self.assertEqual(text_sha256(lf), text_sha256(crlf))
+            crlf.write_bytes(b'{"a":2}\r\n{"b":2}\r\n')
+            self.assertNotEqual(text_sha256(lf), text_sha256(crlf))
 
 
 class VariantTests(unittest.TestCase):

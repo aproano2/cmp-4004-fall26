@@ -2,8 +2,8 @@
 """Ablación, taxonomía de fallos y costos del enfoque híbrido.
 
 Las variantes se reconstruyen a partir de los intentos registrados por hybrid.py,
-sin nuevas llamadas al LLM. Es exacto porque cada variante haría las mismas
-llamadas que el híbrido completo hasta el punto en que se separa de él:
+sin nuevas llamadas al LLM. Las variantes de reparación y verificación usan las
+mismas llamadas que el híbrido completo hasta el punto en que se separan:
 
   full                   LLM -> BFS -> verificador, con reparación (lo que se ejecutó).
   no_repair              Solo el primer intento: sin devolverle el error al LLM.
@@ -11,8 +11,8 @@ llamadas que el híbrido completo hasta el punto en que se separa de él:
                          La reparación por PDDL ilegible o sin plan es la misma que en full,
                          porque no depende del verificador.
   no_verifier_no_repair  Primer intento, y se acepta cualquier plan del BFS.
-  no_solver              Sin BFS: el LLM escribe el plan directamente. Es el enfoque
-                         directo oficial (results/direct-final-evaluated.jsonl).
+  no_solver              Comparación con el enfoque directo oficial, no una ablación
+                         aislada: cambian el prompt y el procedimiento.
 
 Una respuesta "silenciosamente incorrecta" es un plan entregado como solución que el
 verificador independiente rechaza: el usuario no tendría forma de notarlo.
@@ -40,12 +40,17 @@ REPAIRABLE = {'truncated', 'no_pddl', 'parse_error', 'no_plan'}  # no dependen d
 VARIANTS = ['full', 'no_repair', 'no_verifier', 'no_verifier_no_repair', 'no_solver']
 LABELS = {'full': 'Híbrido completo', 'no_repair': 'Sin reparación', 'no_verifier': 'Sin verificador',
           'no_verifier_no_repair': 'Sin verificador ni reparación',
-          'no_solver': 'Sin BFS (= LLM directo)', 'classical': 'Clásico (traducción exacta)'}
+          'no_solver': 'LLM directo (comparación)', 'classical': 'Clásico (traducción exacta)'}
 # Taxonomía en el formato del Duel Scorecard.
 DUEL = {'accepted': 'correct', 'invalid_plan': 'caught: wrong model (refuses)',
         'no_plan': 'caught: unsolvable model (refuses)', 'parse_error': 'caught: malformed PDDL (refuses)',
         'no_pddl': 'caught: malformed output (refuses)', 'truncated': 'caught: malformed output (refuses)',
         'solver_timeout': 'times out', 'llm_timeout': 'times out', 'llm_error': 'error'}
+
+
+def text_sha256(path):
+    """Hash input bytes after normalizing CRLF to LF across checkouts."""
+    return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
 def load_jsonl(path):
@@ -252,7 +257,7 @@ def plot(instances, boot, failures, errors, figures):
         ax.set_title(title, fontsize=10)
     handles, names = axes[0].get_legend_handles_labels()
     fig.legend(handles, names, fontsize=8, loc='lower center', ncol=len(names), frameon=False)
-    fig.suptitle('Ablación del híbrido: IC bootstrap 95 % por instancia', fontsize=11)
+    fig.suptitle('Ablación del híbrido y comparación: IC bootstrap 95 % por instancia', fontsize=11)
     plt.tight_layout(rect=(0, .07, 1, 1))
     plt.savefig(figures / '06-hybrid-ablation.png', dpi=150)
     plt.close()
@@ -336,8 +341,9 @@ def main(argv=None):
             'accepted_with_inexact_translation': benign,
             'plan_quality': quality(hybrid_rows, json.loads(args.reference.read_text(encoding='utf-8'))),
             'reproducibility': reproducibility(hybrid_rows),
-            'inputs_sha256': {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                              for path in (args.instances, args.hybrid, args.direct, args.classical, args.reference)}}
+            'inputs_sha256': {path.relative_to(ROOT).as_posix(): text_sha256(path)
+                              for path in (args.instances, args.hybrid, args.direct, args.classical, args.reference)},
+            'inputs_sha256_method': 'SHA-256 of input bytes with CRLF normalized to LF'}
     (args.output / 'summary.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     plot(instances, boot, failures, errors, args.figures)
     print(f'tablas -> {args.output}; figuras -> {", ".join(figure_names)}')

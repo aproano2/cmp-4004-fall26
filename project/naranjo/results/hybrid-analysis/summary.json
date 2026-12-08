@@ -21,10 +21,11 @@
     }
   },
   "inputs_sha256": {
-    "data\\instances.json": "09d1f67294579c7a5e2c75dfcb5c68c37d1ac22bcb83c3c13c7b545f2362f829",
-    "results\\hybrid.jsonl": "276bdd2643eda9f5fbefea0c65bd9b442b1d850e28bb261106d3653861aa24f4",
-    "results\\direct-final-evaluated.jsonl": "b754ac2ccfe07f9e312e6a428d50e4bff5b9e31b312a8ceff98ed187fb2fd55d",
-    "results\\classical-pddl-evaluated.jsonl": "0bd2d265f8d79345f0759e20a43a36189568de749ad6ac88adea655f419f68a5",
-    "data\\reference_plans.json": "39816f1f91c03336abfb801368c8cac8cd2e50ca0c37fda47b0ef956d4a0a0cc"
-  }
+    "data/instances.json": "625206858b79caaca2239bf3eae297abd8b73e972281847163881b090e054071",
+    "results/hybrid.jsonl": "276bdd2643eda9f5fbefea0c65bd9b442b1d850e28bb261106d3653861aa24f4",
+    "results/direct-final-evaluated.jsonl": "ce8c84e5c047ac2ce32ce6a5f7fef0dc360c59f8051c51c59b88ce5f46473ad1",
+    "results/classical-pddl-evaluated.jsonl": "f15d95e41f8b16fa1cab229c0b9e012eeb852a5011f1b8679a801d63c1975f17",
+    "data/reference_plans.json": "ad9c85aec2ba42dbf3682bf7ca615d5009d260b143f18769b371d2ee1c029e5c"
+  },
+  "inputs_sha256_method": "SHA-256 of input bytes with CRLF normalized to LF"
 }

@@ -94,17 +94,25 @@ python code/evaluate_direct.py data/instances.json results/direct-final-new.json
 python code/analyze_direct.py data/instances.json results/direct-final-evaluated-new.jsonl results/direct-final-summary-new
 ```
 
-Los registros originales están en `results/direct-final.jsonl`, `results/direct-final.csv`, `results/direct-final-evaluated.jsonl` y `results/direct-final-summary.json`/`.csv`. El comando anterior solicita respuestas nuevas, sin usar la caché. Las respuestas y los tiempos pueden diferir de los originales. La comparación completa espera el híbrido y su ablación.
+Los registros originales están en `results/direct-final.jsonl`, `results/direct-final.csv`, `results/direct-final-evaluated.jsonl` y `results/direct-final-summary.json`/`.csv`. El comando anterior solicita respuestas nuevas, sin usar la caché. Las respuestas y los tiempos pueden diferir de los originales.
 
 ### Comparación y figuras oficiales
 
-El Scorecard parcial está en `results/official-comparison-v2/scorecard.csv` y `.json`. Las figuras finales de los dos enfoques están en `fig/01-validity.png` a `fig/05-plan-length.png`. Para regenerarlos sin ejecutar los solvers, con el entorno Nix del proyecto:
+El Scorecard de los tres enfoques está en `results/official-three-arm-v2/scorecard.csv` y `.json`. Las figuras correspondientes están en `fig/official-three-arm-v2/`. Para regenerar la comparación sin ejecutar los solvers:
 
 ```sh
-nix develop --command python code/compare_official.py --output results/comparacion-nueva --figures fig/comparacion-nueva
+python code/compare_official.py --output results/comparacion-nueva --figures fig/comparacion-nueva
 ```
 
-Use nombres de directorios nuevos. El script comprueba las instancias y los registros originales, y guarda las figuras en el directorio indicado. Para una entrega, copie los PNG a `fig/` con nombres que no sobrescriban los existentes. Los intervalos de validez son bootstrap del 95 % sobre instancias, después de promediar las semillas de cada instancia. Un intervalo de anchura cero cuando todas las observaciones son iguales no implica certeza. Los tiempos de generación directa y de ejecución clásica miden trabajos distintos; las longitudes de planes se comparan solo entre planes válidos, de los cuales hay uno en el enfoque directo.
+Use nombres de directorios nuevos. El script comprueba las instancias y los registros originales. Los intervalos de validez son bootstrap del 95 % sobre instancias, después de promediar las semillas de cada instancia. Un intervalo de anchura cero cuando todas las observaciones son iguales no implica certeza. Los tiempos se midieron en equipos distintos y comprenden trabajos distintos, por lo que no son una comparación controlada. Las longitudes de planes se comparan solo entre planes válidos, de los cuales hay uno en el enfoque directo.
+
+Para reproducir los intervalos de calidad, costo y medianas de tiempo del informe, ejecute desde `naranjo/`:
+
+```sh
+python code/bootstrap_intervals.py
+```
+
+El script remuestrea instancias con sus tres semillas, usa 5 000 réplicas y la semilla 4004. Los intervalos de calidad se calculan solo sobre los planes aceptados.
 ### Evaluación provisional del enfoque directo
 
 El archivo `data/direct-eval.json` contiene 100 instancias generadas con semilla 4004, 25 por cada nivel. Los niveles usan de 3 a 6 ubicaciones y de 1 a 4 paquetes. Para generar planes nuevos con las mismas opciones, ejecute:
@@ -138,7 +146,7 @@ Se repitió cinco veces la ejecución de `data/example.json` con la tercera vers
 
 1. **LLM** (`qwen2.5:3b`): recibe los mismos hechos de la instancia que el enfoque directo y escribe **solo el problema PDDL** para el dominio fijo `data/pddl/domain.pddl`. No planifica.
 2. **BFS** (`solve()` de `code/classical_pddl.py`): resuelve ese PDDL. El plan es óptimo para el modelo escrito por el LLM, no necesariamente para la instancia real.
-3. **Verificador** (`evaluate_plan` de `code/evaluate_direct.py`): simula el plan sobre la instancia JSON original. Si la traducción fue infiel, el plan se rechaza.
+3. **Verificador** (`evaluate_plan` de `code/evaluate_direct.py`): simula el plan sobre la instancia JSON original y rechaza los planes inválidos. No comprueba la fidelidad completa de la traducción: una traducción infiel puede producir un plan válido.
 4. **Reparación**: si el PDDL no se puede leer, si BFS demuestra que no tiene plan o si el verificador lo rechaza, el error vuelve al LLM y se pide otra traducción (2 intentos en total). El mensaje incluye lo que detecta `lint()` de `code/translation_diff.py`, un revisor que usa solo el PDDL y las reglas del dominio (rutas en ambos sentidos, cadena de niveles, posición inicial de cada camión y paquete), nunca la respuesta correcta.
 
 Si ningún intento produce un plan verificado, el híbrido no responde: es un fallo detectable, no una respuesta incorrecta.
@@ -163,20 +171,20 @@ Parámetros de la ejecución oficial: prompt `v5`, temperatura 0.2, 1500 tokens 
 - Calidad: 146 de los 152 planes tienen el largo óptimo de `data/reference_plans.json`; los otros 6 son a lo sumo un 10 % más largos.
 - Resultado final de los 148 fallos: 72 PDDL ilegible, 68 plan rechazado por el verificador, 5 problemas sin plan y 3 veces el BFS alcanzó el límite de tiempo. No hubo errores ni respuestas truncadas del LLM.
 - Tiempo de extremo a extremo (LLM + BFS): mediana 6,5 s y percentil 95 de 43,7 s; en el nivel 7, mediana 14,7 s y percentil 95 de 109,5 s. Tokens por ejecución: mediana de 2 493 de entrada y 417 de salida.
-- La semilla 1 rinde menos porque en 38 de sus primeras traducciones el modelo declaró un nivel de carga de más (capacidad 3 en lugar de 2), frente a 12 en cada una de las otras semillas. BFS resuelve ese modelo con planes que cargan 3 paquetes y el verificador los rechaza.
+- La semilla 1 rinde menos y tiene más primeras traducciones con un nivel de carga adicional (capacidad 3 en lugar de 2): 38, frente a 12 en cada una de las otras semillas. El verificador rechaza los planes que BFS produce con 3 paquetes en un camión. Esta asociación no demuestra la causa de la diferencia entre semillas.
 
 Archivos: `results/hybrid.jsonl`, `results/hybrid.log`, `results/hybrid-evaluated.jsonl`, `results/hybrid.csv`, `results/hybrid-summary.{json,csv}` y `results/hybrid-analysis/`.
 
 ### Ablación
 
-`code/hybrid_ablation.py` reconstruye cada variante a partir de los intentos registrados, sin llamar de nuevo al LLM. Es exacto porque cada variante hace las mismas llamadas que el híbrido completo hasta el punto en que se separa de él:
+`code/hybrid_ablation.py` reconstruye las variantes de reparación y verificación a partir de los intentos registrados, sin llamar de nuevo al LLM. Estas usan las mismas llamadas que el híbrido completo hasta el punto en que se separan. También incluye el enfoque directo oficial como comparación, no como ablación aislada.
 
-| Variante | Qué se quita |
+| Variante | Qué se cambia |
 |---|---|
 | `no_repair` | la reparación: solo cuenta el primer intento |
 | `no_verifier` | el verificador: se entrega el primer plan que encuentre BFS |
 | `no_verifier_no_repair` | ambos |
-| `no_solver` | BFS: el LLM planifica directamente, que es el enfoque directo oficial |
+| `no_solver` | comparación con el LLM directo oficial: cambian el prompt y el procedimiento, además del uso de BFS |
 
 Resultados (300 ejecuciones; media por instancia con IC bootstrap del 95 %):
 
@@ -186,14 +194,16 @@ Resultados (300 ejecuciones; media por instancia con IC bootstrap del 95 %):
 | Sin reparación | 137 (45,7 %) | 0 |
 | Sin verificador | 150 (50,0 %) | 85 (28,3 % [22,0, 35,0]) |
 | Sin verificador ni reparación | 137 (45,7 %) | 51 (17,0 %) |
-| Sin BFS (= LLM directo) | 1 (0,3 %) | 297 (99,0 %) |
+| LLM directo (comparación) | 1 (0,3 %) | 297 (99,0 %) |
 
 - La **reparación** aporta +5,0 puntos [2,7, 7,7]: de 160 reintentos, 15 terminaron en un plan aceptado.
 - El **verificador** casi no cambia la cantidad de planes válidos (+0,7 puntos [0, 2,0]), pero evita entregar 85 planes incorrectos sin ningún aviso. En el nivel 6, sin verificador, el 41 % de las ejecuciones entregaría un plan inválido.
-- **BFS** aporta +50,3 puntos [43,0, 57,7].
+- El **híbrido completo** supera al LLM directo por 50,3 puntos [43,0, 57,7]. Esta diferencia no mide el efecto aislado de BFS: los enfoques también usan prompts y procedimientos distintos.
 - Las pistas del revisor dentro de la reparación no se ablacionaron por separado, porque eso exigiría nuevas llamadas al LLM.
 
-Un plan "silenciosamente incorrecto" es uno que se entrega como solución y que el verificador rechaza. Salidas en `results/hybrid-analysis/`: `ablation.csv` (bootstrap 95 % por instancia, igual que `compare_official.py`), `ablation-by-seed.csv` (Wilson por semilla), `failures.csv` (taxonomía con las categorías del Duel Scorecard), `translation-errors.csv` y `exact-translations.csv` (diferencias contra el PDDL de referencia, solo para análisis), `repair-transitions.csv`, `cost.csv` y `summary.json` (reproducibilidad entre semillas). Figuras: `fig/06-hybrid-ablation.png`, `fig/07-hybrid-failures.png` y `fig/08-translation-errors.png`.
+Un plan "silenciosamente incorrecto" es uno que se entrega como solución y que el verificador rechaza. Salidas en `results/hybrid-analysis/`: `ablation.csv` (bootstrap 95 % por instancia, igual que `compare_official.py`), `ablation-by-seed.csv` (Wilson por semilla), `failures.csv` (taxonomía con las categorías del Duel Scorecard), `translation-errors.csv` y `exact-translations.csv` (diferencias contra el PDDL de referencia, solo para análisis), `repair-transitions.csv`, `cost.csv` y `summary.json` (reproducibilidad entre semillas). Figuras: `fig/hybrid-analysis-v2/06-hybrid-ablation.png`, `fig/hybrid-analysis-v2/07-hybrid-failures.png` y `fig/hybrid-analysis-v2/08-translation-errors.png`.
+
+En `summary.json`, `inputs_sha256` usa SHA-256 sobre los bytes de entrada tras convertir CRLF a LF. Las claves usan `/` como separador. Esto permite comparar hashes entre copias con finales de línea distintos.
 
 ### Pruebas de desarrollo del prompt
 
