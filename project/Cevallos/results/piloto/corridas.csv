@@ -1,0 +1,46 @@
+corrida,filas_esperadas,tipo,id,nivel,pila_0,pila_1,pila_2,fichas,ganadora,jugadas_optimas,proveedor,modelo,temperatura,semilla,limite_tokens,enfoque,jugada,optima,valor_busqueda,nodos,segundos_busqueda,segundos_consulta,segundos_total,desde_cache,estado_respuesta,respaldo,incidencia,respuesta_original,error_consulta
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N001,1_Facil,0,0,6,6,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,llm_puro,"[2, 1]",0,,,,3.39954030001536,3.39954030001536,0,valida,0,jugada_suboptima,"{
+  ""jugada"": [2, 1]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N001,1_Facil,0,0,6,6,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,hibrido,"[2, 2]",1,1,45,0.0001534998882561922,3.9069155000615865,3.9070689999498427,0,valida,0,sin_incidencia,"{
+  ""orden"": [
+    [2, 1],
+    [2, 2],
+    [2, 3]
+  ]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N001,1_Facil,0,0,6,6,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,clasico,"[2, 2]",1,1,45,0.0001463000662624836,,0.0001463000662624836,,no_aplica,0,sin_incidencia,,
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N026,2_Medio,0,0,9,9,1,"[[2, 1]]",ollama,qwen2.5:3b,0.2,0,256,llm_puro,"[2, 3]",0,,,,2.958510600030422,2.958510600030422,0,valida,0,jugada_suboptima,"{
+  ""jugada"": [2, 3]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N026,2_Medio,0,0,9,9,1,"[[2, 1]]",ollama,qwen2.5:3b,0.2,0,256,hibrido,"[2, 1]",1,1,180,0.0005501999985426664,3.9607522999867797,3.9613024999853224,0,valida,0,sin_incidencia,"{
+  ""orden"": [
+    [2, 1],
+    [2, 2],
+    [2, 3]
+  ]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N026,2_Medio,0,0,9,9,1,"[[2, 1]]",ollama,qwen2.5:3b,0.2,0,256,clasico,"[2, 1]",1,1,180,0.00042990013025701046,,0.00042990013025701046,,no_aplica,0,sin_incidencia,,
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N051,3_Dificil,0,0,14,14,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,hibrido,"[2, 2]",1,1,2205,0.006391200004145503,4.395213400013745,4.40160460001789,0,valida,0,sin_incidencia,"{
+  ""orden"": [
+    [2, 1],
+    [2, 2],
+    [2, 3]
+  ]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N051,3_Dificil,0,0,14,14,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,llm_puro,"[2, 3]",0,,,,2.079159699846059,2.079159699846059,0,valida,0,jugada_suboptima,"{
+  ""jugada"": [2, 3]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N051,3_Dificil,0,0,14,14,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,clasico,"[2, 2]",1,1,2205,0.005864700069651008,,0.005864700069651008,,no_aplica,0,sin_incidencia,,
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N076,4_Muy_dificil,0,1,15,16,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,llm_puro,"[2, 2]",1,,,,2.918850200017914,2.918850200017914,0,valida,0,sin_incidencia,"{
+  ""jugada"": [2, 2]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N076,4_Muy_dificil,0,1,15,16,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,hibrido,"[2, 2]",1,1,12517,0.03430730011314154,4.232799600111321,4.267106900224462,0,valida,0,sin_incidencia,"{
+  ""orden"": [
+    [2, 1],
+    [2, 2],
+    [2, 3],
+    [1, 1]
+  ]
+}",
+414b0ea15fa8a72a8451bb3cb15f9d98bd39edb90ab08a4a69d88d246782d166,12,piloto,N076,4_Muy_dificil,0,1,15,16,1,"[[2, 2]]",ollama,qwen2.5:3b,0.2,0,256,clasico,"[2, 2]",1,1,14874,0.045573299983516335,,0.045573299983516335,,no_aplica,0,sin_incidencia,,

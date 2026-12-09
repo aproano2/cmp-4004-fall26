@@ -1,0 +1,57 @@
+﻿
+martes, 8 de diciembre de 2026 18:47:30
+Python 3.11.9
+ollama version is 0.40.19
+NAME           ID              SIZE      MODIFIED     
+llama3.1:8b    46e0c10c039e    4.9 GB    2 months ago    
+qwen2.5:3b     357c53fb659c    1.9 GB    3 months ago    
+  Model
+    architecture        qwen2          
+    parameters          3.1B           
+    context length      32768          
+    embedding length    2048           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion    
+    tools         
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Qwen RESEARCH LICENSE AGREEMENT                                     
+    Qwen RESEARCH LICENSE AGREEMENT Release Date: September 19, 2024    
+    ...                                                                 
+
+
+Name                      : 12th Gen Intel(R) Core(TM) i7-1255U
+NumberOfCores             : 10
+NumberOfLogicalProcessors : 12
+
+
+Manufacturer        : ASUSTeK COMPUTER INC.
+Model               : Vivobook_ASUSLaptop X1502ZA_F1502ZA
+TotalPhysicalMemory : 16858853376
+
+
+Caption : Microsoft Windows 11 Home
+Version : 10.0.26200
+
+
+Name : Intel(R) Iris(R) Xe Graphics
+
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.4.6
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6
+
+

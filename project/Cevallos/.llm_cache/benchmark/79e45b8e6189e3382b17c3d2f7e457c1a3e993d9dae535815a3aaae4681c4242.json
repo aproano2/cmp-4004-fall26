@@ -1,0 +1,10 @@
+{
+  "proveedor": "ollama",
+  "modelo": "qwen2.5:3b",
+  "temperatura": 0.2,
+  "semilla": 0,
+  "limite_tokens": 256,
+  "instruccion": "Nim tiene tres pilas. En cada turno se retiran de una a tres fichas de una sola pila. Gana quien retira la última ficha. Los índices empiezan en cero y las pilas mantienen su posición.\nEstado: [1, 6, 6]\nJugadas legales: [[0, 1], [1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3]]\nOrdena TODAS las jugadas legales de mejor a peor, cada una exactamente una vez. Devuelve solo un objeto JSON con la clave \"orden\" y una lista de pares.",
+  "respuesta": "{\n  \"orden\": [\n    [1, 1],\n    [1, 2],\n    [1, 3],\n    [2, 1],\n    [2, 2],\n    [2, 3],\n    [0, 1]\n  ]\n}",
+  "segundos_originales": 6.235194799955934
+}
