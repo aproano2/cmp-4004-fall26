@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: r1c7, (1,8) sum to 9\nJSON:",
+ "temperature": 0.7,
+ "seed": 201,
+ "text": "```json\n{\"cage\": {\"cells\": [[1, 7]], \"sum\": 8}}\n```\n\nExplanation: The clue \"r1c7, (1,8) sum to 9\" means that the cell in row 1, column 7 (r1c7) and another cell that is part of a pair (1,8) sum to 9. Since (1,8) is the only pair that sums to 9, the pair must be 1 and 8. However, since the cell r1c7 is part of this sum, it must be 1 (because 8 + 1 = 9), leaving the other cell to be 8. Thus, the cell r1c7 must be 1. Therefore, the JSON representation is for the single given cell with the digit 8 in a cage context, but since only one cell is given, the cage is simplified to just that one cell with the sum constraint.",
+ "tokens_in": 258,
+ "tokens_out": 204,
+ "seconds": 3.992
+}

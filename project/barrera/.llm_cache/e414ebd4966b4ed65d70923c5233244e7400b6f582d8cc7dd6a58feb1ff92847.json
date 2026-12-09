@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: row 3 col 6 sum to 6\nJSON:",
+ "temperature": 0.7,
+ "seed": 202,
+ "text": "```json\n{\"cage\": {\"cells\": [[3, 6]], \"sum\": 6}}\n``` \n\nNote: This example seems to be a bit misleading as typically a cage would involve more than one cell. Assuming the intention was to describe a single cell with a value, the provided JSON is correct for a single cell. If multiple cells are involved and sum to 6, please provide the correct cells.",
+ "tokens_in": 254,
+ "tokens_out": 86,
+ "seconds": 1.691
+}

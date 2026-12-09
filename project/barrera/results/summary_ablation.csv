@@ -1,0 +1,9 @@
+variant,label,instances,runs,acc,lo,hi,silent_wrong
+loop,Híbrido completo (verificador localiza + hasta 5 rondas),120,360,0.75,0.6722222222222222,0.8222222222222222,0.0
+loop_noloc,Verificador sin localizar (re-traduce todo),20,60,0.21666666666666665,0.06666666666666667,0.39999999999999997,0.0
+loop_norepair,Sin reparación clásica del teselado,20,60,0.0,0.0,0.0,0.0
+round1,Sin ciclo de corrección (1 ronda),120,360,0.7138888888888888,0.6361111111111111,0.7861111111111112,0.0
+round1_nouniq,Sin corrección ni chequeo de unicidad,120,360,0.7138888888888888,0.6305555555555556,0.7944444444444444,0.0
+regex,Sin LLM (parser regex) – texto conocido,120,120,1.0,1.0,1.0,0.0
+loop_unseen,Híbrido completo – texto nuevo,30,90,0.7333333333333333,0.5666666666666667,0.9,0.0
+regex_unseen,Sin LLM (parser regex) – texto nuevo,30,30,0.0,0.0,0.0,0.0

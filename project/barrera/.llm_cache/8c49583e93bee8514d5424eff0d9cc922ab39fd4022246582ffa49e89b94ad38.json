@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: r1c7, (1,8) sum to 9\nJSON:",
+ "temperature": 0.2,
+ "seed": 0,
+ "text": "```json\n{\"cage\": {\"cells\": [[1, 7]], \"sum\": 9}}\n``` \n\nNote: The clue \"r1c7, (1,8) sum to 9\" seems a bit ambiguous. Typically, a cage would include multiple cells, but since it specifies a single cell (r1c7) and a sum, I've structured it as a single-cell cage with the given sum. If there's an additional cell involved, please provide the complete information.",
+ "tokens_in": 258,
+ "tokens_out": 104,
+ "seconds": 2.078
+}
