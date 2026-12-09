@@ -1,0 +1,15 @@
+{
+  "text": "[[0,0],[0,1],[0,2],[1,2],[2,2],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,3],[8,4],[8,5],[8,6],[8,7],[8,8],[8,8]]",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Ejemplo resuelto.\nTienes una grilla de 5x5. S es el inicio, G es la meta, # es un muro y . es una casilla libre.\nInicio S = [0, 0]. Meta G = [4, 4].\nLas filas se numeran a la izquierda y las columnas arriba.\n\n    0  1  2  3  4\n 0  S  .  .  #  .\n 1  #  #  .  #  .\n 2  .  .  .  .  .\n 3  .  #  #  #  .\n 4  .  .  .  .  G\n\nMuros [fila, columna]: [[0,3],[1,0],[1,1],[1,3],[3,1],[3,2],[3,3]]\n\nReglas:\n- Cada paso mueve una casilla arriba, abajo, izquierda o derecha (no diagonal).\n- No se puede pasar por un muro (#) ni salir de la grilla.\n- La ruta empieza en S y termina en G.\n- Queremos la ruta con la menor cantidad de pasos.\n\nResponde SOLO con una lista JSON de coordenadas [fila, columna], incluyendo el inicio y la meta, por ejemplo [[0,0],[0,1],[1,1]]. No escribas nada más.\nRespuesta: [[0,0],[0,1],[0,2],[1,2],[2,2],[2,3],[2,4],[3,4],[4,4]]\n\nAhora resuelve este.\nTienes una grilla de 9x9. S es el inicio, G es la meta, # es un muro y . es una casilla libre.\nInicio S = [0, 0]. Meta G = [8, 8].\nLas filas se numeran a la izquierda y las columnas arriba.\n\n    0  1  2  3  4  5  6  7  8\n 0  S  .  .  .  .  .  .  .  #\n 1  .  #  .  #  #  .  .  #  #\n 2  .  #  #  .  .  #  .  .  .\n 3  #  .  .  .  .  .  #  .  .\n 4  .  .  #  .  .  .  .  .  .\n 5  .  #  .  .  .  .  .  #  #\n 6  .  .  .  .  .  .  .  #  .\n 7  .  .  .  .  .  .  #  #  .\n 8  .  .  .  .  #  .  .  .  G\n\nMuros [fila, columna]: [[0,8],[1,1],[1,3],[1,4],[1,7],[1,8],[2,1],[2,2],[2,5],[3,0],[3,6],[4,2],[5,1],[5,7],[5,8],[6,7],[7,6],[7,7],[8,4]]\n\nReglas:\n- Cada paso mueve una casilla arriba, abajo, izquierda o derecha (no diagonal).\n- No se puede pasar por un muro (#) ni salir de la grilla.\n- La ruta empieza en S y termina en G.\n- Queremos la ruta con la menor cantidad de pasos.\n\nResponde SOLO con una lista JSON de coordenadas [fila, columna], incluyendo el inicio y la meta, por ejemplo [[0,0],[0,1],[1,1]]. No escribas nada más.",
+  "temperature": 0.5,
+  "seed": 1,
+  "elapsed": 3.4760687000000416,
+  "meta": {
+    "eval_count": 74,
+    "prompt_eval_count": 864,
+    "total_duration": 1411419300
+  },
+  "cached_at": "2026-11-30T15:10:10"
+}
