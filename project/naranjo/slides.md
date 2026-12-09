@@ -40,8 +40,8 @@ Nicolás Naranjo · Andres Vega · Diego Changotasig
 - Nivel 7: tiempo medio 20,58 s, intervalo del 95 % [19,60 s, 21,48 s]. Fuente: `results/classical-pddl-scaling.csv`.
 - En 220 de 299 ejecuciones directas inválidas, el primer fallo fue cargar cuando el camión estaba en otra ubicación. Dos salidas fueron truncadas.
 - Híbrido por nivel: 78,7 % [65,3, 89,3], 48,0 % [34,7, 62,7], 40,0 % [26,7, 53,3] y 36,0 % [22,7, 49,3]. Intervalos bootstrap del 95 % por instancia.
-- Fallos del híbrido: todos son abstenciones detectables. PDDL ilegible (72), plan rechazado por el verificador (68), sin plan (5), tiempo agotado (3). [Figura](fig/hybrid-analysis-v2/07-hybrid-failures.png).
-- [Validez por nivel](fig/official-three-arm-v2/01-validity.png), [diferencia pareada](fig/official-three-arm-v2/02-paired-difference.png), [tiempos](fig/official-three-arm-v2/04-timing.png) y [longitud relativa](fig/official-three-arm-v2/05-plan-length.png) comparan los tres métodos. Los tiempos miden trabajos distintos. [Fallos directos](fig/official-three-arm-v2/03-direct-failures.png).
+- Fallos del híbrido: todos son abstenciones detectables. PDDL ilegible (72), plan rechazado por el verificador (68), sin plan (5), tiempo agotado (3). [Figura](fig/07-hybrid-failures.png).
+- [Validez por nivel](fig/01-validity.png), [diferencia pareada](fig/02-paired-difference.png), [tiempos](fig/04-timing.png) y [longitud relativa](fig/05-plan-length.png) comparan los tres métodos. Los tiempos miden trabajos distintos. [Fallos directos](fig/03-direct-failures.png).
 
 ## 6. Ablación del híbrido
 
@@ -55,7 +55,7 @@ Nicolás Naranjo · Andres Vega · Diego Changotasig
 - Intervalos bootstrap del 95 % por instancia, con las tres semillas agrupadas.
 - La diferencia híbrido-directo es +50,3 puntos [43,0, 57,7]. No aísla BFS: también cambian el prompt, la salida y la reparación.
 - La reparación suma +5,0 puntos [2,7, 7,7]. Sin verificador se habrían entregado 85 planes incorrectos.
-- [Figura de la ablación](fig/hybrid-analysis-v2/06-hybrid-ablation.png) y [errores de traducción](fig/hybrid-analysis-v2/08-translation-errors.png).
+- [Figura de la ablación](fig/06-hybrid-ablation.png) y [errores de traducción](fig/08-translation-errors.png).
 
 ## 6b. Limitaciones
 

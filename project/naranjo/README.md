@@ -146,7 +146,7 @@ Los registros originales están en `results/direct-final.jsonl`, `results/direct
 
 ### Comparación y figuras oficiales
 
-El Scorecard de los tres enfoques está en `results/official-three-arm-v2/scorecard.csv` y `.json`. Las figuras correspondientes están en `fig/official-three-arm-v2/`. Para regenerar la comparación sin ejecutar los solvers:
+El Scorecard de los tres enfoques está en `results/official-three-arm-v2/scorecard.csv` y `.json`. Las figuras correspondientes están en `fig/`. Para regenerar la comparación sin ejecutar los solvers:
 
 ```sh
 python code/compare_official.py --output results/comparacion-nueva --figures fig/comparacion-nueva
@@ -249,7 +249,7 @@ Resultados (300 ejecuciones; media por instancia con IC bootstrap del 95 %):
 - El **híbrido completo** supera al LLM directo por 50,3 puntos [43,0, 57,7]. Esta diferencia no mide el efecto aislado de BFS: los enfoques también usan prompts y procedimientos distintos.
 - Las pistas del revisor dentro de la reparación no se ablacionaron por separado, porque eso exigiría nuevas llamadas al LLM.
 
-Un plan "silenciosamente incorrecto" es uno que se entrega como solución y que el verificador rechaza. Salidas en `results/hybrid-analysis/`: `ablation.csv` (bootstrap 95 % por instancia, igual que `compare_official.py`), `ablation-by-seed.csv` (Wilson por semilla), `failures.csv` (taxonomía con las categorías del Duel Scorecard), `translation-errors.csv` y `exact-translations.csv` (diferencias contra el PDDL de referencia, solo para análisis), `repair-transitions.csv`, `cost.csv` y `summary.json` (reproducibilidad entre semillas). Figuras: `fig/hybrid-analysis-v2/06-hybrid-ablation.png`, `fig/hybrid-analysis-v2/07-hybrid-failures.png` y `fig/hybrid-analysis-v2/08-translation-errors.png`.
+Un plan "silenciosamente incorrecto" es uno que se entrega como solución y que el verificador rechaza. Salidas en `results/hybrid-analysis/`: `ablation.csv` (bootstrap 95 % por instancia, igual que `compare_official.py`), `ablation-by-seed.csv` (Wilson por semilla), `failures.csv` (taxonomía con las categorías del Duel Scorecard), `translation-errors.csv` y `exact-translations.csv` (diferencias contra el PDDL de referencia, solo para análisis), `repair-transitions.csv`, `cost.csv` y `summary.json` (reproducibilidad entre semillas). Figuras: `fig/06-hybrid-ablation.png`, `fig/07-hybrid-failures.png` y `fig/08-translation-errors.png`.
 
 En `summary.json`, `inputs_sha256` usa SHA-256 sobre los bytes de entrada tras convertir CRLF a LF. Las claves usan `/` como separador. Esto permite comparar hashes entre copias con finales de línea distintos.
 

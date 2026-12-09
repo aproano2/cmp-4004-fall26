@@ -57,7 +57,7 @@ En 38 de las 100 primeras traducciones con la semilla 1, el modelo declaró un n
 
 ### Ablación del híbrido
 
-Las variantes sin reparación y sin verificador se reconstruyen a partir de los intentos registrados (`results/hybrid-analysis/ablation.csv`, [figura](fig/hybrid-analysis-v2/06-hybrid-ablation.png)). La fila «LLM directo» es una comparación entre sistemas, no una ablación que quite solo BFS: también cambian el prompt, la representación de salida y la reparación. Los intervalos son bootstrap del 95 % por instancia, agrupando sus tres semillas.
+Las variantes sin reparación y sin verificador se reconstruyen a partir de los intentos registrados (`results/hybrid-analysis/ablation.csv`, [figura](fig/06-hybrid-ablation.png)). La fila «LLM directo» es una comparación entre sistemas, no una ablación que quite solo BFS: también cambian el prompt, la representación de salida y la reparación. Los intervalos son bootstrap del 95 % por instancia, agrupando sus tres semillas.
 
 | Variante (300 ejecuciones) | Válidos | Entregados pero inválidos |
 |---|---|---|
@@ -75,11 +75,11 @@ La diferencia de validez entre el híbrido y el directo es +50,3 puntos [43,0, 5
 | Corrección | 300/300 | 1/300 | 152/300 | `results/official-three-arm-v2/scorecard.csv` |
 | Validez por semilla (Wilson 95 %) | 100/100 en cada semilla [96,3 %, 100 %] | 0/100 [0 %, 3,7 %]; 1/100 [0,18 %, 5,45 %]; 0/100 [0 %, 3,7 %] | 35/100 [26,4 %, 44,7 %]; 57/100 [47,2 %, 66,3 %]; 60/100 [50,2 %, 69,1 %] | `results/classical-pddl-summary.csv`, `results/direct-final-summary.csv`, `results/hybrid-summary.csv` |
 | Garantía | Plan óptimo si termina, respecto al modelo PDDL | Ninguna | Si entrega un plan, es válido (verificado); óptimo solo si la traducción es fiel. No garantiza responder | `code/classical_pddl.py`, `code/hybrid.py`, `code/evaluate_direct.py` |
-| Calidad | Óptimo por construcción | Un solo plan válido | Entre planes aceptados: 96,05 % óptimos [91,39, 99,37] | `results/crosscheck-optimal.json`, `results/hybrid-analysis/summary.json`, `fig/official-three-arm-v2/05-plan-length.png` |
+| Calidad | Óptimo por construcción | Un solo plan válido | Entre planes aceptados: 96,05 % óptimos [91,39, 99,37] | `results/crosscheck-optimal.json`, `results/hybrid-analysis/summary.json`, `fig/05-plan-length.png` |
 | Costo | Nivel 7: mediana 3,217 M estados expandidos [3,152, 3,310] | Nivel 7: mediana 412 tokens de salida [384, 423] | Mediana 2 493 tokens de entrada [1 199, 2 626] y 417 de salida [324, 521], más BFS | `results/classical-pddl-evaluated.jsonl`, `results/direct-final-evaluated.jsonl`, `results/hybrid-analysis/cost.csv`, `code/bootstrap_intervals.py` |
 | Latencia (mediana / p95 observado) | Nivel 7: 21,2 s / 23,7 s | Nivel 7: mediana 11,41 s [10,84, 11,98] | Total 6,48 s [5,80, 7,29] / 43,7 s; nivel 7: 14,70 s [8,69, 37,87] / 109,5 s | `results/classical-pddl-scaling.csv`, `results/direct-final-evaluated.jsonl`, `results/hybrid-analysis/cost.csv`, `code/bootstrap_intervals.py` |
 | Reproducibilidad | Las 100 instancias produjeron el mismo plan en las 3 semillas | 90 instancias produjeron 3 planes distintos, 9 produjeron 2 y solo 1 produjo el mismo plan en las 3 semillas | Primer PDDL distinto en las 3 semillas para 45 de 100 instancias; estado final igual en las 3 para 38 | `results/classical-pddl-evaluated.jsonl`, `results/direct-final-evaluated.jsonl`, `results/hybrid-analysis/summary.json` |
-| Escalado | Correcto en todo nivel; las medianas de tiempo fueron 2,5 s y 21,2 s para 6 y 7 paquetes | Sin planes válidos desde el nivel de 4 paquetes | 78,7 % [65,3, 89,3] → 48,0 % [34,7, 62,7] → 40,0 % [26,7, 53,3] → 36,0 % [22,7, 49,3] | `fig/official-three-arm-v2/01-validity.png`, `fig/official-three-arm-v2/04-timing.png`, `results/classical-pddl-scaling.csv` |
+| Escalado | Correcto en todo nivel; las medianas de tiempo fueron 2,5 s y 21,2 s para 6 y 7 paquetes | Sin planes válidos desde el nivel de 4 paquetes | 78,7 % [65,3, 89,3] → 48,0 % [34,7, 62,7] → 40,0 % [26,7, 53,3] → 36,0 % [22,7, 49,3] | `fig/01-validity.png`, `fig/04-timing.png`, `results/classical-pddl-scaling.csv` |
 | Interpretabilidad | Plan y garantía condicional de BFS | Solo el plan | PDDL legible + plan + veredicto del verificador | `code/classical_pddl.py`, `code/direct.py`, `code/hybrid.py` |
 | Modo de fallo | Tiempo agotado (no observado) | Equivocado con confianza: entrega 297 planes inválidos; 2 respuestas truncadas | Se abstiene: PDDL ilegible (72), plan rechazado (68), sin plan (5), tiempo agotado (3) | `results/classical-pddl-summary.csv`, `results/direct-final-summary.csv`, `results/hybrid-analysis/failures.csv` |
 
@@ -87,7 +87,7 @@ Las mismas 100 instancias se repiten en cada semilla. Los intervalos de Wilson s
 
 Los intervalos de calidad, costo y medianas de tiempo son bootstrap por instancia al 95 %: 5 000 réplicas, semilla 4004, muestreo de IDs de instancia con reemplazo y conservación de las tres semillas de cada instancia seleccionada (`code/bootstrap_intervals.py`). Las medianas se calculan sobre las ejecuciones agrupadas. Para calidad se incluyen solo los planes aceptados de las instancias seleccionadas, por lo que su número varía entre réplicas. Los percentiles 95 de latencia son valores observados, no intervalos de confianza. Los intervalos dependen de las semillas, modelo, prompt, equipos y distribución estudiados.
 
-La [validez por nivel](fig/official-three-arm-v2/01-validity.png) y la [diferencia pareada](fig/official-three-arm-v2/02-paired-difference.png) comparan los tres enfoques y utilizan intervalos bootstrap del 95 % por instancia. Al observar solo ceros o solo unos, el intervalo bootstrap tiene anchura cero; esto no implica certeza. El scorecard calculado para los tres métodos está en `results/official-three-arm-v2/`. Las figuras de [tiempos](fig/official-three-arm-v2/04-timing.png) y [longitud relativa](fig/official-three-arm-v2/05-plan-length.png) también incluyen los tres enfoques; la de [fallos](fig/official-three-arm-v2/03-direct-failures.png) solo muestra el directo. La figura de calidad incluye una sola ejecución válida del método directo. Las figuras 06 a 08 muestran resultados del híbrido. Los tiempos miden trabajos distintos y no se deben comparar directamente.
+La [validez por nivel](fig/01-validity.png) y la [diferencia pareada](fig/02-paired-difference.png) comparan los tres enfoques y utilizan intervalos bootstrap del 95 % por instancia. Al observar solo ceros o solo unos, el intervalo bootstrap tiene anchura cero; esto no implica certeza. El scorecard calculado para los tres métodos está en `results/official-three-arm-v2/`. Las figuras de [tiempos](fig/04-timing.png) y [longitud relativa](fig/05-plan-length.png) también incluyen los tres enfoques; la de [fallos](fig/03-direct-failures.png) solo muestra el directo. La figura de calidad incluye una sola ejecución válida del método directo. Las figuras 06 a 08 muestran resultados del híbrido. Los tiempos miden trabajos distintos y no se deben comparar directamente.
 
 ## Análisis de fallos
 
@@ -116,7 +116,7 @@ Sin el verificador independiente, los 297 planes inválidos podrían entregarse 
 
 El principal riesgo de fallo silencioso es que el modelo PDDL no represente correctamente el problema original. La verificación independiente de los 300 planes y la coincidencia de las longitudes óptimas con un segundo BFS sobre JSON en las 100 instancias (`results/crosscheck-optimal.json`) aportan evidencia de la corrección del modelo, aunque no garantizan la ausencia de errores en futuras instancias.
 
-**Híbrido.** Los 148 fallos son abstenciones detectables ([figura](fig/hybrid-analysis-v2/07-hybrid-failures.png), `results/hybrid-analysis/failures.csv`):
+**Híbrido.** Los 148 fallos son abstenciones detectables ([figura](fig/07-hybrid-failures.png), `results/hybrid-analysis/failures.csv`):
 
 | Fallo final | Ejecuciones | Categoría del Duel | Quién lo detecta |
 |---|---|---|---|
@@ -125,7 +125,7 @@ El principal riesgo de fallo silencioso es que el modelo PDDL no represente corr
 | Problema sin plan (`no_plan`) | 5 | modelo equivocado → detectado | BFS, por agotamiento |
 | BFS sin terminar (`solver_timeout`) | 3 | tiempo agotado | límite de 120 s |
 
-Al comparar cada PDDL con el de referencia (solo para el análisis, [figura](fig/hybrid-analysis-v2/08-translation-errors.png)), solo 105 de las 300 primeras traducciones fueron exactas: 50 de 75 con 2 paquetes y 15 de 75 con 7. Los errores más frecuentes fueron rutas en un solo sentido, un nivel de carga de más, hechos `pkg-at` de más en el estado inicial, camiones sin posición inicial y metas incompletas.
+Al comparar cada PDDL con el de referencia (solo para el análisis, [figura](fig/08-translation-errors.png)), solo 105 de las 300 primeras traducciones fueron exactas: 50 de 75 con 2 paquetes y 15 de 75 con 7. Los errores más frecuentes fueron rutas en un solo sentido, un nivel de carga de más, hechos `pkg-at` de más en el estado inicial, camiones sin posición inicial y metas incompletas.
 
 **Fallos silenciosos.** Hay dos que el híbrido no puede detectar por sí mismo:
 1. **Un modelo más permisivo que la realidad**, por ejemplo con capacidad 3 o una ruta inventada. Produce planes que BFS encuentra sin problema y que solo rechaza el verificador. Sin él habrían sido 85 respuestas incorrectas (28 %).
