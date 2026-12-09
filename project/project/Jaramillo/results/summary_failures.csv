@@ -1,0 +1,4 @@
+arm,bad_partition,correct,malformed (detectable),refuses (verifier rejects),wrong-but-confident (caught by checker)
+Clásico,0,120,0,0,0
+Híbrido,85,270,4,1,0
+LLM,0,0,145,0,215
