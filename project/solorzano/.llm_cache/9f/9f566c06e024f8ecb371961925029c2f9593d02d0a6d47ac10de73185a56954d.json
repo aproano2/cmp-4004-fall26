@@ -1,0 +1,15 @@
+{
+  "text": "Para resolver este problema, vamos a seguir paso a paso, revisando cada movimiento y asegurándonos de que no estemos moviéndonos sobre un muro (#). También vamos a mantener un registro de los pasos mínimos y las coordenadas para llegar de S a G.\n\n1. Comenzamos en [0,0] (S).\n2. Movemos a la derecha a [0,1].\n3. Movemos a la derecha a [0,2].\n4. Movemos a la derecha a [0,3].\n5. Movemos hacia abajo a [1,3].\n6. Movemos hacia abajo a [2,3].\n7. Movemos hacia abajo a [3,3].\n8. Movemos hacia abajo a [4,3].\n9. Movemos hacia abajo a [4,4] (G).\n\nLa ruta con la menor cantidad de pasos es: [[0,0], [0,1], [0,2], [0,3], [1,3], [2,3], [3,3], [4,3], [4,4]]\n\nRUTA: [[0,0], [0,1], [0,2], [0,3], [1,3], [2,3], [3,3], [4,3], [4,4]]",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Tienes una grilla de 5x5. S es el inicio, G es la meta, # es un muro y . es una casilla libre.\nInicio S = [0, 0]. Meta G = [4, 4].\nLas filas se numeran a la izquierda y las columnas arriba.\n\n    0  1  2  3  4\n 0  S  .  .  .  .\n 1  .  #  #  #  .\n 2  .  .  .  #  .\n 3  .  .  .  .  .\n 4  #  .  .  .  G\n\nMuros [fila, columna]: [[1,1],[1,2],[1,3],[2,3],[4,0]]\n\nReglas:\n- Cada paso mueve una casilla arriba, abajo, izquierda o derecha (no diagonal).\n- No se puede pasar por un muro (#) ni salir de la grilla.\n- La ruta empieza en S y termina en G.\n- Queremos la ruta con la menor cantidad de pasos.\n\nPiensa paso a paso: revisa cada movimiento y que la casilla no sea un muro. Al final escribe una línea que empiece con RUTA: seguida de la lista JSON de coordenadas [fila, columna], incluyendo inicio y meta.",
+  "temperature": 0.5,
+  "seed": 1,
+  "elapsed": 5.582258299999921,
+  "meta": {
+    "eval_count": 290,
+    "prompt_eval_count": 332,
+    "total_duration": 3503434200
+  },
+  "cached_at": "2026-11-30T15:10:23"
+}
