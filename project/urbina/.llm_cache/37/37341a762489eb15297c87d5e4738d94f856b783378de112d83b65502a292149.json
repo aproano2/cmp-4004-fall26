@@ -1,0 +1,15 @@
+{
+  "text": "[[0,0],[0,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[8,3],[8,4],[8,5],[8,6],[8,7],[8,8]]",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Tienes una grilla de 9x9. S es el inicio, G es la meta, # es un muro y . es una casilla libre.\nInicio S = [0, 0]. Meta G = [8, 8].\n\nS . . . . . . . #\n. # . # # . . # #\n. # # . . # . . .\n# . . . . . # . .\n. . # . . . . . .\n. # . . . . . # #\n. . . . . . . # .\n. . . . . . # # .\n. . . . # . . . G\n\nReglas:\n- Cada paso mueve una casilla arriba, abajo, izquierda o derecha (no diagonal).\n- No se puede pasar por un muro (#) ni salir de la grilla.\n- La ruta empieza en S y termina en G.\n- Queremos la ruta con la menor cantidad de pasos.\n\nResponde SOLO con una lista JSON de coordenadas [fila, columna], incluyendo el inicio y la meta, por ejemplo [[0,0],[0,1],[1,1]]. No escribas nada más.",
+  "temperature": 0.5,
+  "seed": 1,
+  "elapsed": 3.399857400000087,
+  "meta": {
+    "eval_count": 70,
+    "prompt_eval_count": 282,
+    "total_duration": 1323888900
+  },
+  "cached_at": "2026-11-30T15:09:14"
+}
