@@ -1,0 +1,229 @@
+{
+  "method": "per-seed Wilson 95% interval over instances",
+  "timing": "fresh generation_seconds only; missing values excluded",
+  "failure_denominator": "all instance-seed records in group",
+  "summary": [
+    {
+      "level": 1,
+      "seed": 1,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 0.020690403999997217,
+      "fresh_generation_seconds_median": 0.020851600000241888
+    },
+    {
+      "level": 1,
+      "seed": 2,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 0.008907631999991282,
+      "fresh_generation_seconds_median": 0.009255899999971007
+    },
+    {
+      "level": 1,
+      "seed": 3,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 0.008630187999951886,
+      "fresh_generation_seconds_median": 0.008457199999611476
+    },
+    {
+      "level": 2,
+      "seed": 1,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 0.03892459199996665,
+      "fresh_generation_seconds_median": 0.03507309999986319
+    },
+    {
+      "level": 2,
+      "seed": 2,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 0.028459303999970872,
+      "fresh_generation_seconds_median": 0.026356899999882444
+    },
+    {
+      "level": 2,
+      "seed": 3,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 0.02850652799996169,
+      "fresh_generation_seconds_median": 0.027543899999727728
+    },
+    {
+      "level": 3,
+      "seed": 1,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 2.6937919040000087,
+      "fresh_generation_seconds_median": 2.2412985000000845
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 2.527519515999975,
+      "fresh_generation_seconds_median": 2.049735999999939
+    },
+    {
+      "level": 3,
+      "seed": 3,
+      "instances": 25,
+      "valid": 25,
+      "fraction_valid": 1.0,
+      "wilson_95_low": 0.8668077490609515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "failure_categories": {},
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 2.5542565000000104,
+      "fresh_generation_seconds_median": 2.0814379999997072
+    },
+    {
+      "level": 4,
+      "seed": 1,
+      "instances": 25,
+      "valid": 19,
+      "fraction_valid": 0.76,
+      "wilson_95_low": 0.5657031664457093,
+      "wilson_95_high": 0.8850368630659855,
+      "failures": 6,
+      "failure_categories": {
+        "limit": 6
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 34.48744741600009,
+      "fresh_generation_seconds_median": 30.989954700000453
+    },
+    {
+      "level": 4,
+      "seed": 2,
+      "instances": 25,
+      "valid": 20,
+      "fraction_valid": 0.8,
+      "wilson_95_low": 0.6086904963045967,
+      "wilson_95_high": 0.9113941531319742,
+      "failures": 5,
+      "failure_categories": {
+        "limit": 5
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 35.24675448400005,
+      "fresh_generation_seconds_median": 32.15788100000009
+    },
+    {
+      "level": 4,
+      "seed": 3,
+      "instances": 25,
+      "valid": 20,
+      "fraction_valid": 0.8,
+      "wilson_95_low": 0.6086904963045967,
+      "wilson_95_high": 0.9113941531319742,
+      "failures": 5,
+      "failure_categories": {
+        "limit": 5
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 34.44335869999999,
+      "fresh_generation_seconds_median": 30.941598100000192
+    },
+    {
+      "level": "overall",
+      "seed": 1,
+      "instances": 100,
+      "valid": 94,
+      "fraction_valid": 0.94,
+      "wilson_95_low": 0.8752318455410406,
+      "wilson_95_high": 0.9722138760368118,
+      "failures": 6,
+      "failure_categories": {
+        "limit": 6
+      },
+      "fresh_generation_time_n": 100,
+      "fresh_generation_seconds_mean": 9.310213579000015,
+      "fresh_generation_seconds_median": 0.2814951499997278
+    },
+    {
+      "level": "overall",
+      "seed": 2,
+      "instances": 100,
+      "valid": 95,
+      "fraction_valid": 0.95,
+      "wilson_95_low": 0.8882495307680808,
+      "wilson_95_high": 0.9784563208456319,
+      "failures": 5,
+      "failure_categories": {
+        "limit": 5
+      },
+      "fresh_generation_time_n": 100,
+      "fresh_generation_seconds_mean": 9.452910233999996,
+      "fresh_generation_seconds_median": 0.27941435000002457
+    },
+    {
+      "level": "overall",
+      "seed": 3,
+      "instances": 100,
+      "valid": 95,
+      "fraction_valid": 0.95,
+      "wilson_95_low": 0.8882495307680808,
+      "wilson_95_high": 0.9784563208456319,
+      "failures": 5,
+      "failure_categories": {
+        "limit": 5
+      },
+      "fresh_generation_time_n": 100,
+      "fresh_generation_seconds_mean": 9.258687978999978,
+      "fresh_generation_seconds_median": 0.27724354999986645
+    }
+  ]
+}

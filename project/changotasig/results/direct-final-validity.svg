@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="14" fill="#111">
+<text x="450" y="28" text-anchor="middle" font-size="21">Método directo: resultados provisionales</text>
+<text x="450" y="51" text-anchor="middle">Fracción de planes válidos e intervalo de Wilson del 95 % por semilla</text>
+<text x="20" y="270.0" transform="rotate(-90 20 270.0)" text-anchor="middle">Fracción válida</text>
+<text x="472.5" y="505" text-anchor="middle">Nivel de dificultad</text>
+<line x1="85" y1="450.0" x2="860" y2="450.0" stroke="#ddd"/><text x="75" y="455.0" text-anchor="end">0.0</text>
+<line x1="85" y1="378.0" x2="860" y2="378.0" stroke="#ddd"/><text x="75" y="383.0" text-anchor="end">0.2</text>
+<line x1="85" y1="306.0" x2="860" y2="306.0" stroke="#ddd"/><text x="75" y="311.0" text-anchor="end">0.4</text>
+<line x1="85" y1="234.0" x2="860" y2="234.0" stroke="#ddd"/><text x="75" y="239.0" text-anchor="end">0.6</text>
+<line x1="85" y1="162.0" x2="860" y2="162.0" stroke="#ddd"/><text x="75" y="167.0" text-anchor="end">0.8</text>
+<line x1="85" y1="90.0" x2="860" y2="90.0" stroke="#ddd"/><text x="75" y="95.0" text-anchor="end">1.0</text>
+<text x="85.00" y="475" text-anchor="middle">2</text>
+<text x="343.33" y="475" text-anchor="middle">4</text>
+<text x="601.67" y="475" text-anchor="middle">6</text>
+<text x="860.00" y="475" text-anchor="middle">7</text>
+<path d="M 75.00 450.00 V 402.05 M 71.00 450.00 H 79.00 M 71.00 402.05 H 79.00" fill="none" stroke="#0072B2"/>
+<circle cx="75.00" cy="450.00" r="4" fill="#0072B2"/>
+<path d="M 333.33 450.00 V 402.05 M 329.33 450.00 H 337.33 M 329.33 402.05 H 337.33" fill="none" stroke="#0072B2"/>
+<circle cx="333.33" cy="450.00" r="4" fill="#0072B2"/>
+<path d="M 591.67 450.00 V 402.05 M 587.67 450.00 H 595.67 M 587.67 402.05 H 595.67" fill="none" stroke="#0072B2"/>
+<circle cx="591.67" cy="450.00" r="4" fill="#0072B2"/>
+<path d="M 850.00 450.00 V 402.05 M 846.00 450.00 H 854.00 M 846.00 402.05 H 854.00" fill="none" stroke="#0072B2"/>
+<circle cx="850.00" cy="450.00" r="4" fill="#0072B2"/>
+<polyline points="75.00,450.00 333.33,450.00 591.67,450.00 850.00,450.00" fill="none" stroke="#0072B2" stroke-width="2"/>
+<text x="85" y="540" fill="#0072B2">● Semilla 1</text>
+<path d="M 85.00 447.45 V 379.64 M 81.00 447.45 H 89.00 M 81.00 379.64 H 89.00" fill="none" stroke="#D55E00"/>
+<circle cx="85.00" cy="435.60" r="4" fill="#D55E00"/>
+<path d="M 343.33 450.00 V 402.05 M 339.33 450.00 H 347.33 M 339.33 402.05 H 347.33" fill="none" stroke="#D55E00"/>
+<circle cx="343.33" cy="450.00" r="4" fill="#D55E00"/>
+<path d="M 601.67 450.00 V 402.05 M 597.67 450.00 H 605.67 M 597.67 402.05 H 605.67" fill="none" stroke="#D55E00"/>
+<circle cx="601.67" cy="450.00" r="4" fill="#D55E00"/>
+<path d="M 860.00 450.00 V 402.05 M 856.00 450.00 H 864.00 M 856.00 402.05 H 864.00" fill="none" stroke="#D55E00"/>
+<circle cx="860.00" cy="450.00" r="4" fill="#D55E00"/>
+<polyline points="85.00,435.60 343.33,450.00 601.67,450.00 860.00,450.00" fill="none" stroke="#D55E00" stroke-width="2"/>
+<text x="225" y="540" fill="#D55E00">● Semilla 2</text>
+<path d="M 95.00 450.00 V 402.05 M 91.00 450.00 H 99.00 M 91.00 402.05 H 99.00" fill="none" stroke="#009E73"/>
+<circle cx="95.00" cy="450.00" r="4" fill="#009E73"/>
+<path d="M 353.33 450.00 V 402.05 M 349.33 450.00 H 357.33 M 349.33 402.05 H 357.33" fill="none" stroke="#009E73"/>
+<circle cx="353.33" cy="450.00" r="4" fill="#009E73"/>
+<path d="M 611.67 450.00 V 402.05 M 607.67 450.00 H 615.67 M 607.67 402.05 H 615.67" fill="none" stroke="#009E73"/>
+<circle cx="611.67" cy="450.00" r="4" fill="#009E73"/>
+<path d="M 870.00 450.00 V 402.05 M 866.00 450.00 H 874.00 M 866.00 402.05 H 874.00" fill="none" stroke="#009E73"/>
+<circle cx="870.00" cy="450.00" r="4" fill="#009E73"/>
+<polyline points="95.00,450.00 353.33,450.00 611.67,450.00 870.00,450.00" fill="none" stroke="#009E73" stroke-width="2"/>
+<text x="365" y="540" fill="#009E73">● Semilla 3</text>
+</g></svg>

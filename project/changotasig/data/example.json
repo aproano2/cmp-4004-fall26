@@ -1,0 +1,11 @@
+{
+  "id": "dev-01",
+  "locations": ["a", "b", "c", "d"],
+  "roads": [["a", "b"], ["b", "c"], ["c", "d"], ["d", "a"]],
+  "trucks": {"t1": "a", "t2": "c"},
+  "capacity": 2,
+  "packages": {
+    "p1": {"origin": "a", "destination": "b"},
+    "p2": {"origin": "c", "destination": "d"}
+  }
+}

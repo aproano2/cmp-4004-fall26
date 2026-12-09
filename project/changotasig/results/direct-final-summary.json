@@ -1,0 +1,291 @@
+{
+  "method": "per-seed Wilson 95% interval over instances",
+  "timing": "fresh generation_seconds only; missing values excluded",
+  "failure_denominator": "all instance-seed records in group",
+  "summary": [
+    {
+      "level": 2,
+      "seed": 1,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 1,
+        "load_truck_location": 20,
+        "unload_package_location": 1,
+        "unload_truck_location": 3
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 6.010640000011772,
+      "fresh_generation_seconds_median": 2.1719999997876585
+    },
+    {
+      "level": 2,
+      "seed": 2,
+      "instances": 25,
+      "valid": 1,
+      "fraction_valid": 0.04,
+      "wilson_95_low": 0.007096233501987265,
+      "wilson_95_high": 0.19544063736193734,
+      "failures": 24,
+      "failure_categories": {
+        "drive_no_road": 2,
+        "load_truck_location": 19,
+        "unload_package_location": 1,
+        "unload_truck_location": 2
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 2.2567999999783934,
+      "fresh_generation_seconds_median": 2.3119999999180436
+    },
+    {
+      "level": 2,
+      "seed": 3,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 2,
+        "load_package_location": 1,
+        "load_truck_location": 19,
+        "unload_truck_location": 3
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 2.3830799999646843,
+      "fresh_generation_seconds_median": 2.3280000002123415
+    },
+    {
+      "level": 4,
+      "seed": 1,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 5,
+        "load_package_location": 2,
+        "load_truck_location": 17,
+        "unload_truck_location": 1
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 2.789320000000298,
+      "fresh_generation_seconds_median": 2.734999999869615
+    },
+    {
+      "level": 4,
+      "seed": 2,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 7,
+        "load_truck_location": 18
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 3.2281599999964237,
+      "fresh_generation_seconds_median": 3.015000000130385
+    },
+    {
+      "level": 4,
+      "seed": 3,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 6,
+        "load_truck_location": 19
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 3.0232400000095367,
+      "fresh_generation_seconds_median": 2.828999999910593
+    },
+    {
+      "level": 6,
+      "seed": 1,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 5,
+        "load_truck_location": 18,
+        "truncated": 1,
+        "unload_truck_location": 1
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 4.298199999984353,
+      "fresh_generation_seconds_median": 3.765000000130385
+    },
+    {
+      "level": 6,
+      "seed": 2,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 4,
+        "load_package_location": 5,
+        "load_truck_location": 15,
+        "unload_truck_location": 1
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 4.065719999987632,
+      "fresh_generation_seconds_median": 4.109000000171363
+    },
+    {
+      "level": 6,
+      "seed": 3,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 4,
+        "load_package_location": 1,
+        "load_truck_location": 19,
+        "unload_truck_location": 1
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 4.151200000029057,
+      "fresh_generation_seconds_median": 4.125
+    },
+    {
+      "level": 7,
+      "seed": 1,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 2,
+        "load_package_location": 4,
+        "load_truck_location": 17,
+        "truncated": 1,
+        "unload_truck_location": 1
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 12.036440000012517,
+      "fresh_generation_seconds_median": 10.813000000081956
+    },
+    {
+      "level": 7,
+      "seed": 2,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 2,
+        "load_package_location": 2,
+        "load_truck_location": 20,
+        "unload_truck_location": 1
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 11.913039999976753,
+      "fresh_generation_seconds_median": 11.984000000171363
+    },
+    {
+      "level": 7,
+      "seed": 3,
+      "instances": 25,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.13319225093904846,
+      "failures": 25,
+      "failure_categories": {
+        "drive_no_road": 2,
+        "load_package_location": 4,
+        "load_truck_location": 19
+      },
+      "fresh_generation_time_n": 25,
+      "fresh_generation_seconds_mean": 11.371200000047684,
+      "fresh_generation_seconds_median": 10.859999999869615
+    },
+    {
+      "level": "overall",
+      "seed": 1,
+      "instances": 100,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.03699349820698568,
+      "failures": 100,
+      "failure_categories": {
+        "drive_no_road": 13,
+        "load_package_location": 6,
+        "load_truck_location": 72,
+        "truncated": 2,
+        "unload_package_location": 1,
+        "unload_truck_location": 6
+      },
+      "fresh_generation_time_n": 100,
+      "fresh_generation_seconds_mean": 6.283650000002235,
+      "fresh_generation_seconds_median": 3.1880000000819564
+    },
+    {
+      "level": "overall",
+      "seed": 2,
+      "instances": 100,
+      "valid": 1,
+      "fraction_valid": 0.01,
+      "wilson_95_low": 0.0017674320641406505,
+      "wilson_95_high": 0.054486196178705315,
+      "failures": 99,
+      "failure_categories": {
+        "drive_no_road": 15,
+        "load_package_location": 7,
+        "load_truck_location": 72,
+        "unload_package_location": 1,
+        "unload_truck_location": 4
+      },
+      "fresh_generation_time_n": 100,
+      "fresh_generation_seconds_mean": 5.365929999984801,
+      "fresh_generation_seconds_median": 3.8825000000651926
+    },
+    {
+      "level": "overall",
+      "seed": 3,
+      "instances": 100,
+      "valid": 0,
+      "fraction_valid": 0.0,
+      "wilson_95_low": 0.0,
+      "wilson_95_high": 0.03699349820698568,
+      "failures": 100,
+      "failure_categories": {
+        "drive_no_road": 14,
+        "load_package_location": 6,
+        "load_truck_location": 76,
+        "unload_truck_location": 4
+      },
+      "fresh_generation_time_n": 100,
+      "fresh_generation_seconds_mean": 5.2321800000127405,
+      "fresh_generation_seconds_median": 3.5
+    }
+  ]
+}

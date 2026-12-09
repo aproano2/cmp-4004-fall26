@@ -1,0 +1,16 @@
+level,metric,instances,mean,ci_low,ci_high
+overall,direct,100,0.003333333333333333,0.0,0.01
+overall,classical,100,1,1.0,1.0
+overall,direct_minus_classical,100,-0.9966666666666667,-1.0,-0.99
+2,direct,25,0.013333333333333332,0.0,0.04
+2,classical,25,1,1.0,1.0
+2,direct_minus_classical,25,-0.9866666666666667,-1.0,-0.96
+4,direct,25,0,0.0,0.0
+4,classical,25,1,1.0,1.0
+4,direct_minus_classical,25,-1,-1.0,-1.0
+6,direct,25,0,0.0,0.0
+6,classical,25,1,1.0,1.0
+6,direct_minus_classical,25,-1,-1.0,-1.0
+7,direct,25,0,0.0,0.0
+7,classical,25,1,1.0,1.0
+7,direct_minus_classical,25,-1,-1.0,-1.0

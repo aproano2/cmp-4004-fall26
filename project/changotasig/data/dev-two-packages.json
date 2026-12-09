@@ -1,0 +1,11 @@
+{
+  "id": "dev-capacity-01",
+  "locations": ["a", "b", "c"],
+  "roads": [["a", "b"], ["b", "c"]],
+  "trucks": {"t1": "a"},
+  "capacity": 1,
+  "packages": {
+    "p1": {"origin": "a", "destination": "b"},
+    "p2": {"origin": "a", "destination": "c"}
+  }
+}

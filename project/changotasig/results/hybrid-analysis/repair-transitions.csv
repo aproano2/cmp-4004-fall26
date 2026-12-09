@@ -1,0 +1,10 @@
+first_attempt,second_attempt,runs
+parse_error,parse_error,50
+invalid_plan,invalid_plan,34
+no_plan,invalid_plan,18
+parse_error,invalid_plan,16
+invalid_plan,parse_error,15
+no_plan,accepted,13
+no_plan,parse_error,7
+no_plan,no_plan,5
+invalid_plan,accepted,2
