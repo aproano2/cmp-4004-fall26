@@ -1,0 +1,6 @@
+# La evidencia de las consultas forma parte de la entrega.
+!.llm_cache/
+!.llm_cache/**
+
+# Entorno local de Python.
+.venv/
