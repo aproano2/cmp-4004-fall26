@@ -1,6 +1,6 @@
 # Capstone: escaleras de palabras resueltas de tres formas
 
-**Autor:** Felipe Campuzano · Uso de IA documentado en `AI_LOG.md` · Cifras de `results/summary.md`
+**Proyecto hecho por:** Felipe Campuzano y Giuliana Auqui · Uso de IA documentado en `AI_LOG.md` · Cifras de `results/summary.md`
 
 ## 1. Problema y motivación
 
