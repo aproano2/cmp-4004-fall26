@@ -2,6 +2,54 @@
 
 Proyecto final de CMP 4004: comparación entre búsqueda en anchura, planificación directa con un LLM y traducción de lenguaje natural a PDDL mediante un LLM seguida de búsqueda. El conjunto oficial y las evaluaciones de los tres enfoques, incluida la ablación del híbrido, están completos.
 
+## Reproducción de los resultados principales
+
+Desde un clon limpio del repositorio, ingrese a `project/naranjo/`
+y utilice Python 3.12. Instale las dependencias y ejecute las pruebas:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s code -p 'test*.py' -v
+```
+
+### Reproducir el LLM directo desde la caché
+
+Las respuestas originales se conservan en `.llm_cache/`.
+El siguiente comando reutiliza las respuestas almacenadas sin
+generarlas nuevamente, siempre que la caché esté completa:
+
+```sh
+python code/direct.py data/instances.json --output results/direct-reproduced.jsonl --seeds 1 2 3 --model-revision 357c53fb659c --temperature 0.2 --num-predict 1500 --timeout 120
+python code/evaluate_direct.py data/instances.json results/direct-reproduced.jsonl results/direct-reproduced-evaluated.jsonl
+python code/analyze_direct.py data/instances.json results/direct-reproduced-evaluated.jsonl results/direct-reproduced-summary
+```
+
+### Reproducir la comparación, la ablación y las figuras
+
+Los siguientes comandos utilizan los resultados oficiales almacenados.
+No requieren ejecutar nuevamente BFS ni realizar llamadas al LLM:
+
+```sh
+python code/compare_official.py --output results/comparison-reproduced --figures fig/comparison-reproduced
+python code/hybrid_ablation.py --output results/ablation-reproduced --figures fig/ablation-reproduced
+python code/bootstrap_intervals.py
+```
+
+Los resultados principales esperados son:
+
+| Enfoque | Planes válidos | Tasa de validez |
+|---|---:|---:|
+| Clásico | 300/300 | 100 % |
+| LLM directo | 1/300 | 0,33 % |
+| Híbrido | 152/300 | 50,67 % |
+
+Esta reproducción permite verificar los resultados y regenerar
+las figuras sin repetir el experimento completo. No constituye una
+nueva medición de los tiempos de ejecución.
+
+Utilice nombres de salida nuevos para evitar sobrescribir los
+resultados originales.
+
 ## Formato compartido de las instancias
 
 Cada instancia es un objeto JSON con un identificador único `id`, una lista de ubicaciones `locations`, una lista de rutas bidireccionales `roads` (pares de ubicaciones), un objeto `trucks` que relaciona cada camión con su ubicación inicial, una capacidad entera `capacity` por camión y un objeto `packages` que relaciona cada paquete con sus ubicaciones de origen `origin` y destino `destination`. Consulte `data/example.json`.

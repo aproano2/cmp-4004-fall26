@@ -12,7 +12,7 @@ La implementación oficial usa búsqueda en anchura (BFS) sobre un problema PDDL
 
 ## Enfoque con LLM
 
-Se usa `qwen2.5:3b` mediante Ollama para producir directamente un plan en JSON. El prompt describe las ubicaciones, las rutas, los camiones, los paquetes, la capacidad, las precondiciones y la meta. El modelo devuelve una secuencia de acciones `load`, `drive` y `unload`; la comprobación de legalidad y de la meta corresponde al verificador independiente. La implementación registra la solicitud, la respuesta, la semilla, la configuración, los tiempos y los errores. El identificador de modelo suministrado se registra, pero no se comprueba automáticamente contra el servidor.
+Se usa `qwen2.5:3b`, un modelo de aproximadamente 3 mil millones de parámetros, ejecutado localmente mediante Ollama en CPU, para producir directamente un plan en JSON. El prompt describe las ubicaciones, las rutas, los camiones, los paquetes, la capacidad, las precondiciones y la meta. El modelo devuelve una secuencia de acciones `load`, `drive` y `unload`; la comprobación de legalidad y de la meta corresponde al verificador independiente. La implementación registra la solicitud, la respuesta, la semilla, la configuración, los tiempos y los errores. El identificador de modelo suministrado se registra, pero no se comprueba automáticamente contra el servidor.
 
 Durante el desarrollo se probaron cuatro versiones del prompt. En el primer ejemplo, la versión inicial movió un camión antes de cargar; la segunda produjo seis acciones válidas según revisión manual. En una instancia con dos paquetes y capacidad 1, la segunda versión omitió el segundo paquete y la tercera intentó cargarlo desde una ubicación distinta de la del camión. Una cuarta versión pidió un borrador de razonamiento, pero repitió el segundo fallo. Se conservó la tercera versión por ser más simple; sus solicitudes y respuestas se encuentran en `results/`. Estos casos son pruebas de desarrollo y no sustituyen la evaluación independiente.
 
@@ -70,18 +70,18 @@ La diferencia de validez entre el híbrido y el directo es +50,3 puntos [43,0, 5
 
 ### Scorecard
 
-| Eje | Clásico | LLM directo | Híbrido |
-|---|---|---|---|
-| Corrección | 300/300 | 1/300 | 152/300 |
-| Validez por semilla (Wilson 95 %) | 100/100 en cada semilla [96,3 %, 100 %] | 0/100 [0 %, 3,7 %]; 1/100 [0,18 %, 5,45 %]; 0/100 [0 %, 3,7 %] | 35/100 [26,4 %, 44,7 %]; 57/100 [47,2 %, 66,3 %]; 60/100 [50,2 %, 69,1 %] |
-| Garantía | Plan óptimo si termina, respecto al modelo PDDL | Ninguna | Si entrega un plan, es válido (verificado); óptimo solo si la traducción es fiel. No garantiza responder |
-| Calidad | Óptimo por construcción | Un solo plan válido | Entre planes aceptados: 96,05 % óptimos [91,39, 99,37] |
-| Costo | Nivel 7: mediana 3,217 M estados expandidos [3,152, 3,310] | Nivel 7: mediana 412 tokens de salida [384, 423] | Mediana 2 493 tokens de entrada [1 199, 2 626] y 417 de salida [324, 521], más BFS |
-| Latencia (mediana / p95 observado) | Nivel 7: 21,2 s / 23,7 s | Nivel 7: mediana 11,41 s [10,84, 11,98] | Total 6,48 s [5,80, 7,29] / 43,7 s; nivel 7: 14,70 s [8,69, 37,87] / 109,5 s |
-| Reproducibilidad | Mismo plan en las 3 semillas | — | Primer PDDL distinto en las 3 semillas para 45 de 100 instancias; resultado final igual en las 3 para 38 |
-| Escalado | Correcto en todo nivel; las medianas de tiempo fueron 2,5 s y 21,2 s para 6 y 7 paquetes | En el piso desde el nivel 2 | 78,7 % [65,3, 89,3] → 48,0 % [34,7, 62,7] → 40,0 % [26,7, 53,3] → 36,0 % [22,7, 49,3] |
-| Interpretabilidad | Plan y garantía condicional de BFS | Solo el plan | PDDL legible + plan + veredicto del verificador |
-| Modo de fallo | Tiempo agotado (no observado) | Equivocado con confianza: entrega 297 planes inválidos; 2 respuestas truncadas | Se abstiene: PDDL ilegible (72), plan rechazado (68), sin plan (5), tiempo agotado (3) |
+| Eje | Clásico | LLM directo | Híbrido | Evidencia |
+|---|---|---|---|---|
+| Corrección | 300/300 | 1/300 | 152/300 | `results/official-three-arm-v2/scorecard.csv` |
+| Validez por semilla (Wilson 95 %) | 100/100 en cada semilla [96,3 %, 100 %] | 0/100 [0 %, 3,7 %]; 1/100 [0,18 %, 5,45 %]; 0/100 [0 %, 3,7 %] | 35/100 [26,4 %, 44,7 %]; 57/100 [47,2 %, 66,3 %]; 60/100 [50,2 %, 69,1 %] | `results/classical-pddl-summary.csv`, `results/direct-final-summary.csv`, `results/hybrid-summary.csv` |
+| Garantía | Plan óptimo si termina, respecto al modelo PDDL | Ninguna | Si entrega un plan, es válido (verificado); óptimo solo si la traducción es fiel. No garantiza responder | `code/classical_pddl.py`, `code/hybrid.py`, `code/evaluate_direct.py` |
+| Calidad | Óptimo por construcción | Un solo plan válido | Entre planes aceptados: 96,05 % óptimos [91,39, 99,37] | `results/crosscheck-optimal.json`, `results/hybrid-analysis/summary.json`, `fig/official-three-arm-v2/05-plan-length.png` |
+| Costo | Nivel 7: mediana 3,217 M estados expandidos [3,152, 3,310] | Nivel 7: mediana 412 tokens de salida [384, 423] | Mediana 2 493 tokens de entrada [1 199, 2 626] y 417 de salida [324, 521], más BFS | `results/classical-pddl-evaluated.jsonl`, `results/direct-final-evaluated.jsonl`, `results/hybrid-analysis/cost.csv`, `code/bootstrap_intervals.py` |
+| Latencia (mediana / p95 observado) | Nivel 7: 21,2 s / 23,7 s | Nivel 7: mediana 11,41 s [10,84, 11,98] | Total 6,48 s [5,80, 7,29] / 43,7 s; nivel 7: 14,70 s [8,69, 37,87] / 109,5 s | `results/classical-pddl-scaling.csv`, `results/direct-final-evaluated.jsonl`, `results/hybrid-analysis/cost.csv`, `code/bootstrap_intervals.py` |
+| Reproducibilidad | Las 100 instancias produjeron el mismo plan en las 3 semillas | 90 instancias produjeron 3 planes distintos, 9 produjeron 2 y solo 1 produjo el mismo plan en las 3 semillas | Primer PDDL distinto en las 3 semillas para 45 de 100 instancias; estado final igual en las 3 para 38 | `results/classical-pddl-evaluated.jsonl`, `results/direct-final-evaluated.jsonl`, `results/hybrid-analysis/summary.json` |
+| Escalado | Correcto en todo nivel; las medianas de tiempo fueron 2,5 s y 21,2 s para 6 y 7 paquetes | Sin planes válidos desde el nivel de 4 paquetes | 78,7 % [65,3, 89,3] → 48,0 % [34,7, 62,7] → 40,0 % [26,7, 53,3] → 36,0 % [22,7, 49,3] | `fig/official-three-arm-v2/01-validity.png`, `fig/official-three-arm-v2/04-timing.png`, `results/classical-pddl-scaling.csv` |
+| Interpretabilidad | Plan y garantía condicional de BFS | Solo el plan | PDDL legible + plan + veredicto del verificador | `code/classical_pddl.py`, `code/direct.py`, `code/hybrid.py` |
+| Modo de fallo | Tiempo agotado (no observado) | Equivocado con confianza: entrega 297 planes inválidos; 2 respuestas truncadas | Se abstiene: PDDL ilegible (72), plan rechazado (68), sin plan (5), tiempo agotado (3) | `results/classical-pddl-summary.csv`, `results/direct-final-summary.csv`, `results/hybrid-analysis/failures.csv` |
 
 Las mismas 100 instancias se repiten en cada semilla. Los intervalos de Wilson se calculan por semilla, no sobre 300 instancias independientes.
 
@@ -91,9 +91,30 @@ La [validez por nivel](fig/official-three-arm-v2/01-validity.png) y la [diferenc
 
 ## Análisis de fallos
 
-El verificador registra solo el primer fallo por ejecución. En la ejecución directa oficial, 220 de las 299 ejecuciones inválidas fallaron primero al intentar cargar cuando el camión no estaba en la ubicación indicada. Dos respuestas alcanzaron el límite de salida y se clasificaron como truncadas. Las categorías por nivel y semilla están en `results/direct-final-summary.csv`.
+**LLM directo.** El verificador registra solo el primer fallo por ejecución. De las 300 ejecuciones oficiales, 1 produjo un plan válido, 297 produjeron planes inválidos y 2 respuestas fueron truncadas.
 
-BFS no tuvo fallos en estas 300 ejecuciones. Esto no establece que esté libre de fallos en otras instancias ni que el modelo PDDL siempre corresponda al problema original.
+| Fallo | Ejecuciones | Categoría del Duel | Quién lo detecta |
+|---|---:|---|---|
+| Camión ausente en el lugar de carga | 220 | Equivocado con confianza | Verificador |
+| Ruta inexistente | 42 | Equivocado con confianza | Verificador |
+| Paquete ausente en el lugar de carga | 19 | Equivocado con confianza | Verificador |
+| Camión ausente en el lugar de descarga | 14 | Equivocado con confianza | Verificador |
+| Paquete no transportado por el camión | 2 | Equivocado con confianza | Verificador |
+| Respuesta truncada | 2 | Malformado → detectado | Límite de tokens de salida |
+| Total de fallos | 299 | — | — |
+
+Sin el verificador independiente, los 297 planes inválidos podrían entregarse como soluciones aparentemente correctas, constituyendo fallos silenciosos. El fallo más frecuente fue intentar cargar un paquete cuando el camión no estaba en la ubicación correspondiente. Las categorías por nivel y semilla están en `results/direct-final-summary.csv`, y los registros individuales en `results/direct-final-evaluated.jsonl`.
+
+**Clásico.** BFS produjo 300/300 planes válidos. Aunque no se observaron fallos, se identifican las siguientes categorías potenciales:
+
+| Fallo potencial | Ejecuciones | Categoría del Duel | Quién lo detecta |
+|---|---:|---|---|
+| Tiempo agotado | 0 | Tiempo agotado | Límite de 120 s |
+| Problema sin plan | 0 | Sin solución encontrada | BFS, por agotamiento |
+| PDDL ilegible | 0 | Malformado → detectado | Lector de pyperplan |
+| Modelo PDDL incorrecto | 0 identificados | Modelo equivocado → potencialmente silencioso | Verificador y comparación independiente |
+
+El principal riesgo de fallo silencioso es que el modelo PDDL no represente correctamente el problema original. La verificación independiente de los 300 planes y la coincidencia de las longitudes óptimas con un segundo BFS sobre JSON en las 100 instancias (`results/crosscheck-optimal.json`) aportan evidencia de la corrección del modelo, aunque no garantizan la ausencia de errores en futuras instancias.
 
 **Híbrido.** Los 148 fallos son abstenciones detectables ([figura](fig/hybrid-analysis-v2/07-hybrid-failures.png), `results/hybrid-analysis/failures.csv`):
 

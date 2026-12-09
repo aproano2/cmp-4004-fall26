@@ -66,7 +66,7 @@ and `TEAM_NOTES.md` after the team decision.
 
 **What I did with it:** Ran all tests on my machine (including the real-pyperplan tests),
 regenerated `data/instances.json` and confirmed the same sha256 as the AI's run, ran the final
-direct-LLM run (300 calls) and the level-7 BFS pilot (25/25 within 120 s).
+direct-LLM Run (300 calls) and the level-7 BFS pilot (25/25 within 120 s).
 
 Then I ran the full classical experiment (300/300 valid), the cross-check against the JSON BFS
 (100/100 matching optimal lengths) and the scaling table.
@@ -120,3 +120,25 @@ holds for the PDDL model, so every plan is still checked by the independent veri
 **What I did with it:** Check the changes, verify they are correct, and change the wording of some parts.
 
 **Did I understand it?** Yes, the changes where simple, i just made sure they were correct.
+
+## Final corrections and reproducibility review
+
+**Author:** Diego Changotasig
+
+**Tool:** ChatGPT
+
+**What I asked:** help me improve the failure analysis, Scorecard evidence, and reproducibility documentation without repeating the official experiments.
+
+**What I got:** Suggestions for the classical and direct LLM failure taxonomies, a Scorecard with references to the supporting files, reproducibility statistics across seeds, updated dependency requirements, and instructions to reproduce the main results using the stored data and cached LLM responses.
+
+**What I did with it:** Updated `REPORT.md`, added matplotlib to `requirements.txt`, improved the reproducibility instructions in `README.md`, and removed eight outdated figures while preserving the eight official figures. I also completed the LLM description and checked the changes in Git.
+
+I verified the dependencies and ran all unit tests successfully.
+I reproduced the 300 direct LLM responses from the cache and
+confirmed the original result of 1 valid plan out of 300.
+I regenerated the official comparison, ablation tables, figures,
+and bootstrap confidence intervals. The numerical results matched
+the original results within floating-point precision. Finally,
+I removed the temporary reproduction files.
+
+**Did I understand it?** Yes, I understand why the Scorecard requires supporting evidence, how the independent verifier detects invalid plans, and why storing dependencies, experimental results, and cached responses improves reproducibility. I also understand that reproducing an analysis from stored results is different from running a new experiment.
