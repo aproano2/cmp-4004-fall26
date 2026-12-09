@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: (9,7), the eighth cell of the ninth row sum to 15\nJSON:",
+ "temperature": 0.7,
+ "seed": 103,
+ "text": "```json\n{\"cage\": {\"cells\": [[9, 8]], \"sum\": 15}}\n``` \n\nNote: The clue seems to describe a single cell, but since it also mentions \"the eighth cell of the ninth row sum to 15,\" it implies a cage with a single cell. If the intention was to describe a single cell, the JSON would be:\n\n```json\n{\"given\": [9, 7, 15]}\n``` \n\nHowever, based on the provided forms, the first format is used.",
+ "tokens_in": 261,
+ "tokens_out": 112,
+ "seconds": 2.201
+}

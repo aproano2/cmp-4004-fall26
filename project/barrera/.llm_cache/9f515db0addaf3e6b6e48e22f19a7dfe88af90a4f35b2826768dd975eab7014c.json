@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: The cells r3c5 add up to 5\nJSON:",
+ "temperature": 0.2,
+ "seed": 0,
+ "text": "```json\n{\"cage\": {\"cells\": [[3, 5]], \"sum\": 5}}\n```\n\nNote: The clue \"The cells r3c5 add up to 5\" actually describes a single cell with the digit 5, since adding a single cell to itself would only be possible if the cell contained 5 (as 5+0=5, but r3c5 is a single cell). However, based on the given format, it is interpreted as a cage with a single cell that sums to 5.",
+ "tokens_in": 255,
+ "tokens_out": 113,
+ "seconds": 2.25
+}

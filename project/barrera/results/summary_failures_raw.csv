@@ -1,0 +1,8 @@
+arm,class,,bad_partition,bad_schema,changed_given,malformed,unit_violation,unsat
+Clásico,correct,120,0,0,0,0,0,0
+Híbrido,bad_partition,0,85,0,0,0,0,0
+Híbrido,correct,270,0,0,0,0,0,0
+Híbrido,malformed (detectable),0,0,4,0,0,0,0
+Híbrido,refuses (verifier rejects),0,0,0,0,0,0,1
+LLM,malformed (detectable),0,0,0,0,145,0,0
+LLM,wrong-but-confident (caught by checker),0,0,0,203,0,12,0

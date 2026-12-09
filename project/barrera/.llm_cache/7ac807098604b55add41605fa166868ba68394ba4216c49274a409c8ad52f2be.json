@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:3b",
+ "system": "You are an expert puzzle solver. Follow the output format exactly.",
+ "prompt": "Here is a 6x6 Sudoku. Rows are numbered 1-6 from top to bottom and columns 1-6 from left to right. Every row, every column and every 2x3 box (boxes are 2 rows tall and 3 columns wide) must contain each digit 1-6 exactly once.\nAlready filled in: r5c5 is 6; the fourth cell of the first row holds 2; the second cell of the first row is 1; (6,2) contains 2; r3c5 is 4; the sixth cell of the third row contains 6; r2c4 holds 6; (4,3) contains 1; r2c2 has the digit 5; r1c6 has the digit 4; row 4 col 6 is 3; row 1 col 1 is 3; (2,1) is 2; row 5 col 1 contains 1.\n\nSolve the puzzle. Reply with ONLY the completed grid: 6 lines, each with 6 digits separated by spaces. No other text.",
+ "temperature": 0.7,
+ "seed": 0,
+ "text": "3 1 4 2 5 6 \n1 4 2 6 3 5 \n2 5 3 1 4 6 \n4 6 1 5 2 3 \n5 3 6 4 1 2 \n2 4 5 3 6 1",
+ "tokens_in": 260,
+ "tokens_out": 72,
+ "seconds": 0.76
+}

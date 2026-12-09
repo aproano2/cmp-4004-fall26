@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:3b",
+ "system": "You are an expert puzzle solver. Follow the output format exactly.",
+ "prompt": "Here is a 9x9 Sudoku. Rows are numbered 1-9 from top to bottom and columns 1-9 from left to right. Every row, every column and every 3x3 box (boxes are 3 rows tall and 3 columns wide) must contain each digit 1-9 exactly once.\nAlready filled in: (8,1) holds 3; the first cell of the fourth row contains 5; (2,3) holds 3; (4,7) is 3; (5,6) contains 9; r6c9 has the digit 5; row 6 col 2 has the digit 3; (4,5) contains 7; row 2 col 4 contains 5; the eighth cell of the seventh row is 4; row 2 col 2 holds 7; row 7 col 2 holds 5; (9,9) is 8; the second cell of the first row contains 1; the fifth cell of the ninth row is 4; row 9 col 7 holds 5; the second cell of the third row contains 8; (7,3) is 1; (7,7) holds 2; the fourth cell of the eighth row contains 8; (1,6) contains 2; r4c9 is 6; the seventh cell of the sixth row contains 7; the second cell of the ninth row has the digit 6; row 1 col 5 holds 8; row 3 col 4 contains 7; (8,6) is 5; r1c7 holds 9; (1,9) has the digit 3; (4,4) has the digit 1; r2c5 contains 1; the second cell of the fifth row holds 2; r8c7 has the digit 1; row 4 col 6 is 4; (7,6) contains 7; r5c3 holds 6.\n\nSolve the puzzle. Reply with ONLY the completed grid: 9 lines, each with 9 digits separated by spaces. No other text.",
+ "temperature": 0.7,
+ "seed": 0,
+ "text": "1 8 7 9 2 6 4 3 5 \n8 3 6 1 4 5 7 2 9 \n4 2 5 3 7 8 6 9 1 \n3 1 9 6 5 4 2 8 7 \n6 4 8 2 9 7 1 5 3 \n5 7 2 8 3 1 9 6 4 \n2 6 1 4 8 3 5 7 8 \n7 9 4 5 6 2 3 1 6 \n9 5 3 7 1 6 8 4 2",
+ "tokens_in": 482,
+ "tokens_out": 162,
+ "seconds": 1.717
+}

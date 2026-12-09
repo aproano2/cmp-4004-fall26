@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "You are an expert puzzle solver. Follow the output format exactly.",
+ "prompt": "Here is a 4x4 Sudoku. Rows are numbered 1-4 from top to bottom and columns 1-4 from left to right. Every row, every column and every 2x2 box (boxes are 2 rows tall and 2 columns wide) must contain each digit 1-4 exactly once.\nAlready filled in: row 3 col 2 has the digit 3; row 1 col 2 contains 1; (2,1) is 2; r1c3 has the digit 2; row 4 col 4 has the digit 1; row 4 col 1 has the digit 4.\n\nDo NOT solve the puzzle. Translate it into JSON with this exact schema\n(rows and columns are 1-indexed, exactly as in the text):\n```json\n{\"n\": 4,\n  \"givens\": [[row, col, digit], ...],\n  \"cages\": [{\"cells\": [[row, col], ...], \"sum\": total}, ...]}\n```\nInclude every filled-in cell in \"givens\" and every cage in \"cages\" (\"cages\": [] if none).\nReply with only the JSON block.",
+ "temperature": 0.7,
+ "seed": 100,
+ "text": "```json\n{\"n\": 4,\n  \"givens\": [[3, 2, 3], [1, 2, 1], [2, 1, 2], [1, 3, 2], [4, 4, 1], [4, 1, 4]],\n  \"cages\": []}\n```",
+ "tokens_in": 274,
+ "tokens_out": 78,
+ "seconds": 1.65
+}

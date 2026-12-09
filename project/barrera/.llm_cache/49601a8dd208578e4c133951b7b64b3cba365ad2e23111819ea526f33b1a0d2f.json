@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: r2c4 sum to 4\nJSON:",
+ "temperature": 0.2,
+ "seed": 0,
+ "text": "```json\n{\"cage\": {\"cells\": [[2, 4]], \"sum\": 4}}\n``` \n\nThis form is not typical for a single cell, but given the clue \"r2c4 sum to 4\", it implies a cage with a single cell (which is an edge case) that must sum to 4. Since it's a single cell, it could technically be interpreted as needing to be 4, but the provided JSON structure expects a cage with multiple cells. For the sake of the exercise, I've structured it as a single-cell cage.",
+ "tokens_in": 252,
+ "tokens_out": 119,
+ "seconds": 2.389
+}

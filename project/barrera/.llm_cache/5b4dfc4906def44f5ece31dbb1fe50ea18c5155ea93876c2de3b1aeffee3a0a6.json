@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: Together, R1/C4 make 5 (no digit repeated)\nJSON:",
+ "temperature": 0.2,
+ "seed": 200,
+ "text": "```json\n{\"cage\": {\"cells\": [[1, 4]], \"sum\": 5}}\n``` \n\nNote: The clue \"Together, R1/C4 make 5 (no digit repeated)\" implies that the sum of the digits in cell R1/C4 is 5, and since it's a single cell, it must contain the digit 5. However, the standard Sudoku rules do not allow a single cell to have a sum; it should be a pair of cells. Assuming the intention was to describe a pair of cells that sum to 5, the JSON representation is provided as requested.",
+ "tokens_in": 257,
+ "tokens_out": 126,
+ "seconds": 2.463
+}

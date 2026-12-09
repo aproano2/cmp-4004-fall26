@@ -1,0 +1,4 @@
+arm,correctness,cost,latency,repro,failure
+Clásico,"120/120 corridas; 100.0% [100.0, 100.0]",0 nodos (mediana),0.00103 s / 0.0307 s,1.00 respuestas distintas por instancia (máx 1),ninguno observado
+LLM,"0/360 corridas; 0.0% [0.0, 0.0]",1870 tokens (mediana),28.2 s / 41.1 s,1.79 respuestas distintas por instancia (máx 3),wrong-but-confident (caught by checker)
+Híbrido,"270/360 corridas; 75.0% [67.8, 82.5]",7275 tokens (mediana),10.9 s / 92.1 s,0.78 respuestas distintas por instancia (máx 1),bad_partition

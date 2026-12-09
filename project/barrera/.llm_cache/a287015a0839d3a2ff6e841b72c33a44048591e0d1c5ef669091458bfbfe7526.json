@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: The cells row 2 col 1 add up to 9\nJSON:",
+ "temperature": 0.7,
+ "seed": 204,
+ "text": "```json\n{\"cage\": {\"cells\": [[2, 1]], \"sum\": 9}}\n```\n\nThis format represents a single filled cell incorrectly as a cage with a single cell and a specified sum, which is not typical for a single cell. A more accurate representation of a single filled cell would be:\n\n```json\n{\"given\": [2, 1, digit]}\n```\n\nHowever, based on the given instructions and examples, the JSON representation you requested is:\n\n```json\n{\"cage\": {\"cells\": [[2, 1]], \"sum\": 9}}\n```",
+ "tokens_in": 257,
+ "tokens_out": 122,
+ "seconds": 2.373
+}

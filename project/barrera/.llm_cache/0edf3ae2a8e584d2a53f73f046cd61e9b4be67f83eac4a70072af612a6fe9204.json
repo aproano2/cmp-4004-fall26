@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "You are an expert puzzle solver. Follow the output format exactly.",
+ "prompt": "Here is a 6x6 Sudoku. Rows are numbered 1-6 from top to bottom and columns 1-6 from left to right. Every row, every column and every 2x3 box (boxes are 2 rows tall and 3 columns wide) must contain each digit 1-6 exactly once.\nAlready filled in: (3,1) holds 5; the sixth cell of the second row is 6; the third cell of the fifth row contains 3; the third cell of the third row contains 4; r5c4 has the digit 2; row 1 col 4 contains 4; (6,2) contains 2; the fifth cell of the first row contains 5; the third cell of the sixth row holds 5; r6c4 contains 6; r1c6 has the digit 1; r4c5 contains 4; (5,2) holds 4; the second cell of the second row has the digit 5.\n\nDo NOT solve the puzzle. Translate it into JSON with this exact schema\n(rows and columns are 1-indexed, exactly as in the text):\n```json\n{\"n\": 6,\n  \"givens\": [[row, col, digit], ...],\n  \"cages\": [{\"cells\": [[row, col], ...], \"sum\": total}, ...]}\n```\nInclude every filled-in cell in \"givens\" and every cage in \"cages\" (\"cages\": [] if none).\nReply with only the JSON block.",
+ "temperature": 0.7,
+ "seed": 200,
+ "text": "```json\n{\"n\": 6,\n  \"givens\": [[3, 1, 5], [2, 6, 6], [5, 3, 3], [3, 3, 4], [5, 4, 2], [1, 4, 4], [6, 2, 2], [1, 5, 5], [6, 3, 5], [6, 4, 6], [1, 6, 1], [4, 5, 4], [5, 2, 4], [2, 2, 5]],\n  \"cages\": []}\n```",
+ "tokens_in": 350,
+ "tokens_out": 150,
+ "seconds": 2.94
+}

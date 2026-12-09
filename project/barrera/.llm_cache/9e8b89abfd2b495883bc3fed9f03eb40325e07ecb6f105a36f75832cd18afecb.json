@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: r5c4, the fifth cell of the fifth row sum to 10\nJSON:",
+ "temperature": 0.7,
+ "seed": 102,
+ "text": "```json\n{\"cage\": {\"cells\": [[5, 4]], \"sum\": 10}}\n``` \n\nThis JSON represents the clue that the cell in the 5th row and 4th column sums to 10, but since it's a single cell, the sum is the digit itself.",
+ "tokens_in": 261,
+ "tokens_out": 66,
+ "seconds": 1.315
+}

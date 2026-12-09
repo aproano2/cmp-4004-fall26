@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: r8c5 sum to 6\nJSON:",
+ "temperature": 0.7,
+ "seed": 2,
+ "text": "```json\n{\"cage\": {\"cells\": [[8, 5]], \"sum\": 6}}\n``` \n\nHowever, since the clue \"r8c5 sum to 6\" implies a single cell (which is a bit unusual for a cage sum but let's assume it means the cell itself), the correct interpretation would be that there is a single cell with the value that sums to 6, which would be:\n\n```json\n{\"given\": [8, 5, 6]}\n```\n\nIf it's meant to be a cage involving multiple cells, additional cells would be needed to make sense of the clue. Given the clue as is, the most fitting interpretation is the single cell scenario.",
+ "tokens_in": 252,
+ "tokens_out": 145,
+ "seconds": 2.832
+}

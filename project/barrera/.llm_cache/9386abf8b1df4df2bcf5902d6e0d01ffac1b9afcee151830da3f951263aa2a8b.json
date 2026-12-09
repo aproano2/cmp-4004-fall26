@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:3b",
+ "system": "You are an expert puzzle solver. Follow the output format exactly.",
+ "prompt": "Here is a 6x6 Killer Sudoku. Rows are numbered 1-6 from top to bottom and columns 1-6 from left to right. Every row, every column and every 2x3 box (boxes are 2 rows tall and 3 columns wide) must contain each digit 1-6 exactly once.\nAlready filled in: (5,4) has the digit 3; the third cell of the sixth row holds 2; r2c3 has the digit 6; the fourth cell of the third row holds 1.\nCages (digits inside a cage never repeat):\n- the first cell of the first row sum to 3.\n- The cells the fourth cell of the first row add up to 4.\n- A 3-cell cage covering r5c2, row 6 col 1, r6c2 has sum 10.\n- Cage of 2: row 4 col 3, (5,3), total 8.\n- r4c5, r5c5 sum to 7.\n- Cage of 4: the fourth cell of the third row, the fifth cell of the third row, r3c6, the fourth cell of the fourth row, total 12.\n- The cells r4c6, (5,6) add up to 5.\n- row 2 col 1, row 3 col 1 sum to 11.\n- Cage of 2: r6c5, r6c6, total 10.\n- r3c2, the first cell of the fourth row, row 4 col 2 sum to 8.\n- A 1-cell cage covering the first cell of the fifth row has sum 4.\n- Cage of 3: row 2 col 3, r2c4, (3,3), total 12.\n- The cells (5,4), r6c3, r6c4 add up to 10.\n- r1c5, r1c6, (2,5), row 2 col 6 sum to 15.\n- row 1 col 2, r1c3, r2c2 sum to 7.\n\nSolve the puzzle. Reply with ONLY the completed grid: 6 lines, each with 6 digits separated by spaces. No other text.",
+ "temperature": 0.7,
+ "seed": 0,
+ "text": "2 5 1 4 3 6 \n1 4 6 2 5 3 \n4 2 5 3 6 1 \n3 6 2 1 4 5 \n5 3 4 6 1 2 \n7 1 8 9 2 3",
+ "tokens_in": 521,
+ "tokens_out": 72,
+ "seconds": 0.79
+}

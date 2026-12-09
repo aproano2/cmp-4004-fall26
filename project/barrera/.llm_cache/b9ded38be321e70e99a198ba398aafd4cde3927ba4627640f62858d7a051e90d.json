@@ -1,0 +1,12 @@
+{
+ "backend": "ollama",
+ "model": "qwen2.5:7b",
+ "system": "",
+ "prompt": "Convert ONE clue from a Sudoku puzzle description into JSON.\nRows and columns are 1-indexed. Use exactly one of these forms:\n  a single filled cell      -> {\"given\": [row, col, digit]}\n  a group of cells with sum -> {\"cage\": {\"cells\": [[row, col], ...], \"sum\": total}}\n  anything else (rules)     -> {\"other\": true}\n\nExamples (wording differs from the puzzle on purpose):\nClue: The box at line 7, place 2 shows an 8.\nJSON: {\"given\": [7, 2, 8]}\nClue: Cells in row 3/column 1, row 3/column 2 and row 4/column 2 total 14.\nJSON: {\"cage\": {\"cells\": [[3, 1], [3, 2], [4, 2]], \"sum\": 14}}\nClue: Each line must contain every digit once.\nJSON: {\"other\": true}\n\nClue: Here is a 9x9 Sudoku. Rows are numbered 1-9 from top to bottom and columns 1-9 from left to right. Every row, every column and every 3x3 box (boxes are 3 rows tall and 3 columns wide) must contain each digit 1-9 exactly once\nJSON:",
+ "temperature": 0.2,
+ "seed": 100,
+ "text": "{\"other\": true}",
+ "tokens_in": 310,
+ "tokens_out": 6,
+ "seconds": 0.191
+}
