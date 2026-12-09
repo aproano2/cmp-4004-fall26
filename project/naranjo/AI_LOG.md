@@ -104,7 +104,7 @@ holds for the PDDL model, so every plan is still checked by the independent veri
 
 **What I did with it:** Ran the official experiment (100 instances × 3 seeds, same model and settings as the direct arm): 152/300 valid plans and no wrong plan delivered. Checked every plan with the shared verifier. Investigated why seed 1 scored lower (it declared capacity 3 in 38 translations). Reviewed the ablation: the solver adds about 50 points, repair adds 5, and the verifier adds almost no valid plans but prevents 85 silently wrong answers.
 
-**Did I understand it?** TODO (Andres): answer in your own words.
+**Did I understand it?** Yes, I understand how can we mix both concepts to try to give a better use to the LLM and achive better results.
 
 
 ## Final integration review
