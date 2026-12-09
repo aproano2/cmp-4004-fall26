@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: year. Goal word: gyro.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nfear, hear, rear, sear, wear, yeah\nAnswer with only that one word.", "temperature": 0.7, "seed": 209, "model": "qwen2.5:3b", "response": "hear", "seconds": 3.805683999991743, "tokens_in": 86, "tokens_out": 2}

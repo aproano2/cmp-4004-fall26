@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: snog. Goal word: toke.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nslog, smog, snag, snot, snow, snug\nAnswer with only that one word.", "temperature": 0.7, "seed": 306, "model": "qwen2.5:3b", "response": "snog", "seconds": 1.1748098999960348, "tokens_in": 89, "tokens_out": 3}

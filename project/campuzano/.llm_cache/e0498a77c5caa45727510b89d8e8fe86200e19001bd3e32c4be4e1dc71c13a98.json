@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: raga. Goal word: rope.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ngaga, rage, saga\nAnswer with only that one word.", "temperature": 0.7, "seed": 200, "model": "qwen2.5:3b", "response": "rage", "seconds": 1.3310286999912933, "tokens_in": 80, "tokens_out": 2}

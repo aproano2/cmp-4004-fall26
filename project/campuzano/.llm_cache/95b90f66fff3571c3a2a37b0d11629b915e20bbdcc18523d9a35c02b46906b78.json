@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: reel. Goal word: marl.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nfeel, heel, peel, real, reef, reek\nAnswer with only that one word.", "temperature": 0.7, "seed": 202, "model": "qwen2.5:3b", "response": "real", "seconds": 4.530079000018304, "tokens_in": 86, "tokens_out": 2}

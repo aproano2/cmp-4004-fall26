@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: foul. Goal word: pelt.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nfoal, foil, foll, fool, fowl, soul\nAnswer with only that one word.", "temperature": 0.7, "seed": 108, "model": "qwen2.5:3b", "response": "fool", "seconds": 4.166798599995673, "tokens_in": 87, "tokens_out": 3}

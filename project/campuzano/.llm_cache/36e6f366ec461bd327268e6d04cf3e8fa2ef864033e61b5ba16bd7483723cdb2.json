@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: flip. Goal word: crop.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nblip, clip, flit, flop, slip\nAnswer with only that one word.", "temperature": 0.7, "seed": 107, "model": "qwen2.5:3b", "response": "flipper", "seconds": 6.018264700018335, "tokens_in": 84, "tokens_out": 3}

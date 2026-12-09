@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: quiz. Goal word: quot.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nquid, quit\nAnswer with only that one word.", "temperature": 0.7, "seed": 302, "model": "qwen2.5:3b", "response": "quit", "seconds": 1.1570689999789465, "tokens_in": 77, "tokens_out": 2}

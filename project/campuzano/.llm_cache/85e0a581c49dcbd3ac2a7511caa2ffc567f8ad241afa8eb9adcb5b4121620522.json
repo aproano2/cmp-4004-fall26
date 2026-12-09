@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: tour. Goal word: pelt.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndour, four, lour, sour, tout, your\nAnswer with only that one word.", "temperature": 0.7, "seed": 105, "model": "qwen2.5:3b", "response": "dour", "seconds": 5.352455199987162, "tokens_in": 87, "tokens_out": 3}

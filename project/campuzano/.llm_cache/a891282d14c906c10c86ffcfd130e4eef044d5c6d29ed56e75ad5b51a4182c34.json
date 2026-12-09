@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: drat. Goal word: dial.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbrat, drab, drag, dram, dray, frat, prat\nAnswer with only that one word.", "temperature": 0.7, "seed": 201, "model": "qwen2.5:3b", "response": "drab", "seconds": 1.502297400002135, "tokens_in": 90, "tokens_out": 3}

@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: nary. Goal word: fade.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nnarc, nark, navy, vary, wary\nAnswer with only that one word.", "temperature": 0.7, "seed": 100, "model": "qwen2.5:3b", "response": "vary", "seconds": 3.679004499979783, "tokens_in": 85, "tokens_out": 2}

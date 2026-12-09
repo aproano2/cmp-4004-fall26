@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: itch. Goal word: gash.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ninch\nAnswer with only that one word.", "temperature": 0.7, "seed": 203, "model": "qwen2.5:3b", "response": "Answer:\nstain", "seconds": 2.025710699992487, "tokens_in": 75, "tokens_out": 5}

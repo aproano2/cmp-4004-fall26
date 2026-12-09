@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: task. Goal word: duct.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbask, cask, tack, talk, tank, tusk\nAnswer with only that one word.", "temperature": 0.7, "seed": 310, "model": "qwen2.5:3b", "response": "tack", "seconds": 1.653047500003595, "tokens_in": 87, "tokens_out": 3}

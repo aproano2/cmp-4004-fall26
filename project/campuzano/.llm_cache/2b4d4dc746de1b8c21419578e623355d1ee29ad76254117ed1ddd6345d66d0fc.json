@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: wits. Goal word: bash.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nwith\nAnswer with only that one word.", "temperature": 0.7, "seed": 300, "model": "qwen2.5:3b", "response": "bash", "seconds": 0.8341833000013139, "tokens_in": 75, "tokens_out": 2}

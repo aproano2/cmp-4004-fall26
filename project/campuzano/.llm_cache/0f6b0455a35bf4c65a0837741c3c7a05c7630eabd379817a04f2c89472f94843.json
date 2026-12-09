@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: nice. Goal word: lush.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndice, lice, mice, nine, rice, vice\nAnswer with only that one word.", "temperature": 0.7, "seed": 110, "model": "qwen2.5:3b", "response": "rice", "seconds": 3.6994985999772325, "tokens_in": 85, "tokens_out": 2}

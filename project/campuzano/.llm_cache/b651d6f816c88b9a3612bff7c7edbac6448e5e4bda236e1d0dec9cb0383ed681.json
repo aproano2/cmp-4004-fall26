@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: vice. Goal word: hoax.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndice, lice, mice, nice, rice, vile, vise\nAnswer with only that one word.", "temperature": 0.7, "seed": 108, "model": "qwen2.5:3b", "response": "vile", "seconds": 4.166506899986416, "tokens_in": 88, "tokens_out": 3}

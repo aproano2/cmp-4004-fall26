@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: whee. Goal word: claw.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nghee, thee, when, whet, whew, whey\nAnswer with only that one word.", "temperature": 0.7, "seed": 100, "model": "qwen2.5:3b", "response": "whet", "seconds": 3.835367000021506, "tokens_in": 89, "tokens_out": 3}

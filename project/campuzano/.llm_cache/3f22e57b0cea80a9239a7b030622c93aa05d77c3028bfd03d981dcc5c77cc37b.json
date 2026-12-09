@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: tron. Goal word: eccl.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ntrod, trot, trow, troy\nAnswer with only that one word.", "temperature": 0.7, "seed": 308, "model": "qwen2.5:3b", "response": "trot", "seconds": 3.379052300006151, "tokens_in": 85, "tokens_out": 3}

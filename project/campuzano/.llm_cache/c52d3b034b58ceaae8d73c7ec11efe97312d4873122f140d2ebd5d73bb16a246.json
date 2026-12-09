@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: deem. Goal word: marl.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndeed, deer, seem, teem\nAnswer with only that one word.", "temperature": 0.7, "seed": 102, "model": "qwen2.5:3b", "response": "seem", "seconds": 4.347827200021129, "tokens_in": 83, "tokens_out": 3}

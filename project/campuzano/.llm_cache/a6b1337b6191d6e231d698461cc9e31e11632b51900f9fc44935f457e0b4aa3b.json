@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: room. Goal word: lash.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nboom, doom, roam, rood, roof, rook, zoom\nAnswer with only that one word.", "temperature": 0.7, "seed": 311, "model": "qwen2.5:3b", "response": "rook", "seconds": 4.170374099980108, "tokens_in": 88, "tokens_out": 3}

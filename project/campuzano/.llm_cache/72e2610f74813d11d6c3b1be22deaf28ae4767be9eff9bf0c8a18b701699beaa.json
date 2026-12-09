@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: golf. Goal word: crag.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ngold, goof, gulf, wolf\nAnswer with only that one word.", "temperature": 0.7, "seed": 200, "model": "qwen2.5:3b", "response": "gold", "seconds": 1.3286671999958344, "tokens_in": 82, "tokens_out": 2}

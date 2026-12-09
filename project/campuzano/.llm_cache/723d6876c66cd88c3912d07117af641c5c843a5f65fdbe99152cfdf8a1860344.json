@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: clew. Goal word: flan.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nblew, chew, claw, crew, flew, slew\nAnswer with only that one word.", "temperature": 0.7, "seed": 101, "model": "qwen2.5:3b", "response": "flew", "seconds": 4.383120300015435, "tokens_in": 87, "tokens_out": 3}

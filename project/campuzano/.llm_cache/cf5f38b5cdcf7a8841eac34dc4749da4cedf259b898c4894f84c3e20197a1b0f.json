@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: beau. Goal word: lean.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbead, beak, beam, bean, bear, beat\nAnswer with only that one word.", "temperature": 0.7, "seed": 100, "model": "qwen2.5:3b", "response": "bean", "seconds": 4.3298154000076465, "tokens_in": 86, "tokens_out": 2}

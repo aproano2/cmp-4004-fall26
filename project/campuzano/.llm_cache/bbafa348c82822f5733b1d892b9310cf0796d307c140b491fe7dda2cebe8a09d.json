@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: tour. Goal word: push.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndour, four, lour, sour, tout, your\nAnswer with only that one word.", "temperature": 0.7, "seed": 104, "model": "qwen2.5:3b", "response": "sour", "seconds": 4.353893099993002, "tokens_in": 86, "tokens_out": 3}

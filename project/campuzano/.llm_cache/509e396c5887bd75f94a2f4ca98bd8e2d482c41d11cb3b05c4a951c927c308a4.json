@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: crew. Goal word: wain.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nchew, clew, craw, cred, crow\nAnswer with only that one word.", "temperature": 0.7, "seed": 107, "model": "qwen2.5:3b", "response": "crow", "seconds": 3.3497539999953005, "tokens_in": 85, "tokens_out": 2}

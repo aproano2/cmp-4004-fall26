@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: ease. Goal word: zeta.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbase, case, easy, eave, else, lase, vase\nAnswer with only that one word.", "temperature": 0.7, "seed": 101, "model": "qwen2.5:3b", "response": "lase", "seconds": 4.167482000018936, "tokens_in": 89, "tokens_out": 3}

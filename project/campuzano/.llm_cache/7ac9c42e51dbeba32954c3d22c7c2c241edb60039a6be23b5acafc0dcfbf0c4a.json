@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: thug. Goal word: flan.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nthud, thus, trug\nAnswer with only that one word.", "temperature": 0.7, "seed": 207, "model": "qwen2.5:3b", "response": "thud", "seconds": 3.6700407000025734, "tokens_in": 82, "tokens_out": 3}

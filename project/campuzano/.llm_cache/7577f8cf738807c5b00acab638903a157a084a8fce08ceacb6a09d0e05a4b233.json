@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: fume. Goal word: safe.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nfame, fuse\nAnswer with only that one word.", "temperature": 0.7, "seed": 301, "model": "qwen2.5:3b", "response": "fame", "seconds": 1.6460756000014953, "tokens_in": 78, "tokens_out": 3}

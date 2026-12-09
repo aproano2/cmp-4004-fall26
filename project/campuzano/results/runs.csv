@@ -1,0 +1,1301 @@
+id,distance,arm,seed,success,optimal,path,status,seconds,tokens_in,tokens_out,calls,expanded,rejected
+d2-001,2,classical,0,1,1,tyke toke tore,ok,0.0008928000170271844,0,0,0,27,
+d2-001,2,llm,1,0,0,tyke peek peal peal pore torr tore,salto_ilegal,9.704637699993327,77,25,1,,
+d2-001,2,llm,2,0,0,tyke tire tree tear tore,salto_ilegal,4.683127399999648,77,14,1,,
+d2-001,2,llm,3,0,0,tyke tire tier tore,salto_ilegal,3.6802317000110634,77,11,1,,
+d2-001,2,hybrid,1,1,0,tyke take tare tore,ok,7.363117900007637,187,5,2,,0
+d2-001,2,hybrid,2,1,0,tyke take tare tore,ok,2.812159100023564,187,5,2,,0
+d2-001,2,hybrid,3,1,0,tyke take tare tore,ok,2.6811877000145614,187,5,2,,0
+d2-001,2,ablation_random,1,1,1,tyke toke tore,ok,0.0004015000013168901,0,0,0,,
+d2-001,2,ablation_random,2,0,0,tyke dyke dike dice mice mike mine mini mint dint pint pent lent,sin_presupuesto,0.002730000007431954,0,0,0,,
+d2-001,2,ablation_random,3,0,0,tyke take sake sane sans sang sank sand land lend fend vend rend,sin_presupuesto,0.0019343000021763146,0,0,0,,
+d2-001,2,ablation_hamming,1,1,1,tyke toke tore,ok,0.00025419998564757407,0,0,0,,
+d2-001,2,ablation_hamming,2,1,1,tyke toke tore,ok,0.00019869999960064888,0,0,0,,
+d2-001,2,ablation_hamming,3,1,1,tyke toke tore,ok,0.00018939998699352145,0,0,0,,
+d2-002,2,classical,0,1,1,prig prim prom,ok,0.0011831999872811139,0,0,0,13,
+d2-002,2,llm,1,0,0,prig prom,salto_ilegal,5.174133900000015,77,7,1,,
+d2-002,2,llm,2,0,0,prig prim,no_llega,2.357829699991271,77,5,1,,
+d2-002,2,llm,3,1,1,prig prim prom,ok,3.3252627999754623,77,7,1,,
+d2-002,2,hybrid,1,1,1,prig prim prom,ok,3.51450059999479,84,2,1,,0
+d2-002,2,hybrid,2,1,1,prig prim prom,ok,0.8567533000023104,84,2,1,,0
+d2-002,2,hybrid,3,1,1,prig prim prom,ok,0.9758947999798693,84,2,1,,0
+d2-002,2,ablation_random,1,0,0,prig frig brig brie brae bray brad grad glad clad clay clap flap,sin_presupuesto,0.0019779000140260905,0,0,0,,
+d2-002,2,ablation_random,2,0,0,prig orig trig trip grip grin gran bran brag frag crag crap crab,sin_presupuesto,0.002941399987321347,0,0,0,,
+d2-002,2,ablation_random,3,1,1,prig prim prom,ok,0.0004937000048812479,0,0,0,,
+d2-002,2,ablation_hamming,1,1,1,prig prim prom,ok,0.0005466000002343208,0,0,0,,
+d2-002,2,ablation_hamming,2,1,1,prig prim prom,ok,0.0004519999783951789,0,0,0,,
+d2-002,2,ablation_hamming,3,1,1,prig prim prom,ok,0.0005782999796792865,0,0,0,,
+d2-003,2,classical,0,1,1,woke wore word,ok,0.010748300002887845,0,0,0,62,
+d2-003,2,llm,1,0,0,woke word,salto_ilegal,4.685243499989156,76,4,1,,
+d2-003,2,llm,2,0,0,woke knew knew crew crew word,salto_ilegal,5.02107149999938,76,12,1,,
+d2-003,2,llm,3,0,0,woke word,salto_ilegal,1.4941251000273041,76,4,1,,
+d2-003,2,hybrid,1,1,1,woke wore word,ok,3.842951800004812,95,3,1,,0
+d2-003,2,hybrid,2,1,1,woke wore word,ok,1.1633773999928962,95,3,1,,0
+d2-003,2,hybrid,3,1,1,woke wore word,ok,1.1709638999891467,95,3,1,,0
+d2-003,2,ablation_random,1,0,0,woke yoke hoke hose pose pore porn corn morn lorn loan loaf load,sin_presupuesto,0.0017362000071443617,0,0,0,,
+d2-003,2,ablation_random,2,0,0,woke toke joke poke yoke yore pore pose poss posh dosh tosh josh,sin_presupuesto,0.0017484000127296895,0,0,0,,
+d2-003,2,ablation_random,3,0,0,woke coke core fore fork dork dory dorm doom loom zoom room boom,sin_presupuesto,0.0020872000022791326,0,0,0,,
+d2-003,2,ablation_hamming,1,1,1,woke wore word,ok,0.00041959999362006783,0,0,0,,
+d2-003,2,ablation_hamming,2,1,1,woke wore word,ok,0.00036609999369829893,0,0,0,,
+d2-003,2,ablation_hamming,3,1,1,woke wore word,ok,0.00033469998743385077,0,0,0,,
+d2-004,2,classical,0,1,1,burp bury fury,ok,0.004050199990160763,0,0,0,29,
+d2-004,2,llm,1,0,0,burp fury,salto_ilegal,6.020199699996738,77,12,1,,
+d2-004,2,llm,2,0,0,burp fury,salto_ilegal,5.857760600018082,77,17,1,,
+d2-004,2,llm,3,0,0,burp burr furp fury,palabra_inexistente,5.344760700012557,77,12,1,,
+d2-004,2,hybrid,1,1,0,burp burn furn fury,ok,8.50272639998002,179,5,2,,0
+d2-004,2,hybrid,2,1,0,burp burn furn fury,ok,3.3710036000120454,179,5,2,,0
+d2-004,2,hybrid,3,1,0,burp burn furn fury,ok,3.3295955999928992,179,5,2,,0
+d2-004,2,ablation_random,1,0,0,burp burg berg berm berk beak teak teal zeal deal weal real heal,sin_presupuesto,0.0020724000059999526,0,0,0,,
+d2-004,2,ablation_random,2,0,0,burp bump sump jump pump dump lump lamp limp limy lily lilo silo,sin_presupuesto,0.0019850000098813325,0,0,0,,
+d2-004,2,ablation_random,3,1,1,burp bury fury,ok,0.00031300002592615783,0,0,0,,
+d2-004,2,ablation_hamming,1,1,1,burp bury fury,ok,0.0003834000090137124,0,0,0,,
+d2-004,2,ablation_hamming,2,1,1,burp bury fury,ok,0.0003524000057950616,0,0,0,,
+d2-004,2,ablation_hamming,3,1,1,burp bury fury,ok,0.0003749000024981797,0,0,0,,
+d2-005,2,classical,0,1,1,beau bean lean,ok,0.004747999977553263,0,0,0,28,
+d2-005,2,llm,1,0,0,beau lein lean,palabra_inexistente,8.02175569999963,76,12,1,,
+d2-005,2,llm,2,1,0,beau bead lead lean,ok,5.175959899992449,76,10,1,,
+d2-005,2,llm,3,0,0,beau butt lent lean,salto_ilegal,6.37363099999493,76,13,1,,
+d2-005,2,hybrid,1,1,1,beau bean lean,ok,4.3298154000076465,86,2,1,,0
+d2-005,2,hybrid,2,1,1,beau bean lean,ok,1.0168311000161339,86,2,1,,0
+d2-005,2,hybrid,3,1,1,beau bean lean,ok,0.9805583999841474,86,2,1,,0
+d2-005,2,ablation_random,1,0,0,beau beak beck back bask task cask case base bate byte byre bare,sin_presupuesto,0.0019589999865274876,0,0,0,,
+d2-005,2,ablation_random,2,0,0,beau beam beat beak bead read recd rend rent rest vest fest nest,sin_presupuesto,0.0022004999918863177,0,0,0,,
+d2-005,2,ablation_random,3,1,1,beau bean lean,ok,0.0003657999914139509,0,0,0,,
+d2-005,2,ablation_hamming,1,1,1,beau bean lean,ok,0.00042729999404400587,0,0,0,,
+d2-005,2,ablation_hamming,2,1,1,beau bean lean,ok,0.0003515999997034669,0,0,0,,
+d2-005,2,ablation_hamming,3,1,1,beau bean lean,ok,0.00034210001467727125,0,0,0,,
+d2-006,2,classical,0,1,1,ache achy ashy,ok,0.0009054999973159283,0,0,0,5,
+d2-006,2,llm,1,0,0,ache ashy,salto_ilegal,8.373508099990431,77,14,1,,
+d2-006,2,llm,2,0,0,ache ache ache ashx ashy,salto_ilegal,6.85605659999419,77,15,1,,
+d2-006,2,llm,3,0,0,ache achy aisy ashy,palabra_inexistente,4.501629300008062,77,10,1,,
+d2-006,2,hybrid,1,1,1,ache achy ashy,ok,4.5010566000128165,83,3,1,,0
+d2-006,2,hybrid,2,1,1,ache achy ashy,ok,1.5007974000182003,83,3,1,,0
+d2-006,2,hybrid,3,1,1,ache achy ashy,ok,1.359471100004157,83,3,1,,0
+d2-006,2,ablation_random,1,0,0,ache acre acme acne,callejon_sin_salida,0.000684200000250712,0,0,0,,
+d2-006,2,ablation_random,2,0,0,ache acne acre acme,callejon_sin_salida,0.0006119000026956201,0,0,0,,
+d2-006,2,ablation_random,3,0,0,ache acne acme acre,callejon_sin_salida,0.0006720999954268336,0,0,0,,
+d2-006,2,ablation_hamming,1,1,1,ache achy ashy,ok,0.00034020000020973384,0,0,0,,
+d2-006,2,ablation_hamming,2,1,1,ache achy ashy,ok,0.0003559000033419579,0,0,0,,
+d2-006,2,ablation_hamming,3,1,1,ache achy ashy,ok,0.000378700002329424,0,0,0,,
+d2-007,2,classical,0,1,1,leak peak peal,ok,0.006918099999893457,0,0,0,42,
+d2-007,2,llm,1,0,0,leak keep keep keep peal,salto_ilegal,7.854570299998159,77,12,1,,
+d2-007,2,llm,2,0,0,leak peek peal,salto_ilegal,7.185647999984212,77,14,1,,
+d2-007,2,llm,3,0,0,leak peek peek peal,salto_ilegal,5.34468619999825,77,10,1,,
+d2-007,2,hybrid,1,1,0,leak leaf lead leap heap heal peal,ok,21.900334200036013,446,12,5,,0
+d2-007,2,hybrid,2,1,0,leak leaf lead leap heap heal peal,ok,9.007548100023996,446,12,5,,0
+d2-007,2,hybrid,3,1,0,leak leaf lead leap heap heal peal,ok,8.874495300027775,446,12,5,,0
+d2-007,2,ablation_random,1,1,0,leak teak peak peal,ok,0.0006979999889153987,0,0,0,,
+d2-007,2,ablation_random,2,1,0,leak beak peak peal,ok,0.0007860000187065452,0,0,0,,
+d2-007,2,ablation_random,3,1,0,leak weak peak peal,ok,0.0010874999861698598,0,0,0,,
+d2-007,2,ablation_hamming,1,1,1,leak peak peal,ok,0.0004659999976865947,0,0,0,,
+d2-007,2,ablation_hamming,2,1,1,leak peak peal,ok,0.0003881000156980008,0,0,0,,
+d2-007,2,ablation_hamming,3,1,1,leak peak peal,ok,0.0004073999880347401,0,0,0,,
+d2-008,2,classical,0,1,1,hots hols holy,ok,0.0011537000245880336,0,0,0,4,
+d2-008,2,llm,1,0,0,hots hose hose holy,salto_ilegal,6.544479799980763,77,11,1,,
+d2-008,2,llm,2,0,0,hots hotl hool holi holy,palabra_inexistente,6.494813800003612,77,14,1,,
+d2-008,2,llm,3,0,0,hogs hogs hogs holy holy,inicio_incorrecto,6.2090337999979965,77,15,1,,
+d2-008,2,hybrid,1,1,1,hots hols holy,ok,4.377441099990392,76,3,1,,0
+d2-008,2,hybrid,2,1,1,hots hols holy,ok,1.2959572999970987,76,3,1,,0
+d2-008,2,hybrid,3,1,1,hots hols holy,ok,1.1674530000018422,76,3,1,,0
+d2-008,2,ablation_random,1,1,1,hots hols holy,ok,0.0003161000204272568,0,0,0,,
+d2-008,2,ablation_random,2,1,1,hots hols holy,ok,0.0003157000173814595,0,0,0,,
+d2-008,2,ablation_random,3,1,1,hots hols holy,ok,0.0007327999919652939,0,0,0,,
+d2-008,2,ablation_hamming,1,1,1,hots hols holy,ok,0.0003392999933566898,0,0,0,,
+d2-008,2,ablation_hamming,2,1,1,hots hols holy,ok,0.0003291000030003488,0,0,0,,
+d2-008,2,ablation_hamming,3,1,1,hots hols holy,ok,0.00033379998058080673,0,0,0,,
+d2-009,2,classical,0,1,1,perk park hark,ok,0.0028523000073619187,0,0,0,17,
+d2-009,2,llm,1,0,0,perk bark hark,salto_ilegal,5.832444500003476,77,9,1,,
+d2-009,2,llm,2,0,0,perk hark,salto_ilegal,4.038471200008644,77,9,1,,
+d2-009,2,llm,3,0,0,perk hark,salto_ilegal,3.990022600017255,77,9,1,,
+d2-009,2,hybrid,1,1,0,perk berk bark hark,ok,8.707972000003792,183,6,2,,0
+d2-009,2,hybrid,2,1,0,perk berk bark hark,ok,3.315813099965453,183,6,2,,0
+d2-009,2,hybrid,3,1,0,perk berk bark hark,ok,3.85215129997232,183,6,2,,0
+d2-009,2,ablation_random,1,0,0,perk peek geek reek meek meed deed seed seer leer beer jeer veer,sin_presupuesto,0.0022345000179484487,0,0,0,,
+d2-009,2,ablation_random,2,0,0,perk berk berm beam bean been beep keep jeep seep seen ween week,sin_presupuesto,0.002060600003460422,0,0,0,,
+d2-009,2,ablation_random,3,0,0,perk peek meek leek leak lean leaf lead mead mend vend send rend,sin_presupuesto,0.0022102000075392425,0,0,0,,
+d2-009,2,ablation_hamming,1,1,1,perk park hark,ok,0.00048010001773945987,0,0,0,,
+d2-009,2,ablation_hamming,2,1,1,perk park hark,ok,0.00043280000681988895,0,0,0,,
+d2-009,2,ablation_hamming,3,1,1,perk park hark,ok,0.0004245000018272549,0,0,0,,
+d2-010,2,classical,0,1,1,baby babe bate,ok,0.001576999988174066,0,0,0,8,
+d2-010,2,llm,1,0,0,baby beat bate,salto_ilegal,4.519330400013132,77,6,1,,
+d2-010,2,llm,2,0,0,baby bate,salto_ilegal,2.5092252000176813,77,6,1,,
+d2-010,2,llm,3,0,0,baby beat bate,salto_ilegal,2.5184224999975413,77,6,1,,
+d2-010,2,hybrid,1,1,1,baby babe bate,ok,4.313662599975942,76,3,1,,0
+d2-010,2,hybrid,2,1,1,baby babe bate,ok,1.333612299989909,76,3,1,,0
+d2-010,2,hybrid,3,1,1,baby babe bate,ok,1.337672499998007,76,3,1,,0
+d2-010,2,ablation_random,1,1,1,baby babe bate,ok,0.00035669998032972217,0,0,0,,
+d2-010,2,ablation_random,2,1,1,baby babe bate,ok,0.00034989998675882816,0,0,0,,
+d2-010,2,ablation_random,3,1,1,baby babe bate,ok,0.00034229998709633946,0,0,0,,
+d2-010,2,ablation_hamming,1,1,1,baby babe bate,ok,0.0004282000008970499,0,0,0,,
+d2-010,2,ablation_hamming,2,1,1,baby babe bate,ok,0.00035509999725036323,0,0,0,,
+d2-010,2,ablation_hamming,3,1,1,baby babe bate,ok,0.00034779999987222254,0,0,0,,
+d2-011,2,classical,0,1,1,code core sore,ok,0.013908299995819107,0,0,0,76,
+d2-011,2,llm,1,0,0,code code core core core sore,salto_ilegal,7.34757179999724,76,13,1,,
+d2-011,2,llm,2,0,0,code sore,salto_ilegal,6.041153600002872,76,14,1,,
+d2-011,2,llm,3,0,0,code code core core sore,salto_ilegal,5.825038100010715,76,11,1,,
+d2-011,2,hybrid,1,0,0,code mode mole mold hold sold solo,sin_presupuesto,37.277448300039396,1179,33,12,,6
+d2-011,2,hybrid,2,1,1,code core sore,ok,1.4922442999959458,106,2,1,,0
+d2-011,2,hybrid,3,1,1,code core sore,ok,0.9924471999984235,106,2,1,,0
+d2-011,2,ablation_random,1,0,0,code cove love lope mope hope rope cope coke cake cape nape tape,sin_presupuesto,0.001305699988733977,0,0,0,,
+d2-011,2,ablation_random,2,0,0,code rode role rote cote cute cube cure curd card cord corp cork,sin_presupuesto,0.0011528999893926084,0,0,0,,
+d2-011,2,ablation_random,3,0,0,code rode rove robe rope nope cope lope lone long pong pang tang,sin_presupuesto,0.0011802000226452947,0,0,0,,
+d2-011,2,ablation_hamming,1,1,1,code core sore,ok,0.00027459999546408653,0,0,0,,
+d2-011,2,ablation_hamming,2,1,1,code core sore,ok,0.00024659998598508537,0,0,0,,
+d2-011,2,ablation_hamming,3,1,1,code core sore,ok,0.0004656999954022467,0,0,0,,
+d2-012,2,classical,0,1,1,heme here mere,ok,0.002002399996854365,0,0,0,14,
+d2-012,2,llm,1,0,0,beme beme meat mear mere,inicio_incorrecto,8.53051109999069,77,16,1,,
+d2-012,2,llm,2,0,0,heme teme mere,palabra_inexistente,4.034004599991022,77,10,1,,
+d2-012,2,llm,3,0,0,heme teme mere,palabra_inexistente,4.1806165000016335,77,10,1,,
+d2-012,2,hybrid,1,1,1,heme meme mere,ok,4.318430500017712,82,3,1,,0
+d2-012,2,hybrid,2,1,1,heme meme mere,ok,1.3314818999788258,82,3,1,,0
+d2-012,2,hybrid,3,1,1,heme meme mere,ok,1.1974042999790981,82,3,1,,0
+d2-012,2,ablation_random,1,1,1,heme here mere,ok,0.00031599999056197703,0,0,0,,
+d2-012,2,ablation_random,2,0,0,heme hemp help helm hell yell sell sill kill kilt lilt hilt tilt,sin_presupuesto,0.0019443000201135874,0,0,0,,
+d2-012,2,ablation_random,3,1,1,heme here mere,ok,0.0004191999905742705,0,0,0,,
+d2-012,2,ablation_hamming,1,1,1,heme here mere,ok,0.0004147999861743301,0,0,0,,
+d2-012,2,ablation_hamming,2,1,1,heme here mere,ok,0.000387399981264025,0,0,0,,
+d2-012,2,ablation_hamming,3,1,1,heme here mere,ok,0.000461499992525205,0,0,0,,
+d2-013,2,classical,0,1,1,drip grip grim,ok,0.0012137999874539673,0,0,0,8,
+d2-013,2,llm,1,0,0,drip prip grip grim,palabra_inexistente,6.5173902999958955,76,12,1,,
+d2-013,2,llm,2,0,0,drip grid grim,salto_ilegal,4.845552599988878,76,8,1,,
+d2-013,2,llm,3,0,0,drip grid grim,salto_ilegal,4.18190080000204,76,8,1,,
+d2-013,2,hybrid,1,1,1,drip grip grim,ok,4.353959500003839,78,3,1,,0
+d2-013,2,hybrid,2,1,1,drip grip grim,ok,1.1720514000044204,78,3,1,,0
+d2-013,2,hybrid,3,1,1,drip grip grim,ok,1.173855300003197,78,3,1,,0
+d2-013,2,ablation_random,1,0,0,drip drop prop prov prof prod trod trot troy trow prow prom from,sin_presupuesto,0.0021092999959364533,0,0,0,,
+d2-013,2,ablation_random,2,1,0,drip trip trim grim,ok,0.0005148999916855246,0,0,0,,
+d2-013,2,ablation_random,3,1,0,drip trip trim grim,ok,0.0005447000148706138,0,0,0,,
+d2-013,2,ablation_hamming,1,1,1,drip grip grim,ok,0.0003843999875243753,0,0,0,,
+d2-013,2,ablation_hamming,2,1,1,drip grip grim,ok,0.000374399998690933,0,0,0,,
+d2-013,2,ablation_hamming,3,1,1,drip grip grim,ok,0.0004228999896440655,0,0,0,,
+d2-014,2,classical,0,1,1,zone zine sine,ok,0.01644570002099499,0,0,0,92,
+d2-014,2,llm,1,0,0,zone seen sine,salto_ilegal,5.665813600004185,76,9,1,,
+d2-014,2,llm,2,0,0,zone zone zone zone zone sine,salto_ilegal,5.15779840000323,76,13,1,,
+d2-014,2,llm,3,0,0,zone seen sine,salto_ilegal,3.5423446999920998,76,9,1,,
+d2-014,2,hybrid,1,0,0,zone hone hole pole pale sale dale,sin_presupuesto,35.98694440003601,1322,33,12,,6
+d2-014,2,hybrid,2,0,0,zone gone hone hole pole pale dale,sin_presupuesto,24.038438600022346,1290,34,12,,6
+d2-014,2,hybrid,3,0,0,zone gone hone hole pole pale dale,sin_presupuesto,13.614541899994947,1335,31,12,,6
+d2-014,2,ablation_random,1,0,0,zone hone pone pond pong dong dung bung bunt bent vent gent gene,sin_presupuesto,0.0027325999981258065,0,0,0,,
+d2-014,2,ablation_random,2,1,0,zone tone lone lane line sine,ok,0.0011661999742500484,0,0,0,,
+d2-014,2,ablation_random,3,0,0,zone tone tote cote vote note nose dose dost dolt volt colt molt,sin_presupuesto,0.002341199986403808,0,0,0,,
+d2-014,2,ablation_hamming,1,1,1,zone zine sine,ok,0.00044059997890144587,0,0,0,,
+d2-014,2,ablation_hamming,2,1,1,zone zine sine,ok,0.0004135000053793192,0,0,0,,
+d2-014,2,ablation_hamming,3,1,1,zone zine sine,ok,0.0004267999902367592,0,0,0,,
+d2-015,2,classical,0,1,1,jail nail naif,ok,0.009921299992129207,0,0,0,29,
+d2-015,2,llm,1,0,0,jail naif,salto_ilegal,6.095247899997048,77,10,1,,
+d2-015,2,llm,2,0,0,jail naif,salto_ilegal,6.679847699997481,77,15,1,,
+d2-015,2,llm,3,0,0,jail jaif naif,palabra_inexistente,3.825848500011489,77,9,1,,
+d2-015,2,hybrid,1,1,0,jail sail nail naif,ok,8.67452550001326,194,6,2,,0
+d2-015,2,hybrid,2,1,0,jail sail nail naif,ok,2.6727394000045024,194,6,2,,0
+d2-015,2,hybrid,3,1,0,jail sail nail naif,ok,2.6713955999875907,194,6,2,,0
+d2-015,2,ablation_random,1,0,0,jail fail tail sail mail maid laid said raid rail rain pain paid,sin_presupuesto,0.002123699989169836,0,0,0,,
+d2-015,2,ablation_random,2,0,0,jail wail rail bail sail mail maul haul hail tail tall talk calk,sin_presupuesto,0.0017419000214431435,0,0,0,,
+d2-015,2,ablation_random,3,0,0,jail mail maim maid said laid laud land rand rend bend bent best,sin_presupuesto,0.002142300014384091,0,0,0,,
+d2-015,2,ablation_hamming,1,1,1,jail nail naif,ok,0.0003357000241521746,0,0,0,,
+d2-015,2,ablation_hamming,2,1,1,jail nail naif,ok,0.00031400000443682075,0,0,0,,
+d2-015,2,ablation_hamming,3,1,1,jail nail naif,ok,0.00030830001924186945,0,0,0,,
+d2-016,2,classical,0,1,1,walk talk tank,ok,0.0024224999942816794,0,0,0,26,
+d2-016,2,llm,1,0,0,walk walt talk tank,palabra_inexistente,6.339635900018038,76,13,1,,
+d2-016,2,llm,2,0,0,walk wait wait tank,salto_ilegal,3.5201025000133086,76,9,1,,
+d2-016,2,llm,3,0,0,walk walt tank,palabra_inexistente,5.340685500006657,76,15,1,,
+d2-016,2,hybrid,1,1,1,walk talk tank,ok,3.5047192000201903,88,2,1,,0
+d2-016,2,hybrid,2,1,1,walk talk tank,ok,0.8561587000149302,88,2,1,,0
+d2-016,2,hybrid,3,1,1,walk talk tank,ok,0.8169579999812413,88,2,1,,0
+d2-016,2,ablation_random,1,0,0,walk wall call tall toll poll poly poky poke pone zone tone tine,sin_presupuesto,0.002029199997195974,0,0,0,,
+d2-016,2,ablation_random,2,1,1,walk wank tank,ok,0.0003139000036753714,0,0,0,,
+d2-016,2,ablation_random,3,1,0,walk wall mall moll coll loll doll toll tall talk tank,ok,0.0019335999968461692,0,0,0,,
+d2-016,2,ablation_hamming,1,1,1,walk talk tank,ok,0.0003436999977566302,0,0,0,,
+d2-016,2,ablation_hamming,2,1,1,walk talk tank,ok,0.0003223000094294548,0,0,0,,
+d2-016,2,ablation_hamming,3,1,1,walk wank tank,ok,0.00032709998777136207,0,0,0,,
+d2-017,2,classical,0,1,1,mash hash hasp,ok,0.009592699992936105,0,0,0,35,
+d2-017,2,llm,1,0,0,mash hasp,salto_ilegal,3.8315654000034556,77,6,1,,
+d2-017,2,llm,2,0,0,mash math hass hasp,palabra_inexistente,4.686086600006092,77,14,1,,
+d2-017,2,llm,3,0,0,mash bash bash hasp,salto_ilegal,3.992688900005305,77,11,1,,
+d2-017,2,hybrid,1,1,0,mash bash hash hasp,ok,8.861244999978226,218,4,2,,0
+d2-017,2,hybrid,2,0,0,mash mass moss poss pose posh post host,sin_presupuesto,33.71071939996909,1235,32,12,,5
+d2-017,2,hybrid,3,1,0,mash dash hash hasp,ok,4.523075299977791,208,4,2,,0
+d2-017,2,ablation_random,1,0,0,mash mast must gust bust busk husk hulk bulk sulk suck buck bock,sin_presupuesto,0.0018561000179033726,0,0,0,,
+d2-017,2,ablation_random,2,1,0,mash cash bash wash dash rash hash hasp,ok,0.0009788000024855137,0,0,0,,
+d2-017,2,ablation_random,3,0,0,mash mast mask musk dusk duck fuck buck suck yuck muck ruck rock,sin_presupuesto,0.0019010000105481595,0,0,0,,
+d2-017,2,ablation_hamming,1,1,1,mash hash hasp,ok,0.00040729998727329075,0,0,0,,
+d2-017,2,ablation_hamming,2,1,1,mash hash hasp,ok,0.00036120001459494233,0,0,0,,
+d2-017,2,ablation_hamming,3,1,1,mash hash hasp,ok,0.00038899999344721437,0,0,0,,
+d2-018,2,classical,0,1,1,coil coin coon,ok,0.0030955999973230064,0,0,0,22,
+d2-018,2,llm,1,0,0,coil cool cong coon,palabra_inexistente,4.846083500015084,77,9,1,,
+d2-018,2,llm,2,1,1,coil coin coon,ok,2.3228562000149395,77,6,1,,
+d2-018,2,llm,3,0,0,coil cool cong coon,palabra_inexistente,3.5283274999819696,77,9,1,,
+d2-018,2,hybrid,1,1,1,coil coin coon,ok,4.342491699993843,106,2,1,,0
+d2-018,2,hybrid,2,1,1,coil coin coon,ok,0.8439384999801405,106,2,1,,0
+d2-018,2,hybrid,3,1,1,coil coin coon,ok,0.8282677000097465,106,2,1,,0
+d2-018,2,ablation_random,1,0,0,coil boil boll moll mold cold fold folk foll foil foul fool tool,sin_presupuesto,0.0023509000020567328,0,0,0,,
+d2-018,2,ablation_random,2,0,0,coil coal coll cold bold bole bone done dine dike bike kike kite,sin_presupuesto,0.0020518999954219908,0,0,0,,
+d2-018,2,ablation_random,3,0,0,coil soil toil foil fowl jowl yowl bowl cowl howl,callejon_sin_salida,0.0027858999965246767,0,0,0,,
+d2-018,2,ablation_hamming,1,1,1,coil coin coon,ok,0.00040710001485422254,0,0,0,,
+d2-018,2,ablation_hamming,2,1,1,coil coin coon,ok,0.0006910999945830554,0,0,0,,
+d2-018,2,ablation_hamming,3,1,1,coil coin coon,ok,0.0004116999916732311,0,0,0,,
+d2-019,2,classical,0,1,1,econ ecol eccl,ok,0.0005347999976947904,0,0,0,3,
+d2-019,2,llm,1,0,0,econ eccl,salto_ilegal,7.2049777999927755,77,13,1,,
+d2-019,2,llm,2,0,0,econ ecen eccl,palabra_inexistente,3.30592769998475,77,9,1,,
+d2-019,2,llm,3,0,0,econ ecen eccl,palabra_inexistente,3.195562000008067,77,9,1,,
+d2-019,2,hybrid,1,1,1,econ ecol eccl,ok,3.832616200001212,78,3,1,,0
+d2-019,2,hybrid,2,0,0,econ icon iron tron trot trod troy,sin_presupuesto,23.515223700000206,932,27,12,,6
+d2-019,2,hybrid,3,0,0,econ icon iron tron trot troy,sin_presupuesto,25.699459299998125,945,30,12,,7
+d2-019,2,ablation_random,1,1,1,econ ecol eccl,ok,0.0004352999967522919,0,0,0,,
+d2-019,2,ablation_random,2,1,1,econ ecol eccl,ok,0.0003459999861661345,0,0,0,,
+d2-019,2,ablation_random,3,0,0,econ icon iron tron troy trod prod prov prom prow prof poof pouf,sin_presupuesto,0.0027757000061683357,0,0,0,,
+d2-019,2,ablation_hamming,1,1,1,econ ecol eccl,ok,0.00037369999336078763,0,0,0,,
+d2-019,2,ablation_hamming,2,1,1,econ ecol eccl,ok,0.00040630000876262784,0,0,0,,
+d2-019,2,ablation_hamming,3,1,1,econ ecol eccl,ok,0.00039450000622309744,0,0,0,,
+d2-020,2,classical,0,1,1,husk hush mush,ok,0.007460799999535084,0,0,0,37,
+d2-020,2,llm,1,0,0,hush hush mush,inicio_incorrecto,5.69947379999212,77,9,1,,
+d2-020,2,llm,2,1,1,husk hush mush,ok,4.162846000021091,77,9,1,,
+d2-020,2,llm,3,1,1,husk hush mush,ok,4.198815499985358,77,9,1,,
+d2-020,2,hybrid,1,1,1,husk hush mush,ok,6.509133899962762,192,6,2,,1
+d2-020,2,hybrid,2,1,1,husk hush mush,ok,9.688067299983231,672,21,7,,6
+d2-020,2,hybrid,3,1,1,husk hush mush,ok,10.010444399988046,576,23,6,,5
+d2-020,2,ablation_random,1,0,0,husk busk bunk dunk gunk funk punk junk jink sink wink wine wipe,sin_presupuesto,0.002118400007020682,0,0,0,,
+d2-020,2,ablation_random,2,1,1,husk musk mush,ok,0.00034810000215657055,0,0,0,,
+d2-020,2,ablation_random,3,0,0,husk hulk hull bull boll bill sill will wile file rile tile mile,sin_presupuesto,0.0019189000013284385,0,0,0,,
+d2-020,2,ablation_hamming,1,1,1,husk hush mush,ok,0.00036609999369829893,0,0,0,,
+d2-020,2,ablation_hamming,2,1,1,husk musk mush,ok,0.0003431000222917646,0,0,0,,
+d2-020,2,ablation_hamming,3,1,1,husk hush mush,ok,0.00032959997770376503,0,0,0,,
+d2-021,2,classical,0,1,1,frag flag flat,ok,0.0060381000221241266,0,0,0,31,
+d2-021,2,llm,1,0,0,frag farf flaf flat,palabra_inexistente,6.187651199987158,76,10,1,,
+d2-021,2,llm,2,0,0,frag garp flat,palabra_inexistente,4.715665600000648,76,11,1,,
+d2-021,2,llm,3,0,0,frag grab flat,salto_ilegal,4.8372635999985505,76,12,1,,
+d2-021,2,hybrid,1,1,1,frag flag flat,ok,4.165436800016323,91,2,1,,0
+d2-021,2,hybrid,2,1,1,frag flag flat,ok,0.8351514999812935,91,2,1,,0
+d2-021,2,hybrid,3,1,1,frag flag flat,ok,0.9823272000066936,91,2,1,,0
+d2-021,2,ablation_random,1,0,0,frag drag crag crap crop coop cook hook hock sock pock dock mock,sin_presupuesto,0.0022996000188868493,0,0,0,,
+d2-021,2,ablation_random,2,1,1,frag flag flat,ok,0.0004078999918419868,0,0,0,,
+d2-021,2,ablation_random,3,0,0,frag frig frog grog geog geom germ berm beam beak beat best belt,sin_presupuesto,0.0022689000179525465,0,0,0,,
+d2-021,2,ablation_hamming,1,1,1,frag flag flat,ok,0.000455000001238659,0,0,0,,
+d2-021,2,ablation_hamming,2,1,1,frag flag flat,ok,0.0006490999949164689,0,0,0,,
+d2-021,2,ablation_hamming,3,1,1,frag frat flat,ok,0.0005284000071696937,0,0,0,,
+d2-022,2,classical,0,1,1,lube rube ruse,ok,0.005688400007784367,0,0,0,32,
+d2-022,2,llm,1,0,0,lube rube rube ruse,salto_ilegal,6.536518199980492,78,12,1,,
+d2-022,2,llm,2,0,0,lube tube tude rude ruse,palabra_inexistente,7.189915100025246,78,17,1,,
+d2-022,2,llm,3,0,0,lube mube mube mobe mobe mobe mobe mobe mobe mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose mose,palabra_inexistente,53.60195909999311,78,120,1,,
+d2-022,2,hybrid,1,0,0,lube,sin_presupuesto,20.361556999996537,1104,36,12,,12
+d2-022,2,hybrid,2,0,0,lube,sin_presupuesto,16.034133400011342,1104,36,12,,12
+d2-022,2,hybrid,3,0,0,lube,sin_presupuesto,17.192445599939674,1104,36,12,,12
+d2-022,2,ablation_random,1,0,0,lube cube cure care core lore sore bore tore tote toke tole dole,sin_presupuesto,0.002376899996306747,0,0,0,,
+d2-022,2,ablation_random,2,0,0,lube lure lurk murk muck musk muss moss loss less lens lent sent,sin_presupuesto,0.0022006999934092164,0,0,0,,
+d2-022,2,ablation_random,3,0,0,lube luge lute mute mutt must bust buss bass sass sash hash bash,sin_presupuesto,0.003424700000323355,0,0,0,,
+d2-022,2,ablation_hamming,1,1,1,lube rube ruse,ok,0.0005478999810293317,0,0,0,,
+d2-022,2,ablation_hamming,2,1,1,lube rube ruse,ok,0.00045449999743141234,0,0,0,,
+d2-022,2,ablation_hamming,3,1,1,lube rube ruse,ok,0.0004607000155374408,0,0,0,,
+d2-023,2,classical,0,1,1,beak beck back,ok,0.011271099996520206,0,0,0,58,
+d2-023,2,llm,1,0,0,beak bake back,salto_ilegal,5.5242703999974765,77,8,1,,
+d2-023,2,llm,2,0,0,beak back,salto_ilegal,2.167315199971199,77,5,1,,
+d2-023,2,llm,3,0,0,beak back,salto_ilegal,2.167002699978184,77,5,1,,
+d2-023,2,hybrid,1,0,0,beak bean,sin_presupuesto,19.69912620005198,1177,30,12,,11
+d2-023,2,hybrid,2,0,0,beak bean,sin_presupuesto,17.024839499994414,1177,36,12,,11
+d2-023,2,hybrid,3,0,0,beak bean,sin_presupuesto,14.853192500013392,1177,30,12,,11
+d2-023,2,ablation_random,1,0,0,beak peak leak leap reap rear ream roam room rook look cook book,sin_presupuesto,0.0029452999879140407,0,0,0,,
+d2-023,2,ablation_random,2,0,0,beak bear beat heat teat neat newt next nest zest rest rust runt,sin_presupuesto,0.002207200013799593,0,0,0,,
+d2-023,2,ablation_random,3,0,0,beak beat neat newt neut nest fest test rest resp reap heap neap,sin_presupuesto,0.0022034000139683485,0,0,0,,
+d2-023,2,ablation_hamming,1,1,1,beak beck back,ok,0.0005107000179123133,0,0,0,,
+d2-023,2,ablation_hamming,2,1,1,beak beck back,ok,0.00045530000352300704,0,0,0,,
+d2-023,2,ablation_hamming,3,1,1,beak beck back,ok,0.00041959999362006783,0,0,0,,
+d2-024,2,classical,0,1,1,quin quit quot,ok,0.0012282000097911805,0,0,0,7,
+d2-024,2,llm,1,0,0,quin quit quto quot,palabra_inexistente,6.18617489997996,77,9,1,,
+d2-024,2,llm,2,0,0,quin quey quef queo quoq quot,palabra_inexistente,6.907753899984527,77,16,1,,
+d2-024,2,llm,3,1,1,quin quit quot,ok,3.6349311000085436,77,9,1,,
+d2-024,2,hybrid,1,1,0,quin quip quiz quit quot,ok,11.519373400020413,242,6,3,,0
+d2-024,2,hybrid,2,1,0,quin quip quiz quit quot,ok,3.83939609999652,242,6,3,,0
+d2-024,2,hybrid,3,1,0,quin quip quiz quit quot,ok,3.8241432999784593,242,6,3,,0
+d2-024,2,ablation_random,1,0,0,quin quip quid quad quay,callejon_sin_salida,0.0008879000088199973,0,0,0,,
+d2-024,2,ablation_random,2,0,0,quin ruin rein rain gain wain main lain lair fair fail fain fawn,sin_presupuesto,0.002088599983835593,0,0,0,,
+d2-024,2,ablation_random,3,1,0,quin quid quip quiz quit quot,ok,0.000846699986141175,0,0,0,,
+d2-024,2,ablation_hamming,1,1,1,quin quit quot,ok,0.0004900000058114529,0,0,0,,
+d2-024,2,ablation_hamming,2,1,1,quin quit quot,ok,0.0003831000067293644,0,0,0,,
+d2-024,2,ablation_hamming,3,1,1,quin quit quot,ok,0.0003721999819390476,0,0,0,,
+d2-025,2,classical,0,1,1,trad trap wrap,ok,0.0060471000033430755,0,0,0,33,
+d2-025,2,llm,1,0,0,trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad,salto_ilegal,54.75054070001352,76,120,1,,
+d2-025,2,llm,2,0,0,trad trad ward warp wrap,salto_ilegal,5.222390599985374,76,12,1,,
+d2-025,2,llm,3,0,0,trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad trad,salto_ilegal,51.8782363999926,76,120,1,,
+d2-025,2,hybrid,1,1,0,trad tray trap wrap,ok,20.330623199988622,761,28,8,,6
+d2-025,2,hybrid,2,1,1,trad trap wrap,ok,1.5020027000282425,89,2,1,,0
+d2-025,2,hybrid,3,1,1,trad trap wrap,ok,0.9972234999877401,89,2,1,,0
+d2-025,2,ablation_random,1,0,0,trad trod prod prom prop drop drip trip trio trim trig trug thug,sin_presupuesto,0.0022126999974716455,0,0,0,,
+d2-025,2,ablation_random,2,0,0,trad toad woad wold wood woof wolf golf goof poof poop coop coot,sin_presupuesto,0.0021382000122684985,0,0,0,,
+d2-025,2,ablation_random,3,1,0,trad tray trap wrap,ok,0.0006585999799426645,0,0,0,,
+d2-025,2,ablation_hamming,1,1,1,trad trap wrap,ok,0.00043139999615959823,0,0,0,,
+d2-025,2,ablation_hamming,2,1,1,trad trap wrap,ok,0.0004293999809306115,0,0,0,,
+d2-025,2,ablation_hamming,3,1,1,trad trap wrap,ok,0.00036830001045018435,0,0,0,,
+d3-026,3,classical,0,1,1,help hell hall half,ok,0.0214181000192184,0,0,0,131,
+d3-026,3,llm,1,0,0,help helk half,palabra_inexistente,7.647296999988612,76,10,1,,
+d3-026,3,llm,2,0,0,help hell hale halp half,salto_ilegal,5.6931091000151355,76,12,1,,
+d3-026,3,llm,3,0,0,help help half,salto_ilegal,2.851085599977523,76,7,1,,
+d3-026,3,hybrid,1,0,0,help heap heal real read lead leaf leap reap ream rear near neat,sin_presupuesto,44.386462300026324,1105,28,12,,0
+d3-026,3,hybrid,2,0,0,help heap heal real read ream rear hear head lead leaf leap lean,sin_presupuesto,23.061065399990184,1116,26,12,,0
+d3-026,3,hybrid,3,0,0,help heap heal real read ream rear near pear,sin_presupuesto,16.52085840003565,1169,29,12,,4
+d3-026,3,ablation_random,1,0,0,help hemp hump bump burp burg burn burl bull null dull mull full,sin_presupuesto,0.0019274000078439713,0,0,0,,
+d3-026,3,ablation_random,2,0,0,help held veld meld mild mind minx mint mink jink fink link lint,sin_presupuesto,0.0018245000101160258,0,0,0,,
+d3-026,3,ablation_random,3,0,0,help yelp kelp keep keen ween wren when whew thew they whey whee,sin_presupuesto,0.0017686999926809222,0,0,0,,
+d3-026,3,ablation_hamming,1,1,0,help helm hell hall half,ok,0.0007374999986495823,0,0,0,,
+d3-026,3,ablation_hamming,2,1,0,help held hold hole hale half,ok,0.0011378000199329108,0,0,0,,
+d3-026,3,ablation_hamming,3,1,0,help helm held hold hols holy hole hale half,ok,0.0018468000052962452,0,0,0,,
+d3-027,3,classical,0,1,1,lath late lane lone,ok,0.02387590002035722,0,0,0,154,
+d3-027,3,llm,1,0,0,lath thaw hone loan lone,salto_ilegal,8.165890499978559,77,19,1,,
+d3-027,3,llm,2,0,0,lath lant lant loan lone,palabra_inexistente,5.184345699992264,77,14,1,,
+d3-027,3,llm,3,0,0,lath lant lant loan lone,palabra_inexistente,5.027289099991322,77,14,1,,
+d3-027,3,hybrid,1,1,0,lath late lame lane lone,ok,12.346374999993714,316,7,3,,0
+d3-027,3,hybrid,2,1,0,lath late lame lane lone,ok,3.674997900001472,316,7,3,,0
+d3-027,3,hybrid,3,1,0,lath late lade lane lone,ok,7.165717800002312,310,7,3,,0
+d3-027,3,ablation_random,1,0,0,lath bath both bosh cosh josh gosh dosh nosh posh poss post pest,sin_presupuesto,0.0025913999998010695,0,0,0,,
+d3-027,3,ablation_random,2,0,0,lath late laze lazy hazy haze hake cake cave cape cafe care cart,sin_presupuesto,0.0024012000067159534,0,0,0,,
+d3-027,3,ablation_random,3,0,0,lath math myth moth both bosh dosh nosh posh push tush tosh gosh,sin_presupuesto,0.00190529998508282,0,0,0,,
+d3-027,3,ablation_hamming,1,1,1,lath late lane lone,ok,0.0007612000044900924,0,0,0,,
+d3-027,3,ablation_hamming,2,1,1,lath late lane lone,ok,0.0007695000094827265,0,0,0,,
+d3-027,3,ablation_hamming,3,1,1,lath late lane lone,ok,0.0006932999822311103,0,0,0,,
+d3-028,3,classical,0,1,1,lade lave gave gyve,ok,0.04124229997978546,0,0,0,346,
+d3-028,3,llm,1,0,0,lade lead leap peep pevy veye veya gyve,salto_ilegal,11.686128600005759,78,27,1,,
+d3-028,3,llm,2,0,0,lade lead leda leap geep gyve,salto_ilegal,6.022169000003487,78,17,1,,
+d3-028,3,llm,3,0,0,lade lead leda gyve,salto_ilegal,5.530684800003655,78,16,1,,
+d3-028,3,hybrid,1,0,0,lade lave nave rave rage,sin_presupuesto,27.35866449997411,1254,31,12,,8
+d3-028,3,hybrid,2,0,0,lade lave nave rave rage,sin_presupuesto,15.874323800002458,1305,32,12,,8
+d3-028,3,hybrid,3,0,0,lade lave nave rave,sin_presupuesto,16.200904900062596,1347,36,12,,9
+d3-028,3,ablation_random,1,0,0,lade lace lake rake fake take tare rare bare hare hark harp warp,sin_presupuesto,0.0023252000100910664,0,0,0,,
+d3-028,3,ablation_random,2,0,0,lade late lake lace lacy pacy racy race rape tape type typo hypo,sin_presupuesto,0.002415599999949336,0,0,0,,
+d3-028,3,ablation_random,3,0,0,lade wade made jade jape cape capo capt cast east hast bast baht,sin_presupuesto,0.002211399987572804,0,0,0,,
+d3-028,3,ablation_hamming,1,1,1,lade lave gave gyve,ok,0.0008379000064451247,0,0,0,,
+d3-028,3,ablation_hamming,2,1,1,lade lave gave gyve,ok,0.0007971000159159303,0,0,0,,
+d3-028,3,ablation_hamming,3,1,1,lade lave gave gyve,ok,0.0007390999817289412,0,0,0,,
+d3-029,3,classical,0,1,1,poss pass past pact,ok,0.0272601000033319,0,0,0,135,
+d3-029,3,llm,1,0,0,posi path past pact,inicio_incorrecto,4.986703500006115,76,9,1,,
+d3-029,3,llm,2,0,0,poss pact,salto_ilegal,5.180045799992513,76,15,1,,
+d3-029,3,llm,3,0,0,poss post past,no_llega,5.189848899986828,76,13,1,,
+d3-029,3,hybrid,1,0,0,poss pose pore,sin_presupuesto,25.046972399984952,1277,30,12,,10
+d3-029,3,hybrid,2,0,0,poss pose pope cope,sin_presupuesto,19.86670879999292,1239,25,12,,9
+d3-029,3,hybrid,3,0,0,poss pose,sin_presupuesto,11.513333199953195,1221,25,12,,11
+d3-029,3,ablation_random,1,0,0,poss boss toss moss muss muse mute mete mite mice dice dace mace,sin_presupuesto,0.0024339999945368618,0,0,0,,
+d3-029,3,ablation_random,2,1,0,poss doss dost dist dict dick pick pack pact,ok,0.001437900005839765,0,0,0,,
+d3-029,3,ablation_random,3,0,0,poss loss boss toss togs toga yoga boga bola boll ball balm calm,sin_presupuesto,0.002140800002962351,0,0,0,,
+d3-029,3,ablation_hamming,1,1,1,poss pass past pact,ok,0.0007148000004235655,0,0,0,,
+d3-029,3,ablation_hamming,2,1,1,poss pass past pact,ok,0.0005894999776501209,0,0,0,,
+d3-029,3,ablation_hamming,3,1,1,poss pass past pact,ok,0.0005877999938093126,0,0,0,,
+d3-030,3,classical,0,1,1,raga rage rape rope,ok,0.009522000007564202,0,0,0,54,
+d3-030,3,llm,1,0,0,raga rack rack rock cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope cope,salto_ilegal,48.210214300022926,77,120,1,,
+d3-030,3,llm,2,0,0,raga grab rope,salto_ilegal,4.01032979998854,77,11,1,,
+d3-030,3,llm,3,0,0,raga grab rope,salto_ilegal,4.166200000006938,77,11,1,,
+d3-030,3,hybrid,1,1,0,raga rage rave race rake rate rote rope,ok,29.223981199931586,1174,29,11,,5
+d3-030,3,hybrid,2,1,0,raga rage rave race rake rate rote rope,ok,13.863323900004616,1059,26,10,,4
+d3-030,3,hybrid,3,0,0,raga rage rave,sin_presupuesto,14.199218299996573,1326,35,12,,10
+d3-030,3,ablation_random,1,0,0,raga rage rare fare faro fart cart dart mart hart kart tart part,sin_presupuesto,0.002050000010058284,0,0,0,,
+d3-030,3,ablation_random,2,0,0,raga saga sago sage page wage ware ward warm warp wary wiry winy,sin_presupuesto,0.0021000000124331564,0,0,0,,
+d3-030,3,ablation_random,3,0,0,raga gaga saga sago sage rage rave fave faze daze dame dale kale,sin_presupuesto,0.001996500010136515,0,0,0,,
+d3-030,3,ablation_hamming,1,1,1,raga rage rape rope,ok,0.0006181999924592674,0,0,0,,
+d3-030,3,ablation_hamming,2,1,1,raga rage rape rope,ok,0.0006101999897509813,0,0,0,,
+d3-030,3,ablation_hamming,3,1,1,raga rage rape rope,ok,0.0006049999792594463,0,0,0,,
+d3-031,3,classical,0,1,1,blew flew flaw flat,ok,0.012752400012686849,0,0,0,84,
+d3-031,3,llm,1,0,0,blew loop look flat,salto_ilegal,5.977909999986878,76,12,1,,
+d3-031,3,llm,2,0,0,blew flat,salto_ilegal,4.014965500013204,76,11,1,,
+d3-031,3,llm,3,0,0,blew flat,salto_ilegal,4.517487399978563,76,11,1,,
+d3-031,3,hybrid,1,1,0,blew flew flee floe flow plow plot plat flat,ok,26.708913100039354,620,23,7,,0
+d3-031,3,hybrid,2,1,1,blew flew flaw flat,ok,10.37876540000434,606,26,7,,5
+d3-031,3,hybrid,3,1,0,blew flew flee floe flow plow plot plat flat,ok,9.504141900048126,620,18,7,,0
+d3-031,3,ablation_random,1,0,0,blew brew grew drew draw dram pram cram tram trap trad trod prod,sin_presupuesto,0.0017171000072266906,0,0,0,,
+d3-031,3,ablation_random,2,0,0,blew slew clew chew crew craw cram dram pram prom from frog flog,sin_presupuesto,0.001658799999859184,0,0,0,,
+d3-031,3,ablation_random,3,0,0,blew slew flew flow glow plow plot clot cloy clod clop clog blog,sin_presupuesto,0.0016558000061195344,0,0,0,,
+d3-031,3,ablation_hamming,1,1,1,blew flew flaw flat,ok,0.0004752000095322728,0,0,0,,
+d3-031,3,ablation_hamming,2,1,1,blew flew flaw flat,ok,0.0006969000096432865,0,0,0,,
+d3-031,3,ablation_hamming,3,1,1,blew flew flaw flat,ok,0.0005954999942332506,0,0,0,,
+d3-032,3,classical,0,1,1,carp corp corm worm,ok,0.04030510000302456,0,0,0,290,
+d3-032,3,llm,1,0,0,carp chap harp warp warp worm,salto_ilegal,7.817765899992082,76,17,1,,
+d3-032,3,llm,2,0,0,carp carl call wail warm worm,palabra_inexistente,7.2036201000155415,76,20,1,,
+d3-032,3,llm,3,0,0,carp core worm,salto_ilegal,3.5117846000066493,76,10,1,,
+d3-032,3,hybrid,1,1,0,carp cart card ward warm worm,ok,15.848769599979278,379,8,4,,0
+d3-032,3,hybrid,2,1,0,carp cart card ward warm worm,ok,5.842286700033583,573,12,6,,2
+d3-032,3,hybrid,3,1,0,carp cart card ward warm worm,ok,4.513985400029924,379,8,4,,0
+d3-032,3,ablation_random,1,0,0,carp care hare harp hark hard herd held hell hull gull pull mull,sin_presupuesto,0.0025610000011511147,0,0,0,,
+d3-032,3,ablation_random,2,0,0,carp cart mart mare more yore tore sore pore pope hope home come,sin_presupuesto,0.0019349999784026295,0,0,0,,
+d3-032,3,ablation_random,3,0,0,carp harp tarp tamp damp damn dame dome dose dote done none note,sin_presupuesto,0.001850299973739311,0,0,0,,
+d3-032,3,ablation_hamming,1,1,1,carp corp corm worm,ok,0.000521100009791553,0,0,0,,
+d3-032,3,ablation_hamming,2,1,1,carp corp corm worm,ok,0.0005135999817866832,0,0,0,,
+d3-032,3,ablation_hamming,3,1,1,carp warp warm worm,ok,0.0004912999866064638,0,0,0,,
+d3-033,3,classical,0,1,1,seep seed shed shad,ok,0.011618899996392429,0,0,0,107,
+d3-033,3,llm,1,0,0,seep slip shad,salto_ilegal,6.344314500020118,78,13,1,,
+d3-033,3,llm,2,1,1,seep seed shed shad,ok,4.007500899984734,78,10,1,,
+d3-033,3,llm,3,1,1,seep seed shed shad,ok,3.6787379999877885,78,10,1,,
+d3-033,3,hybrid,1,0,0,seep seed need heed head lead leaf leap reap read ream rear near,sin_presupuesto,45.248159000009764,1120,26,12,,0
+d3-033,3,hybrid,2,0,0,seep seed need heed head hear near pear gear sear,sin_presupuesto,26.035147799993865,1166,26,12,,3
+d3-033,3,hybrid,3,0,0,seep seed seen teen tern turn torn,sin_presupuesto,25.361443799978588,1147,31,12,,6
+d3-033,3,ablation_random,1,0,0,seep seek reek geek peek peep beep been keen seen seem seed need,sin_presupuesto,0.0017975999799091369,0,0,0,,
+d3-033,3,ablation_random,2,0,0,seep jeep beep beef been seen seem teem them thew thaw that ghat,sin_presupuesto,0.0018617000023368746,0,0,0,,
+d3-033,3,ablation_random,3,0,0,seep weep veep peep peen keen keel heel heal hell cell cull hull,sin_presupuesto,0.00170980000984855,0,0,0,,
+d3-033,3,ablation_hamming,1,1,1,seep seed shed shad,ok,0.0005788000125903636,0,0,0,,
+d3-033,3,ablation_hamming,2,1,1,seep seed shed shad,ok,0.0005642999894917011,0,0,0,,
+d3-033,3,ablation_hamming,3,1,1,seep seed shed shad,ok,0.0005461999971885234,0,0,0,,
+d3-034,3,classical,0,1,1,nose dose dove move,ok,0.014425399975152686,0,0,0,115,
+d3-034,3,llm,1,1,1,nose note mote move,ok,5.000383000005968,76,9,1,,
+d3-034,3,llm,2,0,0,nose move,salto_ilegal,4.52276960000745,76,13,1,,
+d3-034,3,llm,3,0,0,nose,formato,4.3455919999978505,76,11,1,,
+d3-034,3,hybrid,1,1,1,nose note mote move,ok,7.3440364000271074,192,5,2,,0
+d3-034,3,hybrid,2,1,1,nose node mode move,ok,4.345033900026465,191,4,2,,0
+d3-034,3,hybrid,3,1,1,nose node mode move,ok,1.995700699975714,191,4,2,,0
+d3-034,3,ablation_random,1,1,1,nose nope mope move,ok,0.0004959000216331333,0,0,0,,
+d3-034,3,ablation_random,2,1,0,nose node nope mope move,ok,0.0005851000023540109,0,0,0,,
+d3-034,3,ablation_random,3,0,0,nose pose pore pone none lone lope lobe loge luge lure lurk lark,sin_presupuesto,0.002170099993236363,0,0,0,,
+d3-034,3,ablation_hamming,1,1,1,nose nope mope move,ok,0.0006362000131048262,0,0,0,,
+d3-034,3,ablation_hamming,2,1,1,nose node mode move,ok,0.0005993000231683254,0,0,0,,
+d3-034,3,ablation_hamming,3,1,0,nose pose pole mole move,ok,0.001117900013923645,0,0,0,,
+d3-035,3,classical,0,1,1,noel noes goes goer,ok,0.0011002999963238835,0,0,0,7,
+d3-035,3,llm,1,0,0,noel node node goer,salto_ilegal,5.517655700008618,78,10,1,,
+d3-035,3,llm,2,0,0,noel note note goat goer,salto_ilegal,4.6851496000017505,78,13,1,,
+d3-035,3,llm,3,0,0,noel note note goat goer,salto_ilegal,5.016792799986433,78,13,1,,
+d3-035,3,hybrid,1,1,1,noel noes goes goer,ok,7.526653399982024,157,6,2,,0
+d3-035,3,hybrid,2,1,1,noel noes goes goer,ok,3.6653291000111494,157,6,2,,0
+d3-035,3,hybrid,3,1,1,noel noes goes goer,ok,3.1770701999776065,157,6,2,,0
+d3-035,3,ablation_random,1,1,1,noel noes goes goer,ok,0.0006393999792635441,0,0,0,,
+d3-035,3,ablation_random,2,1,1,noel noes goes goer,ok,0.0005603000172413886,0,0,0,,
+d3-035,3,ablation_random,3,1,1,noel noes goes goer,ok,0.0005540999991353601,0,0,0,,
+d3-035,3,ablation_hamming,1,1,1,noel noes goes goer,ok,0.0006550999823957682,0,0,0,,
+d3-035,3,ablation_hamming,2,1,1,noel noes goes goer,ok,0.0005780999781563878,0,0,0,,
+d3-035,3,ablation_hamming,3,1,1,noel noes goes goer,ok,0.0005009000014979392,0,0,0,,
+d3-036,3,classical,0,1,1,chin coin corn morn,ok,0.015613399998983368,0,0,0,96,
+d3-036,3,llm,1,0,0,chin main morn,salto_ilegal,7.47676489999867,77,12,1,,
+d3-036,3,llm,2,0,0,chin corn morn,salto_ilegal,5.7466318999940995,77,14,1,,
+d3-036,3,llm,3,0,0,chin main morn,salto_ilegal,5.0720160999917425,77,12,1,,
+d3-036,3,hybrid,1,1,0,chin thin then teen tern torn morn,ok,19.58331950000138,434,11,5,,0
+d3-036,3,hybrid,2,1,0,chin thin then teen tern turn torn morn,ok,10.367739399982383,520,13,6,,0
+d3-036,3,hybrid,3,0,0,chin thin then teen tern tarn torn,sin_presupuesto,25.03791400004411,1116,47,12,,6
+d3-036,3,ablation_random,1,0,0,chin chic chit whit writ grit grim grin gain rain wain vain fain,sin_presupuesto,0.0021155999857001007,0,0,0,,
+d3-036,3,ablation_random,2,0,0,chin thin twin twit twat that than khan koan roan loan loaf load,sin_presupuesto,0.0019094999879598618,0,0,0,,
+d3-036,3,ablation_random,3,1,1,chin coin corn morn,ok,0.0005716999876312912,0,0,0,,
+d3-036,3,ablation_hamming,1,1,1,chin coin corn morn,ok,0.0006646999972872436,0,0,0,,
+d3-036,3,ablation_hamming,2,1,1,chin coin corn morn,ok,0.0006394000083673745,0,0,0,,
+d3-036,3,ablation_hamming,3,1,1,chin coin corn morn,ok,0.0006147999956738204,0,0,0,,
+d3-037,3,classical,0,1,1,draw dram diam dial,ok,0.011549799994099885,0,0,0,69,
+d3-037,3,llm,1,0,0,draw draw dial,salto_ilegal,5.1939971999963745,76,7,1,,
+d3-037,3,llm,2,0,0,draw lead dial,salto_ilegal,5.174996299989289,76,11,1,,
+d3-037,3,llm,3,0,0,draw draw dial,salto_ilegal,3.331375500012655,76,7,1,,
+d3-037,3,hybrid,1,0,0,draw drat drab dray pray,sin_presupuesto,31.088665899966145,1094,38,12,,8
+d3-037,3,hybrid,2,0,0,draw drat drab dray pray,sin_presupuesto,17.370107100054156,1094,37,12,,8
+d3-037,3,hybrid,3,0,0,draw drat drab dray pray,sin_presupuesto,21.375405000027968,1092,35,12,,8
+d3-037,3,ablation_random,1,0,0,draw drag drat drab dray pray fray frat frag frog from prom prow,sin_presupuesto,0.0023769999970681965,0,0,0,,
+d3-037,3,ablation_random,2,0,0,draw dram drag dray tray pray prey pref xref,callejon_sin_salida,0.0015866000030655414,0,0,0,,
+d3-037,3,ablation_random,3,0,0,draw craw crew cred bred brew brow trow tron trot toot tout bout,sin_presupuesto,0.0020874000038020313,0,0,0,,
+d3-037,3,ablation_hamming,1,1,1,draw dram diam dial,ok,0.0006418999982997775,0,0,0,,
+d3-037,3,ablation_hamming,2,1,0,draw drat drag dray dram diam dial,ok,0.002735599991865456,0,0,0,,
+d3-037,3,ablation_hamming,3,1,0,draw drab dray dram diam dial,ok,0.00205350000760518,0,0,0,,
+d3-038,3,classical,0,1,1,rill gill gall gale,ok,0.02828100000624545,0,0,0,142,
+d3-038,3,llm,1,0,0,rill hill hail gale,salto_ilegal,8.338589099992532,78,14,1,,
+d3-038,3,llm,2,0,0,rill pill bill gill gale,salto_ilegal,5.672962999989977,78,13,1,,
+d3-038,3,llm,3,0,0,rill pill bill gill gale,salto_ilegal,5.181081600021571,78,13,1,,
+d3-038,3,hybrid,1,0,0,rill roll role rove,sin_presupuesto,25.405772500031162,1288,24,12,,9
+d3-038,3,hybrid,2,0,0,rill roll role rove,sin_presupuesto,12.175233800051501,1288,24,12,,9
+d3-038,3,hybrid,3,0,0,rill roll role rove,sin_presupuesto,12.014394199970411,1288,24,12,,9
+d3-038,3,ablation_random,1,0,0,rill dill doll dolt dost dosh dose hose rose ruse rise rile file,sin_presupuesto,0.0023753000132273883,0,0,0,,
+d3-038,3,ablation_random,2,0,0,rill gill fill full gull lull loll doll poll pall mall wall will,sin_presupuesto,0.002201199997216463,0,0,0,,
+d3-038,3,ablation_random,3,0,0,rill dill doll boll bowl boil soil foil moil toil toll tool took,sin_presupuesto,0.002114700007950887,0,0,0,,
+d3-038,3,ablation_hamming,1,1,1,rill gill gall gale,ok,0.0008381000079680234,0,0,0,,
+d3-038,3,ablation_hamming,2,1,1,rill gill gall gale,ok,0.0007787000213284045,0,0,0,,
+d3-038,3,ablation_hamming,3,1,1,rill gill gall gale,ok,0.0006972000119276345,0,0,0,,
+d3-039,3,classical,0,1,1,eccl ecol econ icon,ok,0.0011691999970935285,0,0,0,7,
+d3-039,3,llm,1,0,0,eccl ictm icon,palabra_inexistente,7.527247399993939,77,13,1,,
+d3-039,3,llm,2,0,0,eccl ecly elic ilic icon,palabra_inexistente,4.853334100014763,77,13,1,,
+d3-039,3,llm,3,0,0,eccl ecly icon,palabra_inexistente,4.1845471000124235,77,10,1,,
+d3-039,3,hybrid,1,0,0,eccl excl encl incl inch itch etch each mach much ouch,sin_presupuesto,37.71050639988971,915,27,12,,2
+d3-039,3,hybrid,2,0,0,eccl encl incl inch itch etch each,sin_presupuesto,13.706560299906414,902,26,12,,6
+d3-039,3,hybrid,3,0,0,eccl encl incl inch itch etch each mach much ouch such suck,sin_presupuesto,22.531841800024267,919,28,12,,1
+d3-039,3,ablation_random,1,1,1,eccl ecol econ icon,ok,0.0005459999956656247,0,0,0,,
+d3-039,3,ablation_random,2,1,1,eccl ecol econ icon,ok,0.0004538999928627163,0,0,0,,
+d3-039,3,ablation_random,3,0,0,eccl excl encl incl inch itch etch each mach mash mosh mesh mess,sin_presupuesto,0.001807699998607859,0,0,0,,
+d3-039,3,ablation_hamming,1,1,1,eccl ecol econ icon,ok,0.0004616000223904848,0,0,0,,
+d3-039,3,ablation_hamming,2,1,1,eccl ecol econ icon,ok,0.0004552000027615577,0,0,0,,
+d3-039,3,ablation_hamming,3,1,1,eccl ecol econ icon,ok,0.0004459000192582607,0,0,0,,
+d3-040,3,classical,0,1,1,daze dare dart tart,ok,0.035919500020099804,0,0,0,234,
+d3-040,3,llm,1,0,0,daze late late part part path tart,salto_ilegal,10.678871999989497,77,25,1,,
+d3-040,3,llm,2,0,0,daze date tate tart,palabra_inexistente,3.8695147999969777,77,11,1,,
+d3-040,3,llm,3,0,0,daze date late tart,salto_ilegal,3.3190579999936745,77,9,1,,
+d3-040,3,hybrid,1,0,0,daze dale tale,sin_presupuesto,27.05490810002084,1272,38,12,,10
+d3-040,3,hybrid,2,1,1,daze dare tare tart,ok,12.191226299997652,830,18,8,,6
+d3-040,3,hybrid,3,0,0,daze,sin_presupuesto,10.985259300010512,1236,24,12,,12
+d3-040,3,ablation_random,1,0,0,daze dare bare bake wake wave cave have hive hove rove rive rite,sin_presupuesto,0.0021262000082060695,0,0,0,,
+d3-040,3,ablation_random,2,0,0,daze laze maze mate fate fade wade wage wave nave save sate sage,sin_presupuesto,0.0022655000211670995,0,0,0,,
+d3-040,3,ablation_random,3,0,0,daze faze haze maze gaze laze lave lace race face fact pact tact,sin_presupuesto,0.0025252999912481755,0,0,0,,
+d3-040,3,ablation_hamming,1,1,1,daze dare dart tart,ok,0.0007721000001765788,0,0,0,,
+d3-040,3,ablation_hamming,2,1,1,daze dare dart tart,ok,0.0007173999911174178,0,0,0,,
+d3-040,3,ablation_hamming,3,1,1,daze dare dart tart,ok,0.0006963000050745904,0,0,0,,
+d3-041,3,classical,0,1,1,form fore pore pyre,ok,0.035342899995157495,0,0,0,207,
+d3-041,3,llm,1,0,0,form fire pyre,salto_ilegal,8.476890999998432,77,15,1,,
+d3-041,3,llm,2,0,0,form farm farp farp pyre,palabra_inexistente,5.536044500011485,77,13,1,,
+d3-041,3,llm,3,0,0,form pyre,salto_ilegal,6.336205500003416,77,15,1,,
+d3-041,3,hybrid,1,0,0,form norm dorm dory gory gore more mire hire hare,sin_presupuesto,46.77351100000669,1201,29,12,,3
+d3-041,3,hybrid,2,0,0,form norm dorm dory gory gore more mire hire hare,sin_presupuesto,24.076968299981672,1141,32,12,,3
+d3-041,3,hybrid,3,0,0,form norm dorm dory gory gore more mire hire hare,sin_presupuesto,19.504113999922993,1161,31,12,,3
+d3-041,3,ablation_random,1,0,0,form corm norm worm dorm dork dirk dink dunk sunk sink sine vine,sin_presupuesto,0.00265800001216121,0,0,0,,
+d3-041,3,ablation_random,2,0,0,form foam loam loan load toad road read rend fend mend tend bend,sin_presupuesto,0.0024615000002086163,0,0,0,,
+d3-041,3,ablation_random,3,0,0,form norm corm core yore sore sort port tort tore tone none note,sin_presupuesto,0.002191399980802089,0,0,0,,
+d3-041,3,ablation_hamming,1,1,1,form fore pore pyre,ok,0.0008074000070337206,0,0,0,,
+d3-041,3,ablation_hamming,2,1,1,form fore pore pyre,ok,0.0007607000006828457,0,0,0,,
+d3-041,3,ablation_hamming,3,1,1,form fore pore pyre,ok,0.0007234999793581665,0,0,0,,
+d3-042,3,classical,0,1,1,knee knew know knob,ok,0.0007341000018641353,0,0,0,4,
+d3-042,3,llm,1,0,0,knee keep keep keep knot knob,salto_ilegal,9.376793500006897,76,15,1,,
+d3-042,3,llm,2,0,0,knee keen knob,salto_ilegal,8.03184800001327,76,16,1,,
+d3-042,3,llm,3,0,0,knee keen knob,salto_ilegal,5.683251299982658,76,12,1,,
+d3-042,3,hybrid,1,1,1,knee knew know knob,ok,8.695661800011294,152,5,2,,0
+d3-042,3,hybrid,2,1,1,knee knew know knob,ok,9.162987000017893,460,17,6,,4
+d3-042,3,hybrid,3,1,1,knee knew know knob,ok,3.0317619999987073,152,5,2,,0
+d3-042,3,ablation_random,1,1,1,knee knew know knob,ok,0.0005407000135164708,0,0,0,,
+d3-042,3,ablation_random,2,1,1,knee knew know knob,ok,0.0004791000101249665,0,0,0,,
+d3-042,3,ablation_random,3,0,0,knee knew anew,callejon_sin_salida,0.0005001999961677939,0,0,0,,
+d3-042,3,ablation_hamming,1,1,1,knee knew know knob,ok,0.0005558000120799989,0,0,0,,
+d3-042,3,ablation_hamming,2,1,1,knee knew know knob,ok,0.0005425999988801777,0,0,0,,
+d3-042,3,ablation_hamming,3,1,1,knee knew know knob,ok,0.001444099994841963,0,0,0,,
+d3-043,3,classical,0,1,1,fogy logy loge luge,ok,0.002742000011494383,0,0,0,16,
+d3-043,3,llm,1,0,0,fogy flow loaf loop look luge,salto_ilegal,9.364821600000141,78,15,1,,
+d3-043,3,llm,2,0,0,fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy,salto_ilegal,54.08332929998869,78,120,1,,
+d3-043,3,llm,3,0,0,fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy fogy,salto_ilegal,65.84274039999582,78,120,1,,
+d3-043,3,hybrid,1,1,1,fogy logy loge luge,ok,18.679766900022514,159,5,2,,0
+d3-043,3,hybrid,2,1,1,fogy logy loge luge,ok,3.6966468000318855,159,5,2,,0
+d3-043,3,hybrid,3,1,1,fogy logy loge luge,ok,4.657118599978276,319,11,4,,2
+d3-043,3,ablation_random,1,0,0,fogy foxy boxy bony bone gone tone tong pong pony pone lone done,sin_presupuesto,0.0008289999968837947,0,0,0,,
+d3-043,3,ablation_random,2,1,1,fogy logy loge luge,ok,0.00019049999536946416,0,0,0,,
+d3-043,3,ablation_random,3,0,0,fogy foxy boxy bony bong tong ting tine kine vine fine fire lire,sin_presupuesto,0.0005901000113226473,0,0,0,,
+d3-043,3,ablation_hamming,1,1,1,fogy logy loge luge,ok,0.00024210000992752612,0,0,0,,
+d3-043,3,ablation_hamming,2,1,1,fogy logy loge luge,ok,0.0001888000115286559,0,0,0,,
+d3-043,3,ablation_hamming,3,1,1,fogy logy loge luge,ok,0.000394499977119267,0,0,0,,
+d3-044,3,classical,0,1,1,bout bolt belt pelt,ok,0.007002700003795326,0,0,0,102,
+d3-044,3,llm,1,0,0,bout boot boot pelt,salto_ilegal,7.318962999997893,77,18,1,,
+d3-044,3,llm,2,0,0,bout pelt,salto_ilegal,5.177802699996391,77,15,1,,
+d3-044,3,llm,3,0,0,bout boot boot pelt,salto_ilegal,6.366933400015114,77,18,1,,
+d3-044,3,hybrid,1,0,0,bout lout pout pour hour tour dour four foul fool,sin_presupuesto,58.282051699992735,1093,37,12,,3
+d3-044,3,hybrid,2,0,0,bout lout pout pour hour tour dour sour spur spud spun span spat,sin_presupuesto,51.75066870008595,1068,32,12,,0
+d3-044,3,hybrid,3,1,0,bout lout pout post pest pelt,ok,19.968964199972106,383,10,4,,0
+d3-044,3,ablation_random,1,0,0,bout gout pout post host hast hash rash sash mash mach each etch,sin_presupuesto,0.022478199971374124,0,0,0,,
+d3-044,3,ablation_random,2,0,0,bout tout tour pour lour dour hour sour your four foul fowl fool,sin_presupuesto,0.015228900010697544,0,0,0,,
+d3-044,3,ablation_random,3,0,0,bout pout port post host dost dust rust bust bast bait gait wait,sin_presupuesto,0.01469609999912791,0,0,0,,
+d3-044,3,ablation_hamming,1,1,1,bout bolt belt pelt,ok,0.00754429999506101,0,0,0,,
+d3-044,3,ablation_hamming,2,1,0,bout pout port pert pelt,ok,0.009646999998949468,0,0,0,,
+d3-044,3,ablation_hamming,3,1,0,bout pout poet post pest pelt,ok,0.012154399999417365,0,0,0,,
+d3-045,3,classical,0,1,1,vend vent cent cunt,ok,0.1327490000112448,0,0,0,181,
+d3-045,3,llm,1,0,0,vend went wont wonk wunk wunk cunk cunt,salto_ilegal,14.759894200018607,76,23,1,,
+d3-045,3,llm,2,0,0,vend vene venu cunt,palabra_inexistente,13.443191900005331,76,22,1,,
+d3-045,3,llm,3,0,0,vend vene cunt,palabra_inexistente,12.49589439999545,76,15,1,,
+d3-045,3,hybrid,1,0,0,vend wend went,sin_presupuesto,25.426722800009884,1267,24,12,,10
+d3-045,3,hybrid,2,0,0,vend wend went,sin_presupuesto,12.018704500020249,1260,24,12,,10
+d3-045,3,hybrid,3,0,0,vend wend went,sin_presupuesto,12.15767510002479,1267,24,12,,10
+d3-045,3,ablation_random,1,0,0,vend fend send lend tend mend wend weld wold wood good goop poop,sin_presupuesto,0.0024473000084981322,0,0,0,,
+d3-045,3,ablation_random,2,0,0,vend veld geld meld mead read lead leak peak weak weal heal zeal,sin_presupuesto,0.002834699989762157,0,0,0,,
+d3-045,3,ablation_random,3,0,0,vend tend mend lend bend send sand rand land hand band bind bond,sin_presupuesto,0.0023975999793037772,0,0,0,,
+d3-045,3,ablation_hamming,1,1,1,vend vent cent cunt,ok,0.0007330999942496419,0,0,0,,
+d3-045,3,ablation_hamming,2,1,1,vend vent cent cunt,ok,0.0008336000028066337,0,0,0,,
+d3-045,3,ablation_hamming,3,1,1,vend vent cent cunt,ok,0.0007132999890018255,0,0,0,,
+d3-046,3,classical,0,1,1,each mach mash gash,ok,0.004809799982467666,0,0,0,25,
+d3-046,3,llm,1,0,0,each heat hate hast,salto_ilegal,14.713647800002946,77,29,1,,
+d3-046,3,llm,2,0,0,each cast cash gash,salto_ilegal,8.023778100003256,77,18,1,,
+d3-046,3,llm,3,0,0,each heat hate hast,salto_ilegal,53.58636360001401,77,120,1,,
+d3-046,3,hybrid,1,0,0,each etch itch,sin_presupuesto,27.860285400034627,903,38,12,,10
+d3-046,3,hybrid,2,0,0,each etch itch,sin_presupuesto,19.725169900018955,903,42,12,,10
+d3-046,3,hybrid,3,0,0,each etch itch,sin_presupuesto,20.017925799940713,903,41,12,,10
+d3-046,3,ablation_random,1,0,0,each etch itch inch incl encl ency envy,callejon_sin_salida,0.00142969997250475,0,0,0,,
+d3-046,3,ablation_random,2,0,0,each mach mace made mane pane pace face fate fame faze fare faro,sin_presupuesto,0.002627899986691773,0,0,0,,
+d3-046,3,ablation_random,3,0,0,each etch itch inch incl encl ency envy,callejon_sin_salida,0.0014586000179406255,0,0,0,,
+d3-046,3,ablation_hamming,1,1,1,each mach mash gash,ok,0.0006920000014360994,0,0,0,,
+d3-046,3,ablation_hamming,2,1,1,each mach mash gash,ok,0.0005827000131830573,0,0,0,,
+d3-046,3,ablation_hamming,3,1,1,each mach mash gash,ok,0.000578600011067465,0,0,0,,
+d3-047,3,classical,0,1,1,bath bash bush lush,ok,0.016088100004708394,0,0,0,87,
+d3-047,3,llm,1,0,0,bath bath bath bath bath bath bush lush,salto_ilegal,15.73203799998737,76,29,1,,
+d3-047,3,llm,2,0,0,bath bath bath bush lush,salto_ilegal,8.864472799992654,76,20,1,,
+d3-047,3,llm,3,0,0,bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath bath,salto_ilegal,61.62794629999553,76,120,1,,
+d3-047,3,hybrid,1,0,0,bath path pith pity pita pica pick nick nice rice rise,sin_presupuesto,46.973484699905384,1089,28,12,,2
+d3-047,3,hybrid,2,0,0,bath path pith pity pita pica pick kick nick nice rice rise rose,sin_presupuesto,22.527094399993075,1090,28,12,,0
+d3-047,3,hybrid,3,0,0,bath path pith pity pita pica pick lick,sin_presupuesto,15.8737082000589,1128,28,12,,5
+d3-047,3,ablation_random,1,0,0,bath both bosh cosh dosh dost host hose lose lase late lite kite,sin_presupuesto,0.0020932000188622624,0,0,0,,
+d3-047,3,ablation_random,2,0,0,bath bash wash rash dash cash hash hast vast past cast cant cunt,sin_presupuesto,0.0018060000147670507,0,0,0,,
+d3-047,3,ablation_random,3,1,0,bath path lath lash lush,ok,0.0005813999741803855,0,0,0,,
+d3-047,3,ablation_hamming,1,1,1,bath lath lash lush,ok,0.0005808999994769692,0,0,0,,
+d3-047,3,ablation_hamming,2,1,1,bath bash lash lush,ok,0.0006562999915331602,0,0,0,,
+d3-047,3,ablation_hamming,3,1,1,bath bash bush lush,ok,0.0007416000007651746,0,0,0,,
+d3-048,3,classical,0,1,1,haze laze lace lack,ok,0.03997810001601465,0,0,0,309,
+d3-048,3,llm,1,0,0,haze head lead lace lace lace lace lack,salto_ilegal,9.334376400016481,76,18,1,,
+d3-048,3,llm,2,0,0,haze hair hair lair lack,salto_ilegal,5.676499100023648,76,14,1,,
+d3-048,3,llm,3,0,0,haze hale lale lack,palabra_inexistente,4.685463400004664,76,12,1,,
+d3-048,3,hybrid,1,0,0,haze hare,sin_presupuesto,20.25818909998634,1390,24,12,,11
+d3-048,3,hybrid,2,0,0,haze hare,sin_presupuesto,12.16512610000791,1390,24,12,,11
+d3-048,3,hybrid,3,1,1,haze laze lace lack,ok,5.838095399987651,210,5,2,,0
+d3-048,3,ablation_random,1,0,0,haze raze rare race rape rake rage rave have pave pale pall pawl,sin_presupuesto,0.002336200006539002,0,0,0,,
+d3-048,3,ablation_random,2,0,0,haze daze dale wale wave gave save sale bale bake babe baby,callejon_sin_salida,0.0020834000024478883,0,0,0,,
+d3-048,3,ablation_random,3,0,0,haze hate hale male pale tale tape take tame same sane sank dank,sin_presupuesto,0.0023173999798018485,0,0,0,,
+d3-048,3,ablation_hamming,1,1,1,haze laze lace lack,ok,0.0009538999875076115,0,0,0,,
+d3-048,3,ablation_hamming,2,1,1,haze laze lace lack,ok,0.0004057000041939318,0,0,0,,
+d3-048,3,ablation_hamming,3,1,1,haze laze lace lack,ok,0.00039140001172199845,0,0,0,,
+d3-049,3,classical,0,1,1,flan flat feat fear,ok,0.011585600004764274,0,0,0,93,
+d3-049,3,llm,1,0,0,flan lane lame ferm fear,salto_ilegal,8.38738229998853,77,14,1,,
+d3-049,3,llm,2,0,0,flan flat flat fart fear,salto_ilegal,5.475226600014139,77,11,1,,
+d3-049,3,llm,3,0,0,flan flit flit feet fear,salto_ilegal,6.8324082999897655,77,15,1,,
+d3-049,3,hybrid,1,0,0,flan flap flip clip clap,sin_presupuesto,28.387694599980023,1142,34,12,,8
+d3-049,3,hybrid,2,1,0,flan flap flip flit flat frat feat fear,ok,18.027801600052044,751,21,8,,2
+d3-049,3,hybrid,3,0,0,flan flap flip flit flat flax flag flaw flay fray frat feat,sin_presupuesto,35.36592420001398,1103,32,12,,1
+d3-049,3,ablation_random,1,0,0,flan plan elan clan clad clap clam glam glad goad goal goat govt,sin_presupuesto,0.0013904999941587448,0,0,0,,
+d3-049,3,ablation_random,2,0,0,flan flat flab flak flap slap slab swab sway spay span swan swam,sin_presupuesto,0.0018709000141825527,0,0,0,,
+d3-049,3,ablation_random,3,0,0,flan flap flaw flak flax flat flit flip slip ship shim whim whip,sin_presupuesto,0.0012431999784894288,0,0,0,,
+d3-049,3,ablation_hamming,1,1,0,flan flap flag flab flaw flak flay flax flat feat fear,ok,0.0013032999995630234,0,0,0,,
+d3-049,3,ablation_hamming,2,1,0,flan flax flag flak flap flay flab flaw flat feat fear,ok,0.0014042999828234315,0,0,0,,
+d3-049,3,ablation_hamming,3,1,0,flan flaw flak flag flax flat feat fear,ok,0.001526599982753396,0,0,0,,
+d3-050,3,classical,0,1,1,poll moll mall mail,ok,0.026349699997808784,0,0,0,200,
+d3-050,3,llm,1,0,0,poll potl mont mail,palabra_inexistente,5.666195099998731,76,11,1,,
+d3-050,3,llm,2,0,0,poll palm mapl mail,salto_ilegal,3.675030299986247,76,10,1,,
+d3-050,3,llm,3,0,0,poll mail,salto_ilegal,4.664581699995324,76,12,1,,
+d3-050,3,hybrid,1,0,0,poll pool poor door,sin_presupuesto,38.05879219993949,1184,40,12,,9
+d3-050,3,hybrid,2,0,0,poll pool poor door,sin_presupuesto,35.74543420004193,1220,40,12,,9
+d3-050,3,hybrid,3,0,0,poll,sin_presupuesto,20.006938900012756,1248,36,12,,12
+d3-050,3,ablation_random,1,1,0,poll loll moll mall mail,ok,0.0017043999978341162,0,0,0,,
+d3-050,3,ablation_random,2,0,0,poll boll bole role rope pope lope lobe love lone loge luge lure,sin_presupuesto,0.003296999988378957,0,0,0,,
+d3-050,3,ablation_random,3,0,0,poll pull gull gulf guff duff luff cuff puff huff buff muff ruff,sin_presupuesto,0.002022700005909428,0,0,0,,
+d3-050,3,ablation_hamming,1,1,1,poll pall pail mail,ok,0.0006927000067662448,0,0,0,,
+d3-050,3,ablation_hamming,2,1,1,poll moll mall mail,ok,0.0006546000076923519,0,0,0,,
+d3-050,3,ablation_hamming,3,1,1,poll pall pail mail,ok,0.0006950999959371984,0,0,0,,
+d4-051,4,classical,0,1,1,weed wend wind wine vine,ok,0.10638489999109879,0,0,0,576,
+d4-051,4,llm,1,0,0,weed weet veet vein vine,palabra_inexistente,7.924939799995627,76,13,1,,
+d4-051,4,llm,2,0,0,weed vine,salto_ilegal,7.013888199988287,76,16,1,,
+d4-051,4,llm,3,0,0,weed wean wean wain vain vine,salto_ilegal,6.351430599985179,76,16,1,,
+d4-051,4,hybrid,1,0,0,weed wend went vent lent rent,sin_presupuesto,27.671100700012175,1191,25,12,,7
+d4-051,4,hybrid,2,0,0,weed wend went vent lent rent rend,sin_presupuesto,15.387395499972627,1188,25,12,,6
+d4-051,4,hybrid,3,0,0,weed,sin_presupuesto,12.108506899996428,1188,24,12,,12
+d4-051,4,ablation_random,1,0,0,weed ween week reek geek seek leek leak peak teak teal deal dean,sin_presupuesto,0.002133899979526177,0,0,0,,
+d4-051,4,ablation_random,2,0,0,weed feed deed dead dean deal seal teal tell tall ball bawl bowl,sin_presupuesto,0.0021840999834239483,0,0,0,,
+d4-051,4,ablation_random,3,0,0,weed ween wean wear gear pear rear tear bear beam berm perm term,sin_presupuesto,0.002011399978073314,0,0,0,,
+d4-051,4,ablation_hamming,1,1,1,weed wend wind wine vine,ok,0.0011753000144381076,0,0,0,,
+d4-051,4,ablation_hamming,2,1,0,weed wend vend vent gent gene gone bone done dine vine,ok,0.002418399992166087,0,0,0,,
+d4-051,4,ablation_hamming,3,1,1,weed wend wind wine vine,ok,0.0009867000044323504,0,0,0,,
+d4-052,4,classical,0,1,1,rung runt rent rest nest,ok,0.09404180001001805,0,0,0,535,
+d4-052,4,llm,1,0,0,rung runn rent nest,palabra_inexistente,6.085578899976099,77,10,1,,
+d4-052,4,llm,2,0,0,rung runn runt nunt nest,palabra_inexistente,5.857406199997058,77,14,1,,
+d4-052,4,llm,3,0,0,rung runn rent nest,palabra_inexistente,4.537367000011727,77,10,1,,
+d4-052,4,hybrid,1,0,0,rung rang,sin_presupuesto,24.19996779997018,1184,43,12,,11
+d4-052,4,hybrid,2,0,0,rung rang,sin_presupuesto,16.865985099895624,1184,41,12,,11
+d4-052,4,hybrid,3,0,0,rung rang,sin_presupuesto,17.704781499982346,1184,44,12,,11
+d4-052,4,ablation_random,1,0,0,rung rune runt aunt cunt curt curl curb cure lure lore gore yore,sin_presupuesto,0.003618499991716817,0,0,0,,
+d4-052,4,ablation_random,2,0,0,rung rang tang hang fang sang bang bung bong bonk monk mock muck,sin_presupuesto,0.005418900022050366,0,0,0,,
+d4-052,4,ablation_random,3,0,0,rung runt rent rant cant want waft wart wort wore core come comb,sin_presupuesto,0.0027775999915320426,0,0,0,,
+d4-052,4,ablation_hamming,1,1,1,rung runt rent rest nest,ok,0.0009423999872524291,0,0,0,,
+d4-052,4,ablation_hamming,2,1,1,rung runt rust rest nest,ok,0.0008766999817453325,0,0,0,,
+d4-052,4,ablation_hamming,3,1,1,rung runt rust rest nest,ok,0.0009538000158499926,0,0,0,,
+d4-053,4,classical,0,1,1,bout pout post posh push,ok,0.14437560000806116,0,0,0,767,
+d4-053,4,llm,1,0,0,bout push,salto_ilegal,5.17562180000823,76,8,1,,
+d4-053,4,llm,2,0,0,bout push,salto_ilegal,3.8719279000069946,76,10,1,,
+d4-053,4,llm,3,0,0,bout putt push,salto_ilegal,3.676934999995865,76,9,1,,
+d4-053,4,hybrid,1,0,0,bout pout pour hour tour sour spur spun shun stun stub stab scab,sin_presupuesto,46.73049059996265,1037,31,12,,0
+d4-053,4,hybrid,2,0,0,bout pout port post pose pore more mote,sin_presupuesto,29.373494199942797,1271,31,12,,5
+d4-053,4,hybrid,3,0,0,bout pout pour hour tour sour spur spud spun shun shut shit shim,sin_presupuesto,26.531636099971365,1060,32,12,,0
+d4-053,4,ablation_random,1,0,0,bout boat boot coot foot hoot loot lout lour tour tout pout gout,sin_presupuesto,0.001875999994808808,0,0,0,,
+d4-053,4,ablation_random,2,0,0,bout gout glut glue glee glen,callejon_sin_salida,0.0008246999932453036,0,0,0,,
+d4-053,4,ablation_random,3,0,0,bout lout lour dour doer dyer deer deem seem teem teen seen been,sin_presupuesto,0.002233599981991574,0,0,0,,
+d4-053,4,ablation_hamming,1,1,1,bout pout post posh push,ok,0.0007240000122692436,0,0,0,,
+d4-053,4,ablation_hamming,2,1,1,bout pout post posh push,ok,0.0007184999994933605,0,0,0,,
+d4-053,4,ablation_hamming,3,1,1,bout pout post posh push,ok,0.0006840999994892627,0,0,0,,
+d4-054,4,classical,0,1,1,navy nave nape nope node,ok,0.047813500015763566,0,0,0,297,
+d4-054,4,llm,1,0,0,navy name node,salto_ilegal,4.942474700015737,76,7,1,,
+d4-054,4,llm,2,0,0,navy nove node,palabra_inexistente,3.3693694999965373,76,8,1,,
+d4-054,4,llm,3,0,0,navy nove node,palabra_inexistente,3.848957500013057,76,11,1,,
+d4-054,4,hybrid,1,0,0,navy nary vary wary ward bard card hard hare,sin_presupuesto,45.500488699937705,1115,26,12,,4
+d4-054,4,hybrid,2,0,0,navy nary vary wary ward bard card hard hare,sin_presupuesto,25.855821200064383,1127,28,12,,4
+d4-054,4,hybrid,3,0,0,navy nary vary wary ward,sin_presupuesto,17.828097300080117,1108,26,12,,8
+d4-054,4,ablation_random,1,0,0,navy wavy wave ware tare bare mare maze male made mace mate mite,sin_presupuesto,0.005212499992921948,0,0,0,,
+d4-054,4,ablation_random,2,0,0,navy wavy wary wiry miry mire mite lite like kike dike dine zine,sin_presupuesto,0.0025619999796617776,0,0,0,,
+d4-054,4,ablation_random,3,0,0,navy nary vary very verb herb herd head bead lead dead mead meed,sin_presupuesto,0.0020970000186935067,0,0,0,,
+d4-054,4,ablation_hamming,1,1,1,navy nave nape nope node,ok,0.0009017999982461333,0,0,0,,
+d4-054,4,ablation_hamming,2,1,0,navy nave name nape nope node,ok,0.0010591000027488917,0,0,0,,
+d4-054,4,ablation_hamming,3,1,1,navy nave nape nope node,ok,0.0009397999965585768,0,0,0,,
+d4-055,4,classical,0,1,1,curb cure core coke poke,ok,0.07723409999744035,0,0,0,322,
+d4-055,4,llm,1,0,0,curb club poke,salto_ilegal,8.435311300010653,76,12,1,,
+d4-055,4,llm,2,0,0,curb burb purb poke,palabra_inexistente,6.189354599977378,76,12,1,,
+d4-055,4,llm,3,0,0,curb burb purb pork poke,palabra_inexistente,7.534793200000422,76,15,1,,
+d4-055,4,hybrid,1,0,0,curb curl hurl,sin_presupuesto,25.428178199974354,1064,39,12,,10
+d4-055,4,hybrid,2,0,0,curb curl hurl hull hell fell tell,sin_presupuesto,24.676036799995927,1123,32,12,,6
+d4-055,4,hybrid,3,0,0,curb curl hurl hull bull pull purl pure,sin_presupuesto,24.72029779999866,1136,32,12,,5
+d4-055,4,ablation_random,1,0,0,curb cure curd curt cert pert perv perk pork fork ford fond pond,sin_presupuesto,0.0023345999943558127,0,0,0,,
+d4-055,4,ablation_random,2,0,0,curb cure cute mute mule muse fuse fuss muss cuss wuss buss bass,sin_presupuesto,0.0021591999975498766,0,0,0,,
+d4-055,4,ablation_random,3,0,0,curb curt cult cunt hunt hung hunk gunk gonk conk honk hank hack,sin_presupuesto,0.0029334000137168914,0,0,0,,
+d4-055,4,ablation_hamming,1,1,1,curb cure core pore poke,ok,0.0010793000110425055,0,0,0,,
+d4-055,4,ablation_hamming,2,1,1,curb cure pure puke poke,ok,0.0009476999985054135,0,0,0,,
+d4-055,4,ablation_hamming,3,1,1,curb cure core pore poke,ok,0.0010204999998677522,0,0,0,,
+d4-056,4,classical,0,1,1,area aria arid grid grin,ok,0.0010977000056300312,0,0,0,10,
+d4-056,4,llm,1,0,0,area earl earn grin,salto_ilegal,7.4735156999959145,76,13,1,,
+d4-056,4,llm,2,0,0,area peep keep keep kain grin,salto_ilegal,5.663016000005882,76,15,1,,
+d4-056,4,llm,3,0,0,area carp,salto_ilegal,4.530685900012031,76,13,1,,
+d4-056,4,hybrid,1,0,0,area aria arid acid avid,sin_presupuesto,28.371187299955636,910,33,12,,8
+d4-056,4,hybrid,2,0,0,area aria arid acid avid,sin_presupuesto,15.912236000003759,910,33,12,,8
+d4-056,4,hybrid,3,0,0,area aria arid acid avid,sin_presupuesto,16.89096409996273,910,33,12,,8
+d4-056,4,ablation_random,1,0,0,area urea,callejon_sin_salida,0.00039010000182315707,0,0,0,,
+d4-056,4,ablation_random,2,0,0,area urea,callejon_sin_salida,0.0003035999834537506,0,0,0,,
+d4-056,4,ablation_random,3,1,1,area aria arid grid grin,ok,0.000678999989759177,0,0,0,,
+d4-056,4,ablation_hamming,1,1,1,area aria arid grid grin,ok,0.0004909999843221158,0,0,0,,
+d4-056,4,ablation_hamming,2,1,1,area aria arid grid grin,ok,0.0004631000047083944,0,0,0,,
+d4-056,4,ablation_hamming,3,1,1,area aria arid grid grin,ok,0.0004177000082563609,0,0,0,,
+d4-057,4,classical,0,1,1,mote mole moll foll fowl,ok,0.12080400000559166,0,0,0,829,
+d4-057,4,llm,1,0,0,mote noct fowl,palabra_inexistente,7.950657400011551,77,15,1,,
+d4-057,4,llm,2,0,0,mote note noth fall fowl,palabra_inexistente,4.514808700012509,77,13,1,,
+d4-057,4,llm,3,0,0,mote meat faet fowl,salto_ilegal,4.171653600002173,77,12,1,,
+d4-057,4,hybrid,1,0,0,mote,sin_presupuesto,35.778513200057205,1368,86,12,,12
+d4-057,4,hybrid,2,0,0,mote,sin_presupuesto,48.67110819998197,1368,91,12,,12
+d4-057,4,hybrid,3,0,0,mote,sin_presupuesto,49.280768400087254,1368,86,12,,12
+d4-057,4,ablation_random,1,0,0,mote mode more mere here sere sure sire wire lire lira,callejon_sin_salida,0.003188300004694611,0,0,0,,
+d4-057,4,ablation_random,2,0,0,mote move mope hope home homo hobo,callejon_sin_salida,0.0013487999967765063,0,0,0,,
+d4-057,4,ablation_random,3,0,0,mote more mire mite cite rite ride rime lime lice rice vice dice,sin_presupuesto,0.002805099997203797,0,0,0,,
+d4-057,4,ablation_hamming,1,1,0,mote mode moue mope dope dose nose nosy posy poly poll foll fowl,ok,0.004040800005896017,0,0,0,,
+d4-057,4,ablation_hamming,2,1,0,mote note nose nosh dosh dost lost loot foot fool fowl,ok,0.0025531999999657273,0,0,0,,
+d4-057,4,ablation_hamming,3,0,0,mote vote note none pone pore fore fort ford fora fork folk foll,sin_presupuesto,0.0037346000026445836,0,0,0,,
+d4-058,4,classical,0,1,1,yelp yell tell till tile,ok,0.43952149999677204,0,0,0,270,
+d4-058,4,llm,1,0,0,yelp ylip tile,palabra_inexistente,8.259552200004691,77,11,1,,
+d4-058,4,llm,2,0,0,yelp yeel teel tile,palabra_inexistente,5.994695800007321,77,11,1,,
+d4-058,4,llm,3,0,0,yelp yeel tile,palabra_inexistente,3.845212900021579,77,8,1,,
+d4-058,4,hybrid,1,1,0,yelp yell tell tall tali tale tile,ok,24.06003429996781,454,14,5,,0
+d4-058,4,hybrid,2,1,0,yelp yell tell tall tali tale tile,ok,8.188806299993303,454,14,5,,0
+d4-058,4,hybrid,3,1,0,yelp yell tell tall tali tale tile,ok,7.825758399994811,454,14,5,,0
+d4-058,4,ablation_random,1,0,0,yelp kelp help heap heal peal weal wean mean bean beat blat brat,sin_presupuesto,0.0023227999918162823,0,0,0,,
+d4-058,4,ablation_random,2,0,0,yelp help held helm hell cell yell dell doll dill fill gill kill,sin_presupuesto,0.0022680999827571213,0,0,0,,
+d4-058,4,ablation_random,3,0,0,yelp kelp help held meld mead mend fend pend rend rind mind find,sin_presupuesto,0.0023129000037442893,0,0,0,,
+d4-058,4,ablation_hamming,1,1,0,yelp kelp help held veld geld gild wild wile tile,ok,0.0020499000092968345,0,0,0,,
+d4-058,4,ablation_hamming,2,1,0,yelp help hell tell till tile,ok,0.0012186999956611544,0,0,0,,
+d4-058,4,ablation_hamming,3,1,0,yelp kelp help held hold hole tole tile,ok,0.001573899993672967,0,0,0,,
+d4-059,4,classical,0,1,1,dirt dint dent bent belt,ok,0.10500070001580752,0,0,0,568,
+d4-059,4,llm,1,0,0,dirt sirt birt belt,palabra_inexistente,7.946008800005075,76,11,1,,
+d4-059,4,llm,2,0,0,dirt bird birt belt,salto_ilegal,6.0044572000042535,76,10,1,,
+d4-059,4,llm,3,0,0,dirt bird birt belt,salto_ilegal,4.026437900000019,76,10,1,,
+d4-059,4,hybrid,1,0,0,dirt dire dive hive live like lime limb,sin_presupuesto,43.92490890008048,1158,45,12,,5
+d4-059,4,hybrid,2,0,0,dirt dire dive hive live love lope lobe robe rove,sin_presupuesto,27.031599400012055,1211,25,12,,3
+d4-059,4,hybrid,3,0,0,dirt dire dive live like lime,sin_presupuesto,15.690913000027649,1260,25,12,,7
+d4-059,4,ablation_random,1,0,0,dirt dire lire lime limo lino vino wino wink mink mine pine cine,sin_presupuesto,0.001833700021961704,0,0,0,,
+d4-059,4,ablation_random,2,0,0,dirt dict dist fist gist hist hilt kilt milt lilt tilt tint mint,sin_presupuesto,0.002593000011984259,0,0,0,,
+d4-059,4,ablation_random,3,0,0,dirt diet duet suet supt suit quit quot,callejon_sin_salida,0.0011652999965008348,0,0,0,,
+d4-059,4,ablation_hamming,1,1,0,dirt girt gilt kilt jilt wilt welt belt,ok,0.0012495999981183559,0,0,0,,
+d4-059,4,ablation_hamming,2,1,0,dirt girt gilt wilt welt belt,ok,0.0009500999876763672,0,0,0,,
+d4-059,4,ablation_hamming,3,1,0,dirt dict duct dust bust best belt,ok,0.001381099980790168,0,0,0,,
+d4-060,4,classical,0,1,1,wits with wish wash bash,ok,0.005155399994691834,0,0,0,38,
+d4-060,4,llm,1,0,0,wits bits bits bass bash,palabra_inexistente,6.354801699984819,77,13,1,,
+d4-060,4,llm,2,0,0,wits wits wits wits wits wits wits bait bash,salto_ilegal,9.038214999978663,77,26,1,,
+d4-060,4,llm,3,0,0,wits wits wits wits wits bats bass bash,salto_ilegal,9.857500700018136,77,23,1,,
+d4-060,4,hybrid,1,0,0,wits,sin_presupuesto,16.08463649993064,900,28,12,,12
+d4-060,4,hybrid,2,0,0,wits,sin_presupuesto,17.49417219994939,900,39,12,,12
+d4-060,4,hybrid,3,0,0,wits,sin_presupuesto,13.189388399972813,900,30,12,,12
+d4-060,4,ablation_random,1,0,0,wits with pith kith kite site sate sale hale male malt salt halt,sin_presupuesto,0.0019706999883055687,0,0,0,,
+d4-060,4,ablation_random,2,0,0,wits with pith path oath oats,callejon_sin_salida,0.001010699983453378,0,0,0,,
+d4-060,4,ablation_random,3,0,0,wits with wish wist list hist hilt hint pint tint dint dist disc,sin_presupuesto,0.001968299999134615,0,0,0,,
+d4-060,4,ablation_hamming,1,1,1,wits with wish wash bash,ok,0.0006762999983038753,0,0,0,,
+d4-060,4,ablation_hamming,2,1,1,wits with wish wash bash,ok,0.0006202000076882541,0,0,0,,
+d4-060,4,ablation_hamming,3,1,1,wits with wish wash bash,ok,0.0006375999946612865,0,0,0,,
+d4-061,4,classical,0,1,1,haul hall call cull cult,ok,0.030683500022860244,0,0,0,212,
+d4-061,4,llm,1,0,0,haul haul haul haul haul cult,salto_ilegal,6.958826099988073,76,12,1,,
+d4-061,4,llm,2,0,0,haul haul haul haul hurt hurl cult,salto_ilegal,6.332795299997088,76,17,1,,
+d4-061,4,llm,3,0,0,haul haul haul haul hool hool hult cult,salto_ilegal,7.552757099998416,76,19,1,,
+d4-061,4,hybrid,1,0,0,haul hall hail sail rail rain gain,sin_presupuesto,30.721214200020768,1201,36,12,,6
+d4-061,4,hybrid,2,0,0,haul hall,sin_presupuesto,21.062751599994954,1235,45,12,,11
+d4-061,4,hybrid,3,0,0,haul hall,sin_presupuesto,21.881385199987562,1235,44,12,,11
+d4-061,4,ablation_random,1,0,0,haul maul mail marl earl earn tarn tare tale tape rape rare race,sin_presupuesto,0.002890000003390014,0,0,0,,
+d4-061,4,ablation_random,2,0,0,haul hall hull mull gull lull lulu luau,callejon_sin_salida,0.0017401000077370554,0,0,0,,
+d4-061,4,ablation_random,3,0,0,haul hail fail tail sail mail rail jail pail bail ball bull gull,sin_presupuesto,0.0024797999940346926,0,0,0,,
+d4-061,4,ablation_hamming,1,0,0,haul hall halt hilt gilt lilt kilt silt tilt milt wilt welt belt,sin_presupuesto,0.003118299995549023,0,0,0,,
+d4-061,4,ablation_hamming,2,0,0,haul hall halt salt silt milt lilt wilt gilt hilt jilt tilt kilt,sin_presupuesto,0.0030974000110290945,0,0,0,,
+d4-061,4,ablation_hamming,3,1,1,haul hall call cull cult,ok,0.0010082000226248056,0,0,0,,
+d4-062,4,classical,0,1,1,gout bout bolt colt cult,ok,0.054624700016574934,0,0,0,233,
+d4-062,4,llm,1,0,0,gout boot coot cult,salto_ilegal,8.50206219998654,77,12,1,,
+d4-062,4,llm,2,0,0,gout cult,salto_ilegal,12.518392600002699,77,23,1,,
+d4-062,4,llm,3,0,0,gout cult,salto_ilegal,11.047997099987697,77,23,1,,
+d4-062,4,hybrid,1,0,0,gout lout rout root hoot hood hold holy hole,sin_presupuesto,38.37498200000846,1155,27,12,,4
+d4-062,4,hybrid,2,0,0,gout lout rout root hoot hood hold hole,sin_presupuesto,14.84639540014905,1160,26,12,,5
+d4-062,4,hybrid,3,0,0,gout lout rout root hoot,sin_presupuesto,11.856531499972334,1176,26,12,,8
+d4-062,4,ablation_random,1,0,0,gout rout roue rode ride bide aide side site kite cite rite ripe,sin_presupuesto,0.0018965000053867698,0,0,0,,
+d4-062,4,ablation_random,2,1,0,gout bout boat bolt colt cult,ok,0.0007751999946776778,0,0,0,,
+d4-062,4,ablation_random,3,0,0,gout govt goat moat moot toot trot troy tron trod trad grad gram,sin_presupuesto,0.0016863000055309385,0,0,0,,
+d4-062,4,ablation_hamming,1,1,0,gout rout tout toot coot colt cult,ok,0.0014947000017855316,0,0,0,,
+d4-062,4,ablation_hamming,2,1,1,gout bout bolt colt cult,ok,0.0009482000023126602,0,0,0,,
+d4-062,4,ablation_hamming,3,1,0,gout govt goat coat colt cult,ok,0.0010812999971676618,0,0,0,,
+d4-063,4,classical,0,1,1,gape cape case cash dash,ok,0.043365899997297674,0,0,0,418,
+d4-063,4,llm,1,0,0,gape gage dage dash,palabra_inexistente,5.142676300019957,77,10,1,,
+d4-063,4,llm,2,0,0,gape gapf gasp dasp dash,palabra_inexistente,5.358920900005614,77,14,1,,
+d4-063,4,llm,3,0,0,gape gapf gasp dasp dash,palabra_inexistente,4.844014100002823,77,14,1,,
+d4-063,4,hybrid,1,0,0,gape gate late lade lave nave have hare,sin_presupuesto,42.57206909992965,1304,30,12,,5
+d4-063,4,hybrid,2,0,0,gape gate late lade lave nave have hare,sin_presupuesto,14.854157199908514,1314,29,12,,5
+d4-063,4,hybrid,3,0,0,gape gate rate mate,sin_presupuesto,17.016559799958486,1346,24,12,,9
+d4-063,4,ablation_random,1,0,0,gape cape care cane sane sans sank bank bang pang fang tang sang,sin_presupuesto,0.0018409999902360141,0,0,0,,
+d4-063,4,ablation_random,2,0,0,gape tape take tame fame fave eave wave rave lave lase lane pane,sin_presupuesto,0.0017952999914996326,0,0,0,,
+d4-063,4,ablation_random,3,0,0,gape gaze daze dace date dote rote roue moue mole mote mete mute,sin_presupuesto,0.0018914999964181334,0,0,0,,
+d4-063,4,ablation_hamming,1,1,1,gape cape case cash dash,ok,0.0010036999883595854,0,0,0,,
+d4-063,4,ablation_hamming,2,0,0,gape tape take tame dame damp damn darn dare dark dart daft deft,sin_presupuesto,0.002285700000356883,0,0,0,,
+d4-063,4,ablation_hamming,3,0,0,gape gaze daze dace dame damp damn darn dart daft haft hast hash,sin_presupuesto,0.0021729000145569444,0,0,0,,
+d4-064,4,classical,0,1,1,whee whew chew clew claw,ok,0.02360640000551939,0,0,0,178,
+d4-064,4,llm,1,0,0,whee when week wake wale wale claw,salto_ilegal,8.483765399985714,77,17,1,,
+d4-064,4,llm,2,0,0,whee claw,salto_ilegal,3.1999582999851555,77,9,1,,
+d4-064,4,llm,3,0,0,whee weal weal weal weal wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale wale,salto_ilegal,42.363911699998425,77,120,1,,
+d4-064,4,hybrid,1,0,0,whee whet whit whip whir whiz whim wham sham,sin_presupuesto,40.73941570002353,1022,36,12,,4
+d4-064,4,hybrid,2,0,0,whee whet whit whip whir whiz,sin_presupuesto,20.526743399968836,1055,36,12,,7
+d4-064,4,hybrid,3,0,0,whee whet whit whip,sin_presupuesto,16.172102499956964,1065,36,12,,9
+d4-064,4,ablation_random,1,0,0,whee whet whew thew thaw that twat twit twig twin thin shin skin,sin_presupuesto,0.0012227999977767467,0,0,0,,
+d4-064,4,ablation_random,2,0,0,whee whet what ghat phat peat beat feat feet feel peel keel reel,sin_presupuesto,0.0012323999835643917,0,0,0,,
+d4-064,4,ablation_random,3,0,0,whee whet what ghat gnat gnaw,callejon_sin_salida,0.0005633000109810382,0,0,0,,
+d4-064,4,ablation_hamming,1,1,1,whee whew chew clew claw,ok,0.00047709999489597976,0,0,0,,
+d4-064,4,ablation_hamming,2,1,1,whee whew chew clew claw,ok,0.0004208000027574599,0,0,0,,
+d4-064,4,ablation_hamming,3,1,1,whee whew chew clew claw,ok,0.0004178000090178102,0,0,0,,
+d4-065,4,classical,0,1,1,fork fore fire wire wide,ok,0.07490760000655428,0,0,0,708,
+d4-065,4,llm,1,0,0,fork hook lock loaf load wide,salto_ilegal,6.627531700010877,76,12,1,,
+d4-065,4,llm,2,0,0,fork hour howl will wide,salto_ilegal,4.702186700014863,76,11,1,,
+d4-065,4,llm,3,0,0,fork hook look lock wide,salto_ilegal,5.525265200005379,76,16,1,,
+d4-065,4,hybrid,1,0,0,fork ford form norm dorm dory gory gore more mote,sin_presupuesto,46.89911289999145,1126,42,12,,3
+d4-065,4,hybrid,2,0,0,fork ford form norm dorm dory gory gore more mote mode node note,sin_presupuesto,22.867362699995283,1119,29,12,,0
+d4-065,4,hybrid,3,0,0,fork ford form norm dorm dory gory gore more mote,sin_presupuesto,21.06839780000155,1152,47,12,,3
+d4-065,4,ablation_random,1,0,0,fork fort fore bore bone cone conk gonk gone zone tone pone pong,sin_presupuesto,0.002230499987490475,0,0,0,,
+d4-065,4,ablation_random,2,0,0,fork fora fore core come coma comp coup soup souk sock dock mock,sin_presupuesto,0.0023446999839507043,0,0,0,,
+d4-065,4,ablation_random,3,0,0,fork work cork dork dirk dark lark bark nark park para papa pupa,sin_presupuesto,0.0023444000107701868,0,0,0,,
+d4-065,4,ablation_hamming,1,1,1,fork work wore wire wide,ok,0.0009785000002011657,0,0,0,,
+d4-065,4,ablation_hamming,2,1,1,fork fore fire wire wide,ok,0.0009683000098448247,0,0,0,,
+d4-065,4,ablation_hamming,3,1,1,fork fore fire wire wide,ok,0.0009390999912284315,0,0,0,,
+d4-066,4,classical,0,1,1,fumy fume fame same safe,ok,0.021672100003343076,0,0,0,123,
+d4-066,4,llm,1,0,0,fumy fume fume fume fume fume fume safe,salto_ilegal,12.49504710000474,78,24,1,,
+d4-066,4,llm,2,0,0,fumy safe,salto_ilegal,4.675790400011465,78,10,1,,
+d4-066,4,llm,3,0,0,fumy safe,salto_ilegal,4.676301700004842,78,10,1,,
+d4-066,4,hybrid,1,1,1,fumy fume fame same safe,ok,15.714573699980974,337,16,4,,1
+d4-066,4,hybrid,2,1,1,fumy fume fame same safe,ok,4.496283000014955,259,8,3,,0
+d4-066,4,hybrid,3,1,0,fumy fume fame game same safe,ok,8.657629199995426,358,10,4,,0
+d4-066,4,ablation_random,1,0,0,fumy fume fame fave fade fare fore lore wore word ward warm worm,sin_presupuesto,0.0013065999955870211,0,0,0,,
+d4-066,4,ablation_random,2,0,0,fumy fume fame face fave fake take make mate fate bate bare tare,sin_presupuesto,0.001904699980514124,0,0,0,,
+d4-066,4,ablation_random,3,0,0,fumy fury jury bury burr burl furl hurl curl purl purr pure pore,sin_presupuesto,0.0015401999989990145,0,0,0,,
+d4-066,4,ablation_hamming,1,1,1,fumy fume fame same safe,ok,0.0006160000048112124,0,0,0,,
+d4-066,4,ablation_hamming,2,1,1,fumy fume fame same safe,ok,0.00044460000935941935,0,0,0,,
+d4-066,4,ablation_hamming,3,1,1,fumy fume fame same safe,ok,0.00044579998939298093,0,0,0,,
+d4-067,4,classical,0,1,1,sink sank sane sake rake,ok,0.08623830002034083,0,0,0,614,
+d4-067,4,llm,1,0,0,sink sink sink sink sink sink sink rake,salto_ilegal,8.970541399990907,76,17,1,,
+d4-067,4,llm,2,0,0,sink sick scik race rake,palabra_inexistente,5.670494299993152,76,13,1,,
+d4-067,4,llm,3,0,0,sink sink sink sink rake,salto_ilegal,4.704812700016191,76,11,1,,
+d4-067,4,hybrid,1,1,0,sink rink rank rack race rake,ok,17.85039320003125,419,8,4,,0
+d4-067,4,hybrid,2,0,0,sink rink rank rang,sin_presupuesto,21.040236599976197,1220,37,12,,9
+d4-067,4,hybrid,3,0,0,sink rink rank rang,sin_presupuesto,16.03625629999442,1220,35,12,,9
+d4-067,4,ablation_random,1,0,0,sink oink jink wink mink mick tick lick pick hick dick nick wick,sin_presupuesto,0.002143399993656203,0,0,0,,
+d4-067,4,ablation_random,2,0,0,sink sing ring rang tang ting tint tilt silt milt jilt kilt wilt,sin_presupuesto,0.0023930000024847686,0,0,0,,
+d4-067,4,ablation_random,3,0,0,sink mink mint mine mime meme mete mute mate gate gite give jive,sin_presupuesto,0.0019288999901618809,0,0,0,,
+d4-067,4,ablation_hamming,1,1,1,sink sine sane sake rake,ok,0.0009180000051856041,0,0,0,,
+d4-067,4,ablation_hamming,2,1,1,sink sine sane sake rake,ok,0.0009083000186365098,0,0,0,,
+d4-067,4,ablation_hamming,3,1,0,sink rink rank rang rant raft rapt rape rake,ok,0.002106100000673905,0,0,0,,
+d4-068,4,classical,0,1,1,feud fend find fine fife,ok,0.03663300001062453,0,0,0,230,
+d4-068,4,llm,1,0,0,feud fife,salto_ilegal,6.5044520999945235,77,11,1,,
+d4-068,4,llm,2,0,0,feud feed feed fife,salto_ilegal,4.177483500010567,77,10,1,,
+d4-068,4,llm,3,0,0,feud feed feed fife,salto_ilegal,3.513275200006319,77,10,1,,
+d4-068,4,hybrid,1,0,0,feud fend pend send sent pent pint lint lent rent rend,sin_presupuesto,57.60550260002492,1154,34,12,,2
+d4-068,4,hybrid,2,0,0,feud fend pend send sent vent pent rent rend tend,sin_presupuesto,33.43777500005672,1155,40,12,,3
+d4-068,4,hybrid,3,0,0,feud fend send sent pent pend rend rent lent went,sin_presupuesto,26.260451199981617,1177,26,12,,3
+d4-068,4,ablation_random,1,0,0,feud feed deed dead dean lean loan lorn loon loot lout bout rout,sin_presupuesto,0.0024550000089220703,0,0,0,,
+d4-068,4,ablation_random,2,0,0,feud fend vend rend rent dent deft daft waft watt want cant cont,sin_presupuesto,0.002126400009728968,0,0,0,,
+d4-068,4,ablation_random,3,0,0,feud feed feel keel keen keep kelp help hell fell tell well cell,sin_presupuesto,0.0018336000212002546,0,0,0,,
+d4-068,4,ablation_hamming,1,1,0,feud feed fend find fine fife,ok,0.0009603000071365386,0,0,0,,
+d4-068,4,ablation_hamming,2,1,1,feud fend find fine fife,ok,0.0007244999869726598,0,0,0,,
+d4-068,4,ablation_hamming,3,1,0,feud feed feel fuel full fill file fife,ok,0.0015279999934136868,0,0,0,,
+d4-069,4,classical,0,1,1,nary navy nave fave fade,ok,0.045844299980672076,0,0,0,273,
+d4-069,4,llm,1,0,0,nary pare fade,salto_ilegal,5.2940952999924775,77,9,1,,
+d4-069,4,llm,2,0,0,nary mary fair fade,palabra_inexistente,3.513698700000532,77,9,1,,
+d4-069,4,llm,3,0,0,nary mary fair fade,palabra_inexistente,3.340687199990498,77,9,1,,
+d4-069,4,hybrid,1,0,0,nary vary wary ward word worn warn warm ware,sin_presupuesto,35.7078227000311,1113,26,12,,4
+d4-069,4,hybrid,2,0,0,nary vary wary ward word worn warn warm ware hare,sin_presupuesto,17.21086849994026,1132,26,12,,3
+d4-069,4,hybrid,3,0,0,nary vary wary ward,sin_presupuesto,11.670251900039148,1127,25,12,,9
+d4-069,4,ablation_random,1,0,0,nary vary very verb herb hero zero,callejon_sin_salida,0.0011905999854207039,0,0,0,,
+d4-069,4,ablation_random,2,0,0,nary nark hark bark back buck bock book boon goon good mood wood,sin_presupuesto,0.002289800002472475,0,0,0,,
+d4-069,4,ablation_random,3,0,0,nary wary wart warm warn darn dart hart hare hake hate mate gate,sin_presupuesto,0.0021278999920468777,0,0,0,,
+d4-069,4,ablation_hamming,1,1,0,nary vary wary ware fare fade,ok,0.0012120999745093286,0,0,0,,
+d4-069,4,ablation_hamming,2,1,0,nary nark hark hare fare fade,ok,0.0012302000250201672,0,0,0,,
+d4-069,4,ablation_hamming,3,1,1,nary wary ware wade fade,ok,0.001008600025670603,0,0,0,,
+d4-070,4,classical,0,1,1,lace lack pack peck peek,ok,0.10066139997798018,0,0,0,612,
+d4-070,4,llm,1,0,0,lace peek,salto_ilegal,3.4064817000180483,76,4,1,,
+d4-070,4,llm,2,0,0,lace leak peek,salto_ilegal,2.673992099997122,76,7,1,,
+d4-070,4,llm,3,0,0,lace keel keep keep peek,salto_ilegal,4.189108699996723,76,11,1,,
+d4-070,4,hybrid,1,0,0,lace,sin_presupuesto,13.675494000053732,1344,24,12,,12
+d4-070,4,hybrid,2,0,0,lace,sin_presupuesto,10.676390300068306,1344,24,12,,12
+d4-070,4,hybrid,3,0,0,lace,sin_presupuesto,10.005962100083707,1344,24,12,,12
+d4-070,4,ablation_random,1,0,0,lace late gate gite cite mite bite bide bile bale bate byte byre,sin_presupuesto,0.002007300005061552,0,0,0,,
+d4-070,4,ablation_random,2,0,0,lace dace date mate mute jute cute cite gite gate gape cape rape,sin_presupuesto,0.0017051999748218805,0,0,0,,
+d4-070,4,ablation_random,3,0,0,lace lice live like hike kike kite kith with pith path oath lath,sin_presupuesto,0.0016593000036664307,0,0,0,,
+d4-070,4,ablation_hamming,1,1,1,lace pace pack peck peek,ok,0.0008142000006046146,0,0,0,,
+d4-070,4,ablation_hamming,2,1,1,lace lack pack peck peek,ok,0.000801000016508624,0,0,0,,
+d4-070,4,ablation_hamming,3,1,1,lace pace pack peck peek,ok,0.0007801000028848648,0,0,0,,
+d4-071,4,classical,0,1,1,koan loan lean leap reap,ok,0.016004800010705367,0,0,0,116,
+d4-071,4,llm,1,0,0,knee main rain ramp ramp rapt rapd reap,inicio_incorrecto,18.033796300005633,77,46,1,,
+d4-071,4,llm,2,0,0,rant rapt rape peep peek,inicio_incorrecto,29.62910840002587,77,83,1,,
+d4-071,4,llm,3,0,0,koin loan peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal peal,inicio_incorrecto,48.39449490001425,77,120,1,,
+d4-071,4,hybrid,1,0,0,koan roan road rood root room loom,sin_presupuesto,39.57083239997155,1111,51,12,,6
+d4-071,4,hybrid,2,0,0,koan roan road rood root roof room loom,sin_presupuesto,26.734199200029252,1094,44,12,,5
+d4-071,4,hybrid,3,1,0,koan roan road goad load loan loaf leaf leap reap,ok,22.86798519999138,695,20,8,,0
+d4-071,4,ablation_random,1,0,0,koan moan roan roar road goad grad gran bran brat beat best beet,sin_presupuesto,0.0020955000072717667,0,0,0,,
+d4-071,4,ablation_random,2,1,0,koan loan loam loaf leaf leap reap,ok,0.0008951000054366887,0,0,0,,
+d4-071,4,ablation_random,3,0,0,koan loan moan mean dean lean jean bean bead bend pend vend lend,sin_presupuesto,0.001997299987124279,0,0,0,,
+d4-071,4,ablation_hamming,1,1,1,koan roan roar rear reap,ok,0.0007486999966204166,0,0,0,,
+d4-071,4,ablation_hamming,2,1,1,koan roan roar rear reap,ok,0.0007141999958548695,0,0,0,,
+d4-071,4,ablation_hamming,3,1,1,koan roan roam ream reap,ok,0.0007261999999172986,0,0,0,,
+d4-072,4,classical,0,1,1,clef clew claw clan flan,ok,0.011472900019725785,0,0,0,73,
+d4-072,4,llm,1,0,0,clue full flan,inicio_incorrecto,5.152981399995042,78,8,1,,
+d4-072,4,llm,2,0,0,clip flap flan,inicio_incorrecto,6.2093876999861095,78,17,1,,
+d4-072,4,llm,3,0,0,clip flap flan,inicio_incorrecto,6.888460499991197,78,17,1,,
+d4-072,4,hybrid,1,0,0,clef clew flew flow plow plop plod prod prov prop prom pram prim,sin_presupuesto,46.042624600057025,1049,30,12,,0
+d4-072,4,hybrid,2,0,0,clef chef chew chem chum chub chug thug thud thus,sin_presupuesto,36.39171550000901,951,33,12,,3
+d4-072,4,hybrid,3,0,0,clef chef chew chem chum chug chub,sin_presupuesto,17.544808499980718,948,34,12,,6
+d4-072,4,ablation_random,1,0,0,clef clew flew flow slow scow stow snow know knew knee,callejon_sin_salida,0.0016819000011309981,0,0,0,,
+d4-072,4,ablation_random,2,0,0,clef clew crew crow crop chop chow choc chic chin thin then than,sin_presupuesto,0.00195720000192523,0,0,0,,
+d4-072,4,ablation_random,3,0,0,clef clew flew blew slew skew spew stew step stop slop shop show,sin_presupuesto,0.001733899989631027,0,0,0,,
+d4-072,4,ablation_hamming,1,1,1,clef clew flew flaw flan,ok,0.0006404999876394868,0,0,0,,
+d4-072,4,ablation_hamming,2,1,1,clef clew flew flaw flan,ok,0.0006152999994810671,0,0,0,,
+d4-072,4,ablation_hamming,3,1,1,clef clew claw clan flan,ok,0.0006929000082891434,0,0,0,,
+d4-073,4,classical,0,1,1,girl gill pill pile pine,ok,0.035138500010361895,0,0,0,252,
+d4-073,4,llm,1,0,0,girl gill pill pinn pine,palabra_inexistente,5.820106900006067,76,12,1,,
+d4-073,4,llm,2,0,0,girl gist pist pine,salto_ilegal,3.335485099989455,76,9,1,,
+d4-073,4,llm,3,0,0,girl gill pill pinl pine,palabra_inexistente,4.207991700008279,76,12,1,,
+d4-073,4,hybrid,1,1,0,girl gill hill pill pile pine,ok,24.196306900004856,806,32,8,,4
+d4-073,4,hybrid,2,1,0,girl gill hill pill pile pine,ok,5.6684158999996725,497,12,5,,1
+d4-073,4,hybrid,3,1,0,girl gill hill pill pile pine,ok,5.985223699972266,494,11,5,,1
+d4-073,4,ablation_random,1,0,0,girl gill till hill pill poll loll lull cull bull ball wall wail,sin_presupuesto,0.002393700007814914,0,0,0,,
+d4-073,4,ablation_random,2,0,0,girl gird bird bard baud laud land hand rand rend rind bind hind,sin_presupuesto,0.0026376000023446977,0,0,0,,
+d4-073,4,ablation_random,3,0,0,girl gill mill will wily wiry winy wind bind band land rand rant,sin_presupuesto,0.0023367999820038676,0,0,0,,
+d4-073,4,ablation_hamming,1,1,1,girl gill pill pile pine,ok,0.000936899974476546,0,0,0,,
+d4-073,4,ablation_hamming,2,1,0,girl gird bird bind mind mine pine,ok,0.0012769000022672117,0,0,0,,
+d4-073,4,ablation_hamming,3,1,1,girl gill pill pile pine,ok,0.0009761999826878309,0,0,0,,
+d4-074,4,classical,0,1,1,herb herd head hear sear,ok,0.028995899978326634,0,0,0,165,
+d4-074,4,llm,1,0,0,herb sear,salto_ilegal,7.32875950000016,77,12,1,,
+d4-074,4,llm,2,0,0,herb sear,salto_ilegal,4.015822499990463,77,10,1,,
+d4-074,4,llm,3,0,0,herb bear sear,salto_ilegal,4.520152799988864,77,11,1,,
+d4-074,4,hybrid,1,0,0,herb herd heed seed seek reek reef reel,sin_presupuesto,31.39605019998271,1100,27,12,,5
+d4-074,4,hybrid,2,0,0,herb herd heed seed seek reek reef reel real,sin_presupuesto,14.513815199956298,1091,27,12,,4
+d4-074,4,hybrid,3,0,0,herb herd heed need seed seek reek reef reel,sin_presupuesto,18.35128559995792,1092,27,12,,4
+d4-074,4,ablation_random,1,0,0,herb hero zero,callejon_sin_salida,0.0004526999837253243,0,0,0,,
+d4-074,4,ablation_random,2,0,0,herb herd nerd need seed sled sped spew shew skew stew stet suet,sin_presupuesto,0.001656600012211129,0,0,0,,
+d4-074,4,ablation_random,3,0,0,herb hero herd heed deed weed weep seep seek geek peek week reek,sin_presupuesto,0.0017047000001184642,0,0,0,,
+d4-074,4,ablation_hamming,1,0,0,herb hero zero,callejon_sin_salida,0.0004461999924387783,0,0,0,,
+d4-074,4,ablation_hamming,2,1,1,herb herd head hear sear,ok,0.0008855999913066626,0,0,0,,
+d4-074,4,ablation_hamming,3,1,0,herb hero herd head hear sear,ok,0.0009269999864045531,0,0,0,,
+d4-075,4,classical,0,1,1,scow show shot soot foot,ok,0.01547839998966083,0,0,0,145,
+d4-075,4,llm,1,0,0,scow cook coif fool foot,salto_ilegal,6.517749999999069,77,12,1,,
+d4-075,4,llm,2,0,0,scow cowd cofd food foot,palabra_inexistente,4.846723700000439,77,14,1,,
+d4-075,4,llm,3,0,0,scow show fool foot,salto_ilegal,4.354132999986177,77,12,1,,
+d4-075,4,hybrid,1,0,0,scow slow slaw slab slap,sin_presupuesto,27.715936499997042,1168,35,12,,8
+d4-075,4,hybrid,2,0,0,scow slow slop slip,sin_presupuesto,21.755258600023808,1202,35,12,,9
+d4-075,4,hybrid,3,0,0,scow slow slog slop slip,sin_presupuesto,19.16532639999059,1207,35,12,,8
+d4-075,4,ablation_random,1,0,0,scow slow slaw slap slip clip clop flop flow flew flaw flak flat,sin_presupuesto,0.0019049000111408532,0,0,0,,
+d4-075,4,ablation_random,2,0,0,scow show slow slot slut slur blur blue flue flub club chub chum,sin_presupuesto,0.001799399993615225,0,0,0,,
+d4-075,4,ablation_random,3,0,0,scow stow stew slew sled seed deed deep beep peep veep keep keel,sin_presupuesto,0.0019688000029418617,0,0,0,,
+d4-075,4,ablation_hamming,1,1,1,scow slow slot soot foot,ok,0.000893000018550083,0,0,0,,
+d4-075,4,ablation_hamming,2,1,1,scow show shot soot foot,ok,0.0008050999895203859,0,0,0,,
+d4-075,4,ablation_hamming,3,1,0,scow stow stop shop shot soot foot,ok,0.0015144000062718987,0,0,0,,
+d6-076,6,classical,0,1,1,prof prom prim grim grin gain wain,ok,0.19246839999686927,0,0,0,1302,
+d6-076,6,llm,1,0,0,prof powd pord pord ward ward wain,palabra_inexistente,8.790711800014833,77,19,1,,
+d6-076,6,llm,2,0,0,prof forb word ward wait wain,palabra_inexistente,6.860729200008791,77,20,1,,
+d6-076,6,llm,3,0,0,prof powr wain,palabra_inexistente,5.350913899979787,77,15,1,,
+d6-076,6,hybrid,1,0,0,prof prov prow grow grew drew brew crew crow trow trot tron trod,sin_presupuesto,42.894502500013914,1020,30,12,,0
+d6-076,6,hybrid,2,0,0,prof prov prow grow grew drew crew crow trow trot tron,sin_presupuesto,15.691638799995417,1039,31,12,,2
+d6-076,6,hybrid,3,0,0,prof prov prow grow grew drew brew crew crow trow trot tron trod,sin_presupuesto,16.363917100039544,1020,30,12,,0
+d6-076,6,ablation_random,1,0,0,prof poof hoof hoop goop gook good goof roof rood road roar boar,sin_presupuesto,0.0027929999923799187,0,0,0,,
+d6-076,6,ablation_random,2,0,0,prof prov prod trod trow brow blow bloc blot clot cloy clod clog,sin_presupuesto,0.0016870999825187027,0,0,0,,
+d6-076,6,ablation_random,3,0,0,prof prow prov prop crop chop chow choc chic chin coin coil roil,sin_presupuesto,0.001968900003703311,0,0,0,,
+d6-076,6,ablation_hamming,1,1,0,prof poof woof wood woad word ward warn wain,ok,0.0014364999951794744,0,0,0,,
+d6-076,6,ablation_hamming,2,0,0,prof prov prod trod tron iron icon econ ecol eccl encl incl inch,sin_presupuesto,0.0017874999903142452,0,0,0,,
+d6-076,6,ablation_hamming,3,0,0,prof prow prov prop crop chop chip chin thin shin skin spin spic,sin_presupuesto,0.0020844000100623816,0,0,0,,
+d6-077,6,classical,0,1,1,ripe rice rick rock cock coco coho,ok,0.11980320001021028,0,0,0,1365,
+d6-077,6,llm,1,0,0,ripe ripe ripe ripe coho,salto_ilegal,5.4647675000014715,77,11,1,,
+d6-077,6,llm,2,0,0,ripe pool pool hool cooh coho,salto_ilegal,5.117334300011862,77,15,1,,
+d6-077,6,llm,3,0,0,ripe ripe ripe ripe coho,salto_ilegal,4.160346899996512,77,11,1,,
+d6-077,6,hybrid,1,0,0,ripe rise,sin_presupuesto,16.54234639997594,1249,24,12,,11
+d6-077,6,hybrid,2,0,0,ripe rise,sin_presupuesto,10.997432600008324,1249,24,12,,11
+d6-077,6,hybrid,3,0,0,ripe rise,sin_presupuesto,11.67900259999442,1249,24,12,,11
+d6-077,6,ablation_random,1,0,0,ripe rape rave pave pane pant pang fang dang hang hung sung bung,sin_presupuesto,0.0021920999861322343,0,0,0,,
+d6-077,6,ablation_random,2,0,0,ripe rive rave gave have save sane cane cant pant punt puny pony,sin_presupuesto,0.002611699979752302,0,0,0,,
+d6-077,6,ablation_random,3,0,0,ripe rite rile rice race rake rape gape nape name lame game came,sin_presupuesto,0.002002399996854365,0,0,0,,
+d6-077,6,ablation_hamming,1,1,0,ripe rope cope copy cony conk cock coco coho,ok,0.0016135000041685998,0,0,0,,
+d6-077,6,ablation_hamming,2,0,0,ripe rope cope core cove code coke cone cont cons conk cook coop,sin_presupuesto,0.0026382000069133937,0,0,0,,
+d6-077,6,ablation_hamming,3,0,0,ripe rope cope copy cozy cony cont cone cons conk cork cock coco,sin_presupuesto,0.002620499988552183,0,0,0,,
+d6-078,6,classical,0,1,1,weep beep beet best bast bash rash,ok,0.2644205999968108,0,0,0,1056,
+d6-078,6,llm,1,0,0,weep weep rash,salto_ilegal,12.289757200021995,77,22,1,,
+d6-078,6,llm,2,0,0,weep weep weap warp wars shar shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus shus,salto_ilegal,42.537205400003586,77,120,1,,
+d6-078,6,llm,3,0,0,weep weep weap warp wars shar shus shus shun shus shar shus shun shun rash,salto_ilegal,15.715761100000236,77,44,1,,
+d6-078,6,hybrid,1,0,0,weep deep deem seem stem stew shew show shod shoe shoo shot slot,sin_presupuesto,45.74284550000448,1073,31,12,,0
+d6-078,6,hybrid,2,0,0,weep deep deem seem stem stew shew show shod shoe shoo shot slot,sin_presupuesto,23.214464099990437,1073,31,12,,0
+d6-078,6,hybrid,3,0,0,weep deep deem seem stem stew shew show shoe shot shoo shod shad,sin_presupuesto,21.38473859996884,1076,32,12,,0
+d6-078,6,ablation_random,1,0,0,weep week weed feed need deed dead read real meal seal heal peal,sin_presupuesto,0.0022868000087328255,0,0,0,,
+d6-078,6,ablation_random,2,0,0,weep ween week seek leek meek meet beet been seen peen peep beep,sin_presupuesto,0.002219999994849786,0,0,0,,
+d6-078,6,ablation_random,3,0,0,weep peep beep veep seep keep deep deed deem teem seem seam spam,sin_presupuesto,0.0020324000215623528,0,0,0,,
+d6-078,6,ablation_hamming,1,0,0,weep week reek reef reel real read rend rand rang rank rant rapt,sin_presupuesto,0.003266299987444654,0,0,0,,
+d6-078,6,ablation_hamming,2,0,0,weep ween week reek reef reel real read road roan roar rear reap,sin_presupuesto,0.0027338000072631985,0,0,0,,
+d6-078,6,ablation_hamming,3,0,0,weep peep beep veep seep keep deep deed deem teem seem seam ream,sin_presupuesto,0.0028677000082097948,0,0,0,,
+d6-079,6,classical,0,1,1,oath bath bash bast bust dust duct,ok,0.11389179999241605,0,0,0,863,
+d6-079,6,llm,1,0,0,oath duct,salto_ilegal,5.895022900018375,76,12,1,,
+d6-079,6,llm,2,0,0,oath,formato,41.3548208999855,76,120,1,,
+d6-079,6,llm,3,0,0,oath adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon adon,palabra_inexistente,42.509357699978864,76,120,1,,
+d6-079,6,hybrid,1,0,0,oath path math mash mask task tack talk,sin_presupuesto,35.903524900000775,1179,36,12,,5
+d6-079,6,hybrid,2,0,0,oath path math mash mask task tack talk tall,sin_presupuesto,17.548280800052453,1162,31,12,,4
+d6-079,6,hybrid,3,0,0,oath path math mash mass masc mask task tack talk,sin_presupuesto,22.360104599938495,1141,30,12,,3
+d6-079,6,ablation_random,1,0,0,oath lath math mate make lake hake hare tare mare pare pace pacy,sin_presupuesto,0.0024892000074032694,0,0,0,,
+d6-079,6,ablation_random,2,0,0,oath path pate mate mare male sale pale kale wale vale tale tare,sin_presupuesto,0.0027218000032007694,0,0,0,,
+d6-079,6,ablation_random,3,0,0,oath math mach much mush muss miss hiss kiss piss puss pass past,sin_presupuesto,0.002282600005855784,0,0,0,,
+d6-079,6,ablation_hamming,1,0,0,oath lath math mach much such ouch,callejon_sin_salida,0.0014632999955210835,0,0,0,,
+d6-079,6,ablation_hamming,2,1,0,oath path pate pace pact tact fact face dace dice dict duct,ok,0.0025508000107947737,0,0,0,,
+d6-079,6,ablation_hamming,3,1,1,oath math mach much muck duck duct,ok,0.0012747999862767756,0,0,0,,
+d6-080,6,classical,0,1,1,well bell belt best bust bush lush,ok,0.27283360000001267,0,0,0,1506,
+d6-080,6,llm,1,0,0,well feel lech leck lush,salto_ilegal,17.330280000023777,76,40,1,,
+d6-080,6,llm,2,0,0,well tell belt belt belt lead ledd luff lush,salto_ilegal,9.509292799979448,76,23,1,,
+d6-080,6,llm,3,0,0,well feel sell sell gull gull gull full full hull hull lush,salto_ilegal,11.217856300005224,76,29,1,,
+d6-080,6,hybrid,1,0,0,well fell tell tall,sin_presupuesto,26.86884530002135,1216,28,12,,9
+d6-080,6,hybrid,2,0,0,well fell tell tall,sin_presupuesto,15.595031800010474,1219,29,12,,9
+d6-080,6,hybrid,3,0,0,well fell,sin_presupuesto,13.312679099966772,1213,24,12,,11
+d6-080,6,ablation_random,1,0,0,well cell coll poll foll boll ball fall tall till mill milk mile,sin_presupuesto,0.0025695000076666474,0,0,0,,
+d6-080,6,ablation_random,2,0,0,well fell full foll roll role dole done dong bong song gong gang,sin_presupuesto,0.002325499983271584,0,0,0,,
+d6-080,6,ablation_random,3,0,0,well wall tall tali talk balk back tack tact pact pace pane pale,sin_presupuesto,0.0024856000090949237,0,0,0,,
+d6-080,6,ablation_hamming,1,0,0,well cell cull lull lulu luau,callejon_sin_salida,0.001313200016738847,0,0,0,,
+d6-080,6,ablation_hamming,2,0,0,well fell full lull lulu luau,callejon_sin_salida,0.001358899986371398,0,0,0,,
+d6-080,6,ablation_hamming,3,1,0,well wall tall tali talk task tusk tush lush,ok,0.0018799000245053321,0,0,0,,
+d6-081,6,classical,0,1,1,bade bane bank bunk junk jink jinn,ok,0.26678330000140704,0,0,0,1489,
+d6-081,6,llm,1,0,0,bade bate bait bint bind jinn,salto_ilegal,10.228533099987544,78,21,1,,
+d6-081,6,llm,2,0,0,bade badm balm jail jinn,palabra_inexistente,7.852368399995612,78,19,1,,
+d6-081,6,llm,3,0,0,bade band bend bend jinn,salto_ilegal,5.86799600001541,78,14,1,,
+d6-081,6,hybrid,1,0,0,bade lade laze late lave nave name same,sin_presupuesto,39.06976409998606,1279,33,12,,5
+d6-081,6,hybrid,2,0,0,bade lade lode node note mote,sin_presupuesto,30.198911600047722,1291,34,12,,7
+d6-081,6,hybrid,3,0,0,bade lade lame name same sage,sin_presupuesto,28.418435099971248,1227,34,12,,7
+d6-081,6,ablation_random,1,0,0,bade bake bike bide bode lode code cote come core lore lone long,sin_presupuesto,0.0020210999937262386,0,0,0,,
+d6-081,6,ablation_random,2,0,0,bade fade lade lace face faze fate late lave fave cave cape nape,sin_presupuesto,0.0019653000053949654,0,0,0,,
+d6-081,6,ablation_random,3,0,0,bade base bane babe bare ware wire wise wipe ripe pipe pile mile,sin_presupuesto,0.0018931999802589417,0,0,0,,
+d6-081,6,ablation_hamming,1,1,0,bade bane bank band bind kind find mind mini minx jinx jinn,ok,0.0023685000196564943,0,0,0,,
+d6-081,6,ablation_hamming,2,0,0,bade jade jape cape cane cine vine mine tine zine fine dine dint,sin_presupuesto,0.0027169999957550317,0,0,0,,
+d6-081,6,ablation_hamming,3,0,0,bade bide bite bike kike kine line dine cine nine pine sine tine,sin_presupuesto,0.0031282000127248466,0,0,0,,
+d6-082,6,classical,0,1,1,bust butt putt putz futz fuzz fizz,ok,0.3074052000010852,0,0,0,1749,
+d6-082,6,llm,1,0,0,bust bust bust bust bust bizz fizz,salto_ilegal,10.401659900002414,76,21,1,,
+d6-082,6,llm,2,0,0,bust fizz,salto_ilegal,5.387106499983929,76,11,1,,
+d6-082,6,llm,3,0,0,bust busk fusk fisk fizz,palabra_inexistente,6.486179300001822,76,15,1,,
+d6-082,6,hybrid,1,0,0,bust gust just oust must muss,sin_presupuesto,34.21824940002989,1183,33,12,,7
+d6-082,6,hybrid,2,0,0,bust gust just oust must muss,sin_presupuesto,17.68109720002394,1171,33,12,,7
+d6-082,6,hybrid,3,0,0,bust bast bash dash hash lash,sin_presupuesto,31.74261730001308,1200,36,12,,7
+d6-082,6,ablation_random,1,0,0,bust busk dusk duck ruck fuck puck yuck luck buck bock cock pock,sin_presupuesto,0.002268500014906749,0,0,0,,
+d6-082,6,ablation_random,2,0,0,bust rust gust dust just lust list wist wilt wily wild wile rile,sin_presupuesto,0.0020209999929647893,0,0,0,,
+d6-082,6,ablation_random,3,0,0,bust lust lost loss lose pose pole pope hope home hole hold hols,sin_presupuesto,0.001889899984234944,0,0,0,,
+d6-082,6,ablation_hamming,1,0,0,bust busk dusk disk dist fist fish dish disc misc mist wist gist,sin_presupuesto,0.0026742999907583,0,0,0,,
+d6-082,6,ablation_hamming,2,0,0,bust rust gust gist fist fiat feat frat fret free freq,callejon_sin_salida,0.002789999998640269,0,0,0,,
+d6-082,6,ablation_hamming,3,0,0,bust lust list fist fish wish wise wile file film filo fill kill,sin_presupuesto,0.0029941000102553517,0,0,0,,
+d6-083,6,classical,0,1,1,bore bole bolt boot blot blow plow,ok,0.2907028000045102,0,0,0,1649,
+d6-083,6,llm,1,0,0,bore core core core plow,salto_ilegal,16.452706899988698,77,40,1,,
+d6-083,6,llm,2,0,0,bore core core plow,salto_ilegal,3.6605031000217423,77,10,1,,
+d6-083,6,llm,3,0,0,bore core core core pool plop plow,salto_ilegal,6.186137899989262,77,17,1,,
+d6-083,6,hybrid,1,0,0,bore gore more mote rote,sin_presupuesto,36.75879909997457,1323,50,12,,8
+d6-083,6,hybrid,2,0,0,bore gore more mote rote,sin_presupuesto,17.888341199985007,1321,44,12,,8
+d6-083,6,hybrid,3,0,0,bore gore more mote,sin_presupuesto,30.924747099954402,1331,80,12,,9
+d6-083,6,ablation_random,1,0,0,bore bole hole hold wold cold bold sold sole dole doge loge lode,sin_presupuesto,0.0018270000000484288,0,0,0,,
+d6-083,6,ablation_random,2,0,0,bore bare barb garb,callejon_sin_salida,0.0007135999912861735,0,0,0,,
+d6-083,6,ablation_random,3,0,0,bore fore fare face race racy lacy lazy hazy haze maze mare rare,sin_presupuesto,0.0017235999985132366,0,0,0,,
+d6-083,6,ablation_hamming,1,0,0,bore pore pope pipe pine pane pace puce pure pyre pare page pave,sin_presupuesto,0.0024065000179689378,0,0,0,,
+d6-083,6,ablation_hamming,2,0,0,bore pore pole pose pope pone pony poly poky posy posh pooh poor,sin_presupuesto,0.0024249000125564635,0,0,0,,
+d6-083,6,ablation_hamming,3,1,0,bore pore pure purl pull pall poll pool pooh poor poop plop plow,ok,0.0023127000022213906,0,0,0,,
+d6-084,6,classical,0,1,1,fave fare fore ford fold gold golf,ok,0.12890270000207238,0,0,0,1409,
+d6-084,6,llm,1,0,0,fave gate golf,salto_ilegal,6.563925700000254,77,14,1,,
+d6-084,6,llm,2,0,0,fave save save pave pave pale pale gale gale golf,salto_ilegal,9.870189900015248,77,28,1,,
+d6-084,6,llm,3,0,0,fave save save pave pave pale pale gale gale golf,salto_ilegal,9.887707200017758,77,28,1,,
+d6-084,6,hybrid,1,0,0,fave have haze daze dale,sin_presupuesto,30.889713400043547,1241,32,12,,8
+d6-084,6,hybrid,2,0,0,fave have hate rate gate gale dale sale tale,sin_presupuesto,43.933582599973306,1320,46,12,,4
+d6-084,6,hybrid,3,0,0,fave have hale vale dale,sin_presupuesto,27.05141239997465,1299,37,12,,8
+d6-084,6,ablation_random,1,0,0,fave rave race rate bate bade babe baby,callejon_sin_salida,0.0017238000000361353,0,0,0,,
+d6-084,6,ablation_random,2,0,0,fave fame name tame tare tart wart part cart cert pert pent pelt,sin_presupuesto,0.002358400000957772,0,0,0,,
+d6-084,6,ablation_random,3,0,0,fave fake take wake hake make maze laze late lane lank land band,sin_presupuesto,0.0026177999970968813,0,0,0,,
+d6-084,6,ablation_hamming,1,1,0,fave gave gale gala gall gill gild gold golf,ok,0.002897700003813952,0,0,0,,
+d6-084,6,ablation_hamming,2,0,0,fave gave gale gall gala gaga saga sago dago dado dodo dido lido,sin_presupuesto,0.0031666000140830874,0,0,0,,
+d6-084,6,ablation_hamming,3,1,1,fave gave gale gall gull gulf golf,ok,0.0021155999857001007,0,0,0,,
+d6-085,6,classical,0,1,1,keep keel feel fell fall mall marl,ok,0.24463739999919198,0,0,0,1112,
+d6-085,6,llm,1,0,0,keep keep keep keep marl,salto_ilegal,6.95014169998467,77,11,1,,
+d6-085,6,llm,2,0,0,keep kept marl,salto_ilegal,4.6855097000079695,77,11,1,,
+d6-085,6,llm,3,0,0,keep keep keep keep keep marl,salto_ilegal,5.183127399999648,77,13,1,,
+d6-085,6,hybrid,1,0,0,keep deep deem seem stem stew spew sped spec spic spin,sin_presupuesto,45.10312070007785,1056,32,12,,2
+d6-085,6,hybrid,2,0,0,keep keel reel real ream rear near pear,sin_presupuesto,39.69362010003533,1175,32,12,,5
+d6-085,6,hybrid,3,0,0,keep keel reel real ream rear near pear,sin_presupuesto,18.20578459999524,1175,32,12,,5
+d6-085,6,ablation_random,1,0,0,keep weep beep veep veer seer seep seed seen seem seek week leek,sin_presupuesto,0.0028006999928038567,0,0,0,,
+d6-085,6,ablation_random,2,0,0,keep veep seep seem deem deed dded,callejon_sin_salida,0.0012332999904174358,0,0,0,,
+d6-085,6,ablation_random,3,0,0,keep keen keel reel real zeal meal mean jean dean dead deed meed,sin_presupuesto,0.002682399994228035,0,0,0,,
+d6-085,6,ablation_hamming,1,0,0,keep keel heel peel reel real meal mewl mews mess mass mask mark,sin_presupuesto,0.002882999979192391,0,0,0,,
+d6-085,6,ablation_hamming,2,1,1,keep keel feel fell fall mall marl,ok,0.0021326999994926155,0,0,0,,
+d6-085,6,ablation_hamming,3,0,0,keep keel heel peel peal meal mewl mews meas mean moan morn more,sin_presupuesto,0.003016100003151223,0,0,0,,
+d6-086,6,classical,0,1,1,golf gold goad grad brad brag crag,ok,0.2886875000258442,0,0,0,1400,
+d6-086,6,llm,1,0,0,golf foot boot crop crab crag,salto_ilegal,9.038321600004565,77,17,1,,
+d6-086,6,llm,2,0,0,golf crag,salto_ilegal,5.3095006000075955,77,13,1,,
+d6-086,6,llm,3,0,0,golf crag,salto_ilegal,5.505474499979755,77,13,1,,
+d6-086,6,hybrid,1,0,0,golf wolf wold hold hole pole pale,sin_presupuesto,34.235023599962005,1272,33,12,,6
+d6-086,6,hybrid,2,0,0,golf gold good hood hoof hoot root roof rook rock,sin_presupuesto,39.39609379993635,1138,28,12,,3
+d6-086,6,hybrid,3,0,0,golf gold good hood hoof hoot root rook,sin_presupuesto,16.016529299959075,1177,31,12,,5
+d6-086,6,ablation_random,1,0,0,golf wolf woof wool cool pool poor boor book nook kook hook honk,sin_presupuesto,0.0012399999832268804,0,0,0,,
+d6-086,6,ablation_random,2,0,0,golf gulf gulp gull gill fill mill will rill pill till tile rile,sin_presupuesto,0.0015725999837741256,0,0,0,,
+d6-086,6,ablation_random,3,0,0,golf goof hoof roof rood mood moon soon coon goon loon boon boob,sin_presupuesto,0.0022554000024683774,0,0,0,,
+d6-086,6,ablation_hamming,1,1,0,golf wolf woof wool cool coal coat chat chap crap crag,ok,0.0021280999935697764,0,0,0,,
+d6-086,6,ablation_hamming,2,0,0,golf gulf gulp gull cull cell coll coal coax coat chat chap crap,sin_presupuesto,0.0028874999843537807,0,0,0,,
+d6-086,6,ablation_hamming,3,0,0,golf goof hoof roof rood road roan roar rear read bead brad brag,sin_presupuesto,0.001548600004753098,0,0,0,,
+d6-087,6,classical,0,1,1,fond fold hold held help hemp temp,ok,0.24054569998406805,0,0,0,1690,
+d6-087,6,llm,1,0,0,fond fond fond fond temp,salto_ilegal,6.812707700009923,76,13,1,,
+d6-087,6,llm,2,0,0,fond bond comb comt temp,salto_ilegal,4.183280299999751,76,12,1,,
+d6-087,6,llm,3,0,0,fond bond comb comt cept temp,salto_ilegal,7.3534435000037774,76,21,1,,
+d6-087,6,hybrid,1,0,0,fond font fort ford form norm dorm,sin_presupuesto,31.226080700056627,1038,31,12,,6
+d6-087,6,hybrid,2,0,0,fond food hood mood moot moor door,sin_presupuesto,33.22103080002125,1057,34,12,,6
+d6-087,6,hybrid,3,0,0,fond food hood mood moot moor door,sin_presupuesto,18.87492349994136,1057,33,12,,6
+d6-087,6,ablation_random,1,0,0,fond find bind hind kind kink fink pink sink silk silt salt sale,sin_presupuesto,0.0021693999879062176,0,0,0,,
+d6-087,6,ablation_random,2,0,0,fond ford fore fare fire fine sine sire hire tire tore more mire,sin_presupuesto,0.002519600006053224,0,0,0,,
+d6-087,6,ablation_random,3,0,0,fond bond bold hold cold coll boll bolt jolt dolt volt vole vale,sin_presupuesto,0.0021066000044811517,0,0,0,,
+d6-087,6,ablation_hamming,1,0,0,fond fend tend tent test text teat tear terr term team teem teen,sin_presupuesto,0.0028547999972943217,0,0,0,,
+d6-087,6,ablation_hamming,2,0,0,fond fend tend tent test teat tear team teak teal tell bell jell,sin_presupuesto,0.0029845999961253256,0,0,0,,
+d6-087,6,ablation_hamming,3,0,0,fond fend tend tent teat teak teal tell fell well welt belt melt,sin_presupuesto,0.0029811999993398786,0,0,0,,
+d6-088,6,classical,0,1,1,fume fuse fuss fess fest west wept,ok,0.24474809999810532,0,0,0,1282,
+d6-088,6,llm,1,0,0,fume form form form fame weam wept,salto_ilegal,9.792800900002476,78,18,1,,
+d6-088,6,llm,2,0,0,fume fume fume fume wept,salto_ilegal,6.663084700005129,78,15,1,,
+d6-088,6,llm,3,0,0,fume fume fume fume wept,salto_ilegal,6.208223299996462,78,15,1,,
+d6-088,6,hybrid,1,0,0,fume fuse muse mute mote,sin_presupuesto,32.73235959999147,1175,34,12,,8
+d6-088,6,hybrid,2,0,0,fume fuse muse mute mite,sin_presupuesto,17.330009500001324,1232,26,12,,8
+d6-088,6,hybrid,3,0,0,fume fuse muse mute mite,sin_presupuesto,12.691827399947215,1251,25,12,,8
+d6-088,6,ablation_random,1,0,0,fume fame came camp vamp lamp damp damn dawn lawn fawn faun fain,sin_presupuesto,0.002665799984242767,0,0,0,,
+d6-088,6,ablation_random,2,0,0,fume fumy fury jury bury buoy busy bush gush mush must most mosh,sin_presupuesto,0.002386600011959672,0,0,0,,
+d6-088,6,ablation_random,3,0,0,fume fuse fuss puss poss moss toss boss loss lost lout bout tout,sin_presupuesto,0.002464700024574995,0,0,0,,
+d6-088,6,ablation_hamming,1,0,0,fume fame came cape capt rapt rcpt,callejon_sin_salida,0.001656999986153096,0,0,0,,
+d6-088,6,ablation_hamming,2,1,0,fume fumy fury jury bury buoy busy bust best west wept,ok,0.0021600000036414713,0,0,0,,
+d6-088,6,ablation_hamming,3,1,0,fume fuse fuss wuss cuss suss buss bust best west wept,ok,0.0022146999835968018,0,0,0,,
+d6-089,6,classical,0,1,1,flab blab blat beat beak beck neck,ok,0.1315857000008691,0,0,0,723,
+d6-089,6,llm,1,0,0,flab flat flat neck,salto_ilegal,5.050925099989399,77,9,1,,
+d6-089,6,llm,2,0,0,flab neck,salto_ilegal,4.841117900010431,77,11,1,,
+d6-089,6,llm,3,0,0,flab flap flap neck,salto_ilegal,4.52422980000847,77,11,1,,
+d6-089,6,hybrid,1,0,0,flab flap flip clip clap,sin_presupuesto,32.45047140002134,1150,34,12,,8
+d6-089,6,hybrid,2,0,0,flab flap flip clip clap,sin_presupuesto,18.113469200005056,1142,34,12,,8
+d6-089,6,hybrid,3,0,0,flab flap,sin_presupuesto,16.89516799998819,1190,36,12,,11
+d6-089,6,ablation_random,1,0,0,flab flag slag stag snag swag swig swiz swim swum slum slur blur,sin_presupuesto,0.002182099997298792,0,0,0,,
+d6-089,6,ablation_random,2,0,0,flab flap flax flaw slaw slam glam glad clad claw clan cyan,callejon_sin_salida,0.0021560000022873282,0,0,0,,
+d6-089,6,ablation_random,3,0,0,flab blab blag blah blat brat brag brig orig frig prig trig twig,sin_presupuesto,0.0018216999887954444,0,0,0,,
+d6-089,6,ablation_hamming,1,0,0,flab flak flax flap slap slaw slow blow plow prow prop prov prod,sin_presupuesto,0.00237210001796484,0,0,0,,
+d6-089,6,ablation_hamming,2,1,0,flab flak flat feat neat neap near dear pear peak peck neck,ok,0.002208799996878952,0,0,0,,
+d6-089,6,ablation_hamming,3,0,0,flab flak flag flan flaw flow flop flog frog frag fray frat feat,sin_presupuesto,0.0022137999767437577,0,0,0,,
+d6-090,6,classical,0,1,1,rasp ramp rump bump burp bury jury,ok,0.24641280001378618,0,0,0,1428,
+d6-090,6,llm,1,0,0,rasp pate pate paut paut juat juat jury,salto_ilegal,13.825818800018169,76,27,1,,
+d6-090,6,llm,2,0,0,rasp jury,salto_ilegal,5.85177670000121,76,14,1,,
+d6-090,6,llm,3,0,0,rasp jury,salto_ilegal,4.679097100015497,76,11,1,,
+d6-090,6,hybrid,1,0,0,rasp ramp lamp lump jump pump,sin_presupuesto,36.54433179998887,1111,44,12,,7
+d6-090,6,hybrid,2,0,0,rasp ramp lamp lump jump pump,sin_presupuesto,19.89347240002826,1111,38,12,,7
+d6-090,6,hybrid,3,0,0,rasp ramp lamp lump jump pump,sin_presupuesto,23.034371000016108,1111,45,12,,7
+d6-090,6,ablation_random,1,0,0,rasp resp rest pest west zest jest nest newt neat near gear bear,sin_presupuesto,0.0022735999955330044,0,0,0,,
+d6-090,6,ablation_random,2,0,0,rasp rash dash gash bash bass buss wuss suss muss must just bust,sin_presupuesto,0.002094399998895824,0,0,0,,
+d6-090,6,ablation_random,3,0,0,rasp ramp camp carp tarp tamp lamp lamb limb lime mime mire miry,sin_presupuesto,0.0023652999952901155,0,0,0,,
+d6-090,6,ablation_hamming,1,1,0,rasp resp rest rust just oust gust lust lush bush busy bury jury,ok,0.002882000000681728,0,0,0,,
+d6-090,6,ablation_hamming,2,1,0,rasp rash rush mush bush busy bury jury,ok,0.0016926999960560352,0,0,0,,
+d6-090,6,ablation_hamming,3,0,0,rasp ramp rump jump sump dump dumb numb,callejon_sin_salida,0.0017674000118859112,0,0,0,,
+d6-091,6,classical,0,1,1,teal tell till gill girl giro gyro,ok,0.3419074000266846,0,0,0,1782,
+d6-091,6,llm,1,0,0,teal head,salto_ilegal,6.132045000005746,76,10,1,,
+d6-091,6,llm,2,0,0,teal team tame gyre gyro,salto_ilegal,5.444511700014118,76,14,1,,
+d6-091,6,llm,3,0,0,teal teal tree griy gyro,salto_ilegal,5.720815200009383,76,14,1,,
+d6-091,6,hybrid,1,0,0,teal tear gear near pear bear dear hear rear ream,sin_presupuesto,44.86870750001981,1189,30,12,,3
+d6-091,6,hybrid,2,0,0,teal tear gear near pear bear dear year hear rear ream,sin_presupuesto,22.450591799948597,1172,28,12,,2
+d6-091,6,hybrid,3,0,0,teal tear gear near pear,sin_presupuesto,18.20471169994562,1209,33,12,,8
+d6-091,6,ablation_random,1,0,0,teal deal dial diam dram pram prim brim brig prig trig trip trim,sin_presupuesto,0.0021287999988999218,0,0,0,,
+d6-091,6,ablation_random,2,0,0,teal real rear reap resp rasp ramp camp came cake fake make maze,sin_presupuesto,0.002245400013634935,0,0,0,,
+d6-091,6,ablation_random,3,0,0,teal team seam sear seal veal weal weak wean ween seen keen keep,sin_presupuesto,0.0023323000059463084,0,0,0,,
+d6-091,6,ablation_hamming,1,0,0,teal deal dial diam dram gram grim grin grit grip grid grad glad,sin_presupuesto,0.0027764999831561,0,0,0,,
+d6-091,6,ablation_hamming,2,0,0,teal real rear gear pear bear beam berm germ term terr tern tarn,sin_presupuesto,0.002979199984110892,0,0,0,,
+d6-091,6,ablation_hamming,3,0,0,teal team term germ geom geog grog grow grok gook gonk gunk sunk,sin_presupuesto,0.002653199975611642,0,0,0,,
+d6-092,6,classical,0,1,1,east mast mash mesh mesa meta zeta,ok,0.30695999998715706,0,0,0,1717,
+d6-092,6,llm,1,0,0,east,formato,49.59928740002215,77,120,1,,
+d6-092,6,llm,2,0,0,east test west seat seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam seam,salto_ilegal,48.03825660000439,77,120,1,,
+d6-092,6,llm,3,0,0,east east zeta,salto_ilegal,3.1966385999985505,77,7,1,,
+d6-092,6,hybrid,1,0,0,east ease lase laze maze,sin_presupuesto,31.00983120003366,1227,33,12,,8
+d6-092,6,hybrid,2,0,0,east fast fist fish wish wise wide wile,sin_presupuesto,34.760363599983975,1219,31,12,,5
+d6-092,6,hybrid,3,0,0,east fast fist fish wish wise wide ride rife rise,sin_presupuesto,26.88053399999626,1164,26,12,,3
+d6-092,6,ablation_random,1,0,0,east past pant pang yang tang tong dong dona done hone none cone,sin_presupuesto,0.002917600009823218,0,0,0,,
+d6-092,6,ablation_random,2,0,0,east bast mast most dost cost colt molt bolt volt dolt doll dell,sin_presupuesto,0.0023846999974921346,0,0,0,,
+d6-092,6,ablation_random,3,0,0,east past pant part pact fact fart faro taro taco tact taut tart,sin_presupuesto,0.0021283999958541244,0,0,0,,
+d6-092,6,ablation_hamming,1,0,0,east past pest zest west went cent gent lent rent dent deft defy,sin_presupuesto,0.0033577000140212476,0,0,0,,
+d6-092,6,ablation_hamming,2,0,0,east bast best zest jest fest felt pelt belt welt melt meet feet,sin_presupuesto,0.0031957999744918197,0,0,0,,
+d6-092,6,ablation_hamming,3,0,0,east past pest zest vest fest feet feed deed need weed heed herd,sin_presupuesto,0.00659760000417009,0,0,0,,
+d6-093,6,classical,0,1,1,puck buck back bark bard bird gird,ok,0.5044165000144858,0,0,0,1373,
+d6-093,6,llm,1,0,0,puck,formato,8.31392769998638,77,15,1,,
+d6-093,6,llm,2,0,0,puck grid gird,salto_ilegal,6.861826600012137,77,15,1,,
+d6-093,6,llm,3,0,0,puck gird,salto_ilegal,6.883057400002144,77,16,1,,
+d6-093,6,hybrid,1,0,0,puck,sin_presupuesto,27.19372349997866,1332,46,12,,12
+d6-093,6,hybrid,2,0,0,puck,sin_presupuesto,26.902232899999944,1332,56,12,,12
+d6-093,6,hybrid,3,0,0,puck,sin_presupuesto,16.715702399989823,1332,36,12,,12
+d6-093,6,ablation_random,1,0,0,puck pack lack lace lame laze late lane line lime dime dive rive,sin_presupuesto,0.0024338999937754124,0,0,0,,
+d6-093,6,ablation_random,2,0,0,puck suck ruck rick rock lock hock honk bonk wonk monk mock bock,sin_presupuesto,0.0020991999772377312,0,0,0,,
+d6-093,6,ablation_random,3,0,0,puck yuck luck lack jack sack sank sink sine fine find rind rand,sin_presupuesto,0.0020213999960105866,0,0,0,,
+d6-093,6,ablation_hamming,1,0,0,puck pick lick lice lire tire sire wire fire firm farm fart dart,sin_presupuesto,0.003398200002266094,0,0,0,,
+d6-093,6,ablation_hamming,2,0,0,puck pick pica pita pity city cite gite give gibe jibe vibe vise,sin_presupuesto,0.0028173999744467437,0,0,0,,
+d6-093,6,ablation_hamming,3,0,0,puck pick lick kick nick hick tick mick mink mind rind kind find,sin_presupuesto,0.002900699997553602,0,0,0,,
+d6-094,6,classical,0,1,1,guff cuff caff cafe care cart cert,ok,0.17457410000497475,0,0,0,652,
+d6-094,6,llm,1,0,0,guff geef keep keet cert,palabra_inexistente,8.353981200023554,77,13,1,,
+d6-094,6,llm,2,0,0,guff cert,salto_ilegal,4.849735099996906,77,10,1,,
+d6-094,6,llm,3,0,0,guff cert,salto_ilegal,4.325965100026224,77,10,1,,
+d6-094,6,hybrid,1,0,0,guff buff cuff ruff,sin_presupuesto,24.56774159995257,1154,35,12,,9
+d6-094,6,hybrid,2,0,0,guff buff cuff ruff,sin_presupuesto,14.677043799951207,1154,35,12,,9
+d6-094,6,hybrid,3,0,0,guff,sin_presupuesto,14.51326990002417,1188,36,12,,12
+d6-094,6,ablation_random,1,0,0,guff duff doff toff tofu,callejon_sin_salida,0.0016663999995216727,0,0,0,,
+d6-094,6,ablation_random,2,0,0,guff muff buff huff duff cuff puff ruff luff,callejon_sin_salida,0.0019289000192657113,0,0,0,,
+d6-094,6,ablation_random,3,0,0,guff duff doff toff tofu,callejon_sin_salida,0.0008969999908003956,0,0,0,,
+d6-094,6,ablation_hamming,1,1,0,guff cuff caff calf calm call cell dell bell belt bent cent cert,ok,0.0032635999959893525,0,0,0,,
+d6-094,6,ablation_hamming,2,1,0,guff cuff caff calf calk call cell fell felt pelt pert cert,ok,0.0026560999976936728,0,0,0,,
+d6-094,6,ablation_hamming,3,1,0,guff cuff caff calf call cell jell fell felt pelt pert cert,ok,0.003124499984551221,0,0,0,,
+d6-095,6,classical,0,1,1,snob snot soot sort sore tore toke,ok,0.16717830000561662,0,0,0,1050,
+d6-095,6,llm,1,0,0,snob shot take,salto_ilegal,7.523062699998263,78,14,1,,
+d6-095,6,llm,2,0,0,snob sock took,salto_ilegal,3.0063646999769844,78,7,1,,
+d6-095,6,llm,3,0,0,snob spot stop,salto_ilegal,6.693414700013818,78,16,1,,
+d6-095,6,hybrid,1,0,0,snob snog snot shot slot slit,sin_presupuesto,32.91122549996362,1117,34,12,,7
+d6-095,6,hybrid,2,0,0,snob snog snot shot slot slit,sin_presupuesto,15.698853500041878,1127,34,12,,7
+d6-095,6,hybrid,3,0,0,snob snog,sin_presupuesto,15.68722780002281,1070,36,12,,11
+d6-095,6,ablation_random,1,0,0,snob knob know knot snot snow scow slow slot slog snog snag scag,sin_presupuesto,0.0024124000046867877,0,0,0,,
+d6-095,6,ablation_random,2,0,0,snob snot snow snog snug snag scag stag stab swab swat swap swan,sin_presupuesto,0.0022647000150755048,0,0,0,,
+d6-095,6,ablation_random,3,0,0,snob snot snow show scow slow plow flow glow glob slob slab slat,sin_presupuesto,0.0021886999893467873,0,0,0,,
+d6-095,6,ablation_hamming,1,1,0,snob knob know knot snot soot toot tort tore toke,ok,0.001980000000912696,0,0,0,,
+d6-095,6,ablation_hamming,2,1,1,snob snot soot toot tort tore toke,ok,0.0012222999939695,0,0,0,,
+d6-095,6,ablation_hamming,3,0,0,snob snot soot toot tool took book boom boon soon goon noon nook,sin_presupuesto,0.0029023000097367913,0,0,0,,
+d6-096,6,classical,0,1,1,tali tale bale base bast best pest,ok,0.19988989998819306,0,0,0,1235,
+d6-096,6,llm,1,0,0,tali tail teal peal peal peat pest,salto_ilegal,9.466281300003175,77,19,1,,
+d6-096,6,llm,2,0,0,tali tail patl,salto_ilegal,48.51432139999815,77,120,1,,
+d6-096,6,llm,3,0,0,tali tail patl pest,salto_ilegal,10.09921509999549,77,21,1,,
+d6-096,6,hybrid,1,0,0,tali talk tall,sin_presupuesto,28.165736000053585,1187,35,12,,10
+d6-096,6,hybrid,2,0,0,tali talk tall till tell fell,sin_presupuesto,25.203855200030375,1185,30,12,,7
+d6-096,6,hybrid,3,0,0,tali talk tall,sin_presupuesto,17.870909300021594,1187,35,12,,10
+d6-096,6,ablation_random,1,0,0,tali tall talk calk calf caff gaff naff naif nail jail bail hail,sin_presupuesto,0.002540799992857501,0,0,0,,
+d6-096,6,ablation_random,2,0,0,tali tall pall pill sill silk silt salt halt hast hash lash bash,sin_presupuesto,0.0022757000115234405,0,0,0,,
+d6-096,6,ablation_random,3,0,0,tali tall toll till bill rill sill gill fill file mile rile rule,sin_presupuesto,0.0022969999990891665,0,0,0,,
+d6-096,6,ablation_hamming,1,1,0,tali tall pall pale pace pact past pest,ok,0.0019418999727349728,0,0,0,,
+d6-096,6,ablation_hamming,2,0,0,tali tall tell yell yelp kelp help helm hell held geld weld welt,sin_presupuesto,0.00280620000557974,0,0,0,,
+d6-096,6,ablation_hamming,3,0,0,tali tall pall pawl pail paid pain pawn yawn yaws yawl yowl bowl,sin_presupuesto,0.0030573999974876642,0,0,0,,
+d6-097,6,classical,0,1,1,tint pint pant want wait gait grit,ok,0.27010799999698065,0,0,0,1575,
+d6-097,6,llm,1,0,0,tint grit,salto_ilegal,7.624658099986846,76,12,1,,
+d6-097,6,llm,2,0,0,tint bind bind grit,salto_ilegal,3.8332646999915596,76,9,1,,
+d6-097,6,llm,3,0,0,tint dint grit,salto_ilegal,3.847695400007069,76,9,1,,
+d6-097,6,hybrid,1,0,0,tint,sin_presupuesto,30.91928169998573,1128,61,12,,12
+d6-097,6,hybrid,2,0,0,tint,sin_presupuesto,21.7072852999554,1128,56,12,,12
+d6-097,6,hybrid,3,0,0,tint,sin_presupuesto,22.902218100003665,1128,60,12,,12
+d6-097,6,ablation_random,1,0,0,tint tent dent pent punt hunt hint hind rind rend recd read head,sin_presupuesto,0.0017651999951340258,0,0,0,,
+d6-097,6,ablation_random,2,0,0,tint tilt till mill dill dell fell felt welt melt molt colt jolt,sin_presupuesto,0.0016642000118736178,0,0,0,,
+d6-097,6,ablation_random,3,0,0,tint pint pant punt bunt bunk gunk sunk junk hunk hunt cunt runt,sin_presupuesto,0.0016242999990936369,0,0,0,,
+d6-097,6,ablation_hamming,1,0,0,tint tilt gilt gift gist girt gird girl giro gyro tyro taro tart,sin_presupuesto,0.0019432999833952636,0,0,0,,
+d6-097,6,ablation_hamming,2,0,0,tint mint mist gist gift gilt girt girl gill gild geld gold good,sin_presupuesto,0.0021049999922979623,0,0,0,,
+d6-097,6,ablation_hamming,3,0,0,tint lint lilt gilt gist gift girt gird giro gyro tyro taro tart,sin_presupuesto,0.0019693000067491084,0,0,0,,
+d6-098,6,classical,0,1,1,dine cine cone cont coat coax hoax,ok,0.12206970000988804,0,0,0,1366,
+d6-098,6,llm,1,0,0,dine hoax,salto_ilegal,6.9064360999909695,76,15,1,,
+d6-098,6,llm,2,0,0,dine dein hood hoax,palabra_inexistente,3.852299399994081,76,11,1,,
+d6-098,6,llm,3,0,0,dine dein haun hoad hoax,palabra_inexistente,5.514398899977095,76,15,1,,
+d6-098,6,hybrid,1,0,0,dine fine vine vibe vice vile,sin_presupuesto,38.24737759993877,1254,48,12,,7
+d6-098,6,hybrid,2,0,0,dine fine vine vibe vise vile,sin_presupuesto,21.380939299968304,1192,39,12,,7
+d6-098,6,hybrid,3,0,0,dine fine vine vibe vile,sin_presupuesto,18.52390339996782,1195,34,12,,8
+d6-098,6,ablation_random,1,0,0,dine dike dive live rive rite rile rill hill mill mall gall hall,sin_presupuesto,0.0024482000153511763,0,0,0,,
+d6-098,6,ablation_random,2,0,0,dine dune dupe duke dyke tyke take tare tarn barn born worn torn,sin_presupuesto,0.002315299992915243,0,0,0,,
+d6-098,6,ablation_random,3,0,0,dine dive hive jive five live lite cite gite mite mate maze make,sin_presupuesto,0.0023905000125523657,0,0,0,,
+d6-098,6,ablation_hamming,1,0,0,dine done hone hove hose home hole hols hots,callejon_sin_salida,0.002279600012116134,0,0,0,,
+d6-098,6,ablation_hamming,2,0,0,dine done hone hove home hope hoke hose host hoot hook hoop hoof,sin_presupuesto,0.002999499993165955,0,0,0,,
+d6-098,6,ablation_hamming,3,0,0,dine done hone hoke hose host hoot hook hood hold hols holy hole,sin_presupuesto,0.0030039999983273447,0,0,0,,
+d6-099,6,classical,0,1,1,tole mole male mace mach much such,ok,0.29154389997711405,0,0,0,1625,
+d6-099,6,llm,1,0,0,tote tool suit,inicio_incorrecto,49.29611689999001,77,104,1,,
+d6-099,6,llm,2,0,0,tole tool toll talk,salto_ilegal,52.21997659999761,77,120,1,,
+d6-099,6,llm,3,0,0,tole tool toll toll sort,salto_ilegal,7.869158999994397,77,19,1,,
+d6-099,6,hybrid,1,0,0,tole told hold hole holy hols hots,callejon_sin_salida,26.695039200014435,564,15,6,,0
+d6-099,6,hybrid,2,0,0,tole tale,sin_presupuesto,18.379102400009288,1408,36,12,,11
+d6-099,6,hybrid,3,0,0,tole told hold hole holy poly polo solo sole sold fold,sin_presupuesto,25.874150499963434,1083,30,12,,2
+d6-099,6,ablation_random,1,0,0,tole tore tort toot soot slot snot snit skit spit suit supt shpt,sin_presupuesto,0.002474600012646988,0,0,0,,
+d6-099,6,ablation_random,2,0,0,tole sole role rose hose hone hole hold hols hots,callejon_sin_salida,0.0019907000241801143,0,0,0,,
+d6-099,6,ablation_random,3,0,0,tole vole vile rile mile mill sill rill kill fill file wile wale,sin_presupuesto,0.002439000003505498,0,0,0,,
+d6-099,6,ablation_hamming,1,0,0,tole sole some sore sure surf turf turn furn fury bury burn burp,sin_presupuesto,0.0025668999878689647,0,0,0,,
+d6-099,6,ablation_hamming,2,0,0,tole sole solo sold cold colt cult cunt curt cure sure surf turf,sin_presupuesto,0.001572900015162304,0,0,0,,
+d6-099,6,ablation_hamming,3,0,0,tole sole sale salt silt silo sill sell self serf surf sure sere,sin_presupuesto,0.001611499988939613,0,0,0,,
+d6-100,6,classical,0,1,1,noun noon loon loos loss lass lash,ok,0.13684429999557324,0,0,0,1014,
+d6-100,6,llm,1,0,0,noun node code lace lace pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase pase,salto_ilegal,43.21874179999577,76,120,1,,
+d6-100,6,llm,2,0,0,noun numb lumb lasp lash,salto_ilegal,5.861696999985725,76,16,1,,
+d6-100,6,llm,3,0,0,noun node code lace laze lash,salto_ilegal,4.503214099997422,76,13,1,,
+d6-100,6,hybrid,1,0,0,noun noon loon loom loop loot root,sin_presupuesto,26.52178300000378,1179,25,12,,6
+d6-100,6,hybrid,2,0,0,noun noon loon loom loop loot root rook,sin_presupuesto,15.016548399988096,1177,26,12,,5
+d6-100,6,hybrid,3,0,0,noun noon loon loom loop loot root room rook,sin_presupuesto,17.696349799982272,1173,32,12,,4
+d6-100,6,ablation_random,1,0,0,noun noon goon goof woof roof poof pooh poop hoop hood good gold,sin_presupuesto,0.0020013000175822526,0,0,0,,
+d6-100,6,ablation_random,2,0,0,noun noon loon loop hoop hood hold told fold bold wold cold coed,sin_presupuesto,0.001822499994887039,0,0,0,,
+d6-100,6,ablation_random,3,0,0,noun noon goon gook look kook book boon soon soot toot boot bout,sin_presupuesto,0.0018697000050451607,0,0,0,,
+d6-100,6,ablation_hamming,1,1,0,noun noon loon look loot lost last lash,ok,0.001482499996200204,0,0,0,,
+d6-100,6,ablation_hamming,2,0,0,noun noon loon lorn loin lain lawn fawn fain fail tail bail bait,sin_presupuesto,0.0023250000085681677,0,0,0,,
+d6-100,6,ablation_hamming,3,1,0,noun noon loon loom loot lost last lash,ok,0.0013564999972004443,0,0,0,,

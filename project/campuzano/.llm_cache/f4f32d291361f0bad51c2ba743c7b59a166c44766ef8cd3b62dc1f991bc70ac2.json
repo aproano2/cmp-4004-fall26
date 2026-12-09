@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: stem. Goal word: rash.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nitem, step, stet, stew\nAnswer with only that one word.", "temperature": 0.7, "seed": 204, "model": "qwen2.5:3b", "response": "stew", "seconds": 1.5067589999816846, "tokens_in": 81, "tokens_out": 3}

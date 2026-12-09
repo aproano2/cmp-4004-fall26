@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: leaf. Goal word: shad.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndeaf, leak, lean, leap, loaf\nAnswer with only that one word.", "temperature": 0.7, "seed": 106, "model": "qwen2.5:3b", "response": "leap", "seconds": 3.8449772000021767, "tokens_in": 84, "tokens_out": 3}

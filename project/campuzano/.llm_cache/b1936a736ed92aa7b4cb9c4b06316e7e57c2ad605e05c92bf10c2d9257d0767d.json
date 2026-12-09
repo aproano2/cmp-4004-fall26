@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: need. Goal word: sear.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndeed, feed, meed, nerd, seed, weed\nAnswer with only that one word.", "temperature": 0.7, "seed": 307, "model": "qwen2.5:3b", "response": "seed", "seconds": 3.666708699980518, "tokens_in": 87, "tokens_out": 2}
