@@ -1,0 +1,36 @@
+level,stage,outcome,duel_category,runs
+2,final,accepted,correct,59
+2,final,invalid_plan,caught: wrong model (refuses),7
+2,final,parse_error,caught: malformed PDDL (refuses),7
+2,final,no_plan,caught: unsolvable model (refuses),2
+4,final,accepted,correct,36
+4,final,parse_error,caught: malformed PDDL (refuses),20
+4,final,invalid_plan,caught: wrong model (refuses),18
+4,final,no_plan,caught: unsolvable model (refuses),1
+6,final,accepted,correct,30
+6,final,parse_error,caught: malformed PDDL (refuses),21
+6,final,invalid_plan,caught: wrong model (refuses),20
+6,final,solver_timeout,times out,2
+6,final,no_plan,caught: unsolvable model (refuses),2
+7,final,accepted,correct,27
+7,final,parse_error,caught: malformed PDDL (refuses),24
+7,final,invalid_plan,caught: wrong model (refuses),23
+7,final,solver_timeout,times out,1
+2,first_attempt,accepted,correct,55
+2,first_attempt,no_plan,caught: unsolvable model (refuses),11
+2,first_attempt,parse_error,caught: malformed PDDL (refuses),7
+2,first_attempt,invalid_plan,caught: wrong model (refuses),2
+4,first_attempt,accepted,correct,32
+4,first_attempt,no_plan,caught: unsolvable model (refuses),16
+4,first_attempt,invalid_plan,caught: wrong model (refuses),15
+4,first_attempt,parse_error,caught: malformed PDDL (refuses),12
+6,first_attempt,accepted,correct,25
+6,first_attempt,parse_error,caught: malformed PDDL (refuses),21
+6,first_attempt,invalid_plan,caught: wrong model (refuses),18
+6,first_attempt,no_plan,caught: unsolvable model (refuses),9
+6,first_attempt,solver_timeout,times out,2
+7,first_attempt,parse_error,caught: malformed PDDL (refuses),26
+7,first_attempt,accepted,correct,25
+7,first_attempt,invalid_plan,caught: wrong model (refuses),16
+7,first_attempt,no_plan,caught: unsolvable model (refuses),7
+7,first_attempt,solver_timeout,times out,1

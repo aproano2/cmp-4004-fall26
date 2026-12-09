@@ -1,0 +1,135 @@
+{
+  "method": "Mean over seeds within each instance; paired percentile bootstrap over instances, 5000 replicates, seed 4004. Fixed constructed benchmark; intervals are descriptive and do not establish population generalization. Identical observed values produce zero-width intervals, not certainty.",
+  "timing": "Direct generation time and classical elapsed time include different work; descriptive only.",
+  "quality": "Plan-length ratios condition on successful plans and are not an unconditional comparison.",
+  "inputs_sha256": {
+    "data/instances.json": "625206858b79caaca2239bf3eae297abd8b73e972281847163881b090e054071",
+    "data/reference_plans.json": "ad9c85aec2ba42dbf3682bf7ca615d5009d260b143f18769b371d2ee1c029e5c",
+    "results/direct-final-evaluated.jsonl": "ce8c84e5c047ac2ce32ce6a5f7fef0dc360c59f8051c51c59b88ce5f46473ad1",
+    "results/classical-pddl-evaluated.jsonl": "f15d95e41f8b16fa1cab229c0b9e012eeb852a5011f1b8679a801d63c1975f17",
+    "results/direct-final.jsonl": "1a32684a7b634a75cd947c6b760f2355264a5d55dcf267a815c14baa20c76961",
+    "results/classical-pddl.jsonl": "8d8e19decbe01d7894f21749a36de5941f53a4df908888a65db3f459edac114d"
+  },
+  "summary": [
+    {
+      "level": "overall",
+      "metric": "direct",
+      "instances": 100,
+      "mean": 0.003333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 0.01
+    },
+    {
+      "level": "overall",
+      "metric": "classical",
+      "instances": 100,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": "overall",
+      "metric": "direct_minus_classical",
+      "instances": 100,
+      "mean": -0.9966666666666667,
+      "ci_low": -1.0,
+      "ci_high": -0.99
+    },
+    {
+      "level": 2,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0.013333333333333332,
+      "ci_low": 0.0,
+      "ci_high": 0.04
+    },
+    {
+      "level": 2,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 2,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -0.9866666666666667,
+      "ci_low": -1.0,
+      "ci_high": -0.96
+    },
+    {
+      "level": 4,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "level": 4,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 4,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -1,
+      "ci_low": -1.0,
+      "ci_high": -1.0
+    },
+    {
+      "level": 6,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "level": 6,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 6,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -1,
+      "ci_low": -1.0,
+      "ci_high": -1.0
+    },
+    {
+      "level": 7,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "level": 7,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 7,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -1,
+      "ci_low": -1.0,
+      "ci_high": -1.0
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "method": "Mean over seeds within each instance; paired percentile bootstrap over instances, 5000 replicates, seed 4004. Fixed constructed benchmark; intervals are descriptive and do not establish population generalization. Identical observed values produce zero-width intervals, not certainty.",
+  "timing": "Direct generation time, classical elapsed time and hybrid elapsed time include different work; descriptive only. Cached runs are excluded.",
+  "quality": "Plan-length ratios condition on successful plans and are not an unconditional comparison.",
+  "inputs_sha256": {
+    "data/instances.json": "625206858b79caaca2239bf3eae297abd8b73e972281847163881b090e054071",
+    "data/reference_plans.json": "ad9c85aec2ba42dbf3682bf7ca615d5009d260b143f18769b371d2ee1c029e5c",
+    "results/direct-final-evaluated.jsonl": "ce8c84e5c047ac2ce32ce6a5f7fef0dc360c59f8051c51c59b88ce5f46473ad1",
+    "results/classical-pddl-evaluated.jsonl": "f15d95e41f8b16fa1cab229c0b9e012eeb852a5011f1b8679a801d63c1975f17",
+    "results/hybrid-evaluated.jsonl": "aa922451dc1c52ebcbb546f69a42007e946bf2f6c564a61df39237515979fbeb",
+    "results/direct-final.jsonl": "1a32684a7b634a75cd947c6b760f2355264a5d55dcf267a815c14baa20c76961",
+    "results/classical-pddl.jsonl": "8d8e19decbe01d7894f21749a36de5941f53a4df908888a65db3f459edac114d",
+    "results/hybrid.jsonl": "276bdd2643eda9f5fbefea0c65bd9b442b1d850e28bb261106d3653861aa24f4"
+  },
+  "summary": [
+    {
+      "level": "overall",
+      "metric": "direct",
+      "instances": 100,
+      "mean": 0.003333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 0.01
+    },
+    {
+      "level": "overall",
+      "metric": "classical",
+      "instances": 100,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": "overall",
+      "metric": "hybrid",
+      "instances": 100,
+      "mean": 0.5066666666666666,
+      "ci_low": 0.4333333333333333,
+      "ci_high": 0.58
+    },
+    {
+      "level": "overall",
+      "metric": "direct_minus_classical",
+      "instances": 100,
+      "mean": -0.9966666666666667,
+      "ci_low": -1.0,
+      "ci_high": -0.99
+    },
+    {
+      "level": "overall",
+      "metric": "hybrid_minus_classical",
+      "instances": 100,
+      "mean": -0.49333333333333335,
+      "ci_low": -0.5666666666666668,
+      "ci_high": -0.42
+    },
+    {
+      "level": "overall",
+      "metric": "hybrid_minus_direct",
+      "instances": 100,
+      "mean": 0.5033333333333333,
+      "ci_low": 0.43,
+      "ci_high": 0.5766666666666667
+    },
+    {
+      "level": 2,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0.013333333333333332,
+      "ci_low": 0.0,
+      "ci_high": 0.04
+    },
+    {
+      "level": 2,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 2,
+      "metric": "hybrid",
+      "instances": 25,
+      "mean": 0.7866666666666666,
+      "ci_low": 0.6533333333333333,
+      "ci_high": 0.9066666666666667
+    },
+    {
+      "level": 2,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -0.9866666666666667,
+      "ci_low": -1.0,
+      "ci_high": -0.96
+    },
+    {
+      "level": 2,
+      "metric": "hybrid_minus_classical",
+      "instances": 25,
+      "mean": -0.21333333333333335,
+      "ci_low": -0.34666666666666673,
+      "ci_high": -0.10666666666666667
+    },
+    {
+      "level": 2,
+      "metric": "hybrid_minus_direct",
+      "instances": 25,
+      "mean": 0.7733333333333333,
+      "ci_low": 0.6533333333333333,
+      "ci_high": 0.88
+    },
+    {
+      "level": 4,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "level": 4,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 4,
+      "metric": "hybrid",
+      "instances": 25,
+      "mean": 0.48,
+      "ci_low": 0.33333333333333326,
+      "ci_high": 0.6133333333333333
+    },
+    {
+      "level": 4,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -1,
+      "ci_low": -1.0,
+      "ci_high": -1.0
+    },
+    {
+      "level": 4,
+      "metric": "hybrid_minus_classical",
+      "instances": 25,
+      "mean": -0.52,
+      "ci_low": -0.6666666666666667,
+      "ci_high": -0.3866666666666667
+    },
+    {
+      "level": 4,
+      "metric": "hybrid_minus_direct",
+      "instances": 25,
+      "mean": 0.48,
+      "ci_low": 0.3466666666666666,
+      "ci_high": 0.6133333333333333
+    },
+    {
+      "level": 6,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "level": 6,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 6,
+      "metric": "hybrid",
+      "instances": 25,
+      "mean": 0.39999999999999997,
+      "ci_low": 0.26666666666666666,
+      "ci_high": 0.5333333333333333
+    },
+    {
+      "level": 6,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -1,
+      "ci_low": -1.0,
+      "ci_high": -1.0
+    },
+    {
+      "level": 6,
+      "metric": "hybrid_minus_classical",
+      "instances": 25,
+      "mean": -0.6,
+      "ci_low": -0.7333333333333334,
+      "ci_high": -0.46666666666666673
+    },
+    {
+      "level": 6,
+      "metric": "hybrid_minus_direct",
+      "instances": 25,
+      "mean": 0.39999999999999997,
+      "ci_low": 0.26666666666666666,
+      "ci_high": 0.5333333333333333
+    },
+    {
+      "level": 7,
+      "metric": "direct",
+      "instances": 25,
+      "mean": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "level": 7,
+      "metric": "classical",
+      "instances": 25,
+      "mean": 1,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "level": 7,
+      "metric": "hybrid",
+      "instances": 25,
+      "mean": 0.36,
+      "ci_low": 0.22666666666666666,
+      "ci_high": 0.4933333333333333
+    },
+    {
+      "level": 7,
+      "metric": "direct_minus_classical",
+      "instances": 25,
+      "mean": -1,
+      "ci_low": -1.0,
+      "ci_high": -1.0
+    },
+    {
+      "level": 7,
+      "metric": "hybrid_minus_classical",
+      "instances": 25,
+      "mean": -0.64,
+      "ci_low": -0.7733333333333334,
+      "ci_high": -0.5066666666666667
+    },
+    {
+      "level": 7,
+      "metric": "hybrid_minus_direct",
+      "instances": 25,
+      "mean": 0.36,
+      "ci_low": 0.22666666666666666,
+      "ci_high": 0.4933333333333333
+    }
+  ]
+}
