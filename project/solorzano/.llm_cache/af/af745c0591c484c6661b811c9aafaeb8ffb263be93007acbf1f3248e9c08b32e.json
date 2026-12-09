@@ -1,0 +1,15 @@
+{
+  "text": "Primero, exploraremos la grilla paso a paso, asegurándonos de no pisar muros y que siempre nos movamos hacia la meta (G = [6, 6]).\n\n1. Comenzamos en [0, 0] (S).\n2. Movemos a la derecha a [0, 1] (no hay muro).\n3. Movemos a la derecha a [0, 2] (no hay muro).\n4. Movemos abajo a [1, 2] (no hay muro).\n5. Movemos abajo a [2, 2] (no hay muro).\n6. Movemos abajo a [3, 2] (no hay muro).\n7. Movemos abajo a [4, 2] (no hay muro).\n8. Movemos abajo a [5, 2] (no hay muro).\n9. Movemos abajo a [6, 2] (no hay muro).\n10. Movemos abajo a [6, 3] (no hay muro).\n11. Movemos abajo a [6, 4] (no hay muro).\n12. Movemos abajo a [6, 5] (no hay muro).\n13. Movemos abajo a [6, 6] (G).\n\nLa ruta más corta es:\n\nRUTA: [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6]]\n\nEsta ruta tiene 12 pasos y llega a la meta G.",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Tienes una grilla de 7x7. S es el inicio, G es la meta, # es un muro y . es una casilla libre.\nInicio S = [0, 0]. Meta G = [6, 6].\nLas filas se numeran a la izquierda y las columnas arriba.\n\n    0  1  2  3  4  5  6\n 0  S  #  .  #  .  .  #\n 1  .  .  .  .  .  .  .\n 2  #  .  .  .  #  .  .\n 3  #  .  .  .  .  #  .\n 4  #  .  .  #  .  .  .\n 5  .  #  .  .  .  .  .\n 6  .  .  #  .  .  .  G\n\nMuros [fila, columna]: [[0,1],[0,3],[0,6],[2,0],[2,4],[3,0],[3,5],[4,0],[4,3],[5,1],[6,2]]\n\nReglas:\n- Cada paso mueve una casilla arriba, abajo, izquierda o derecha (no diagonal).\n- No se puede pasar por un muro (#) ni salir de la grilla.\n- La ruta empieza en S y termina en G.\n- Queremos la ruta con la menor cantidad de pasos.\n\nPiensa paso a paso: revisa cada movimiento y que la casilla no sea un muro. Al final escribe una línea que empiece con RUTA: seguida de la lista JSON de coordenadas [fila, columna], incluyendo inicio y meta.",
+  "temperature": 0.5,
+  "seed": 1,
+  "elapsed": 6.905350100000078,
+  "meta": {
+    "eval_count": 396,
+    "prompt_eval_count": 414,
+    "total_duration": 4848501900
+  },
+  "cached_at": "2026-11-30T15:10:48"
+}

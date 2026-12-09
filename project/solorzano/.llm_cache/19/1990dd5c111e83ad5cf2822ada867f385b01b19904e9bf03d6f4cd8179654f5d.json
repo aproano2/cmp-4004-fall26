@@ -1,0 +1,15 @@
+{
+  "text": "[[0,0],[0,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[8,3],[8,4],[8,5],[8,6],[8,7],[8,8]]",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Tienes una grilla de 9x9. S es el inicio, G es la meta, # es un muro y . es una casilla libre.\nInicio S = [0, 0]. Meta G = [8, 8].\nLas filas se numeran a la izquierda y las columnas arriba.\n\n    0  1  2  3  4  5  6  7  8\n 0  S  .  #  #  .  .  .  #  #\n 1  .  .  #  .  .  .  .  .  #\n 2  .  .  .  #  .  #  .  .  #\n 3  .  #  .  .  .  .  .  .  .\n 4  .  .  .  .  .  .  .  .  .\n 5  .  #  #  .  .  .  .  .  .\n 6  .  .  .  #  .  .  #  .  .\n 7  .  .  #  #  #  .  #  .  .\n 8  .  .  .  .  #  .  .  .  G\n\nMuros [fila, columna]: [[0,2],[0,3],[0,7],[0,8],[1,2],[1,8],[2,3],[2,5],[2,8],[3,1],[5,1],[5,2],[6,3],[6,6],[7,2],[7,3],[7,4],[7,6],[8,4]]\n\nReglas:\n- Cada paso mueve una casilla arriba, abajo, izquierda o derecha (no diagonal).\n- No se puede pasar por un muro (#) ni salir de la grilla.\n- La ruta empieza en S y termina en G.\n- Queremos la ruta con la menor cantidad de pasos.\n\nResponde SOLO con una lista JSON de coordenadas [fila, columna], incluyendo el inicio y la meta, por ejemplo [[0,0],[0,1],[1,1]]. No escribas nada más.",
+  "temperature": 0.5,
+  "seed": 1,
+  "elapsed": 3.6074886000000106,
+  "meta": {
+    "eval_count": 70,
+    "prompt_eval_count": 510,
+    "total_duration": 1534106700
+  },
+  "cached_at": "2026-11-30T15:09:38"
+}

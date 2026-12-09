@@ -1,0 +1,15 @@
+{
+  "text": "Para encontrar la ruta con la menor cantidad de pasos desde el inicio S hasta la meta G, vamos a analizar paso a paso cada movimiento permitido, asegurándonos de que no se salga de la grilla o no se pase por un muro.\n\nLa grilla y las reglas son las siguientes:\n```\n    0  1  2  3  4\n0  S  .  .  #  .\n1  #  .  .  #  #\n2  .  .  .  #  .\n3  .  .  .  .  .\n4  .  .  .  .  G\n```\n\nLas filas y columnas son:\n- Filas: [0, 1, 2, 3, 4]\n- Columnas: [0, 1, 2, 3, 4]\n\nLas coordenadas de inicio y meta son:\n- Inicio: [0, 0]\n- Meta: [4, 4]\n\nLas coordenadas de muros son:\n- [0, 3]\n- [1, 0]\n- [1, 3]\n- [1, 4]\n- [2, 3]\n\nVamos a analizar los movimientos:\n\n1. Desde [0, 0] (S) hacia abajo a [1, 0] (No muro)\n2. Desde [1, 0] hacia abajo a [2, 0] (No muro)\n3. Desde [2, 0] hacia abajo a [3, 0] (No muro)\n4. Desde [3, 0] hacia abajo a [4, 0] (No muro)\n5. Desde [4, 0] hacia abajo a [4, 1] (No muro)\n6. Desde [4, 1] hacia abajo a [4, 2] (No muro)\n7. Desde [4, 2] hacia abajo a [4, 3] (No muro)\n8. Desde [4, 3] hacia abajo a [4, 4] (No muro)\n\nLa ruta con la menor cantidad de pasos es:\n```\nRUTA: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]]\n```\n\nEsta ruta tiene 9 pasos y cumple con todas las condiciones dadas.",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Tienes una grilla de 5x5. S es el inicio, G es la meta, # es un muro y . es una casilla libre.\nInicio S = [0, 0]. Meta G = [4, 4].\nLas filas se numeran a la izquierda y las columnas arriba.\n\n    0  1  2  3  4\n 0  S  .  .  #  .\n 1  #  .  .  #  #\n 2  .  .  .  #  .\n 3  .  .  .  .  .\n 4  .  .  .  .  G\n\nMuros [fila, columna]: [[0,3],[1,0],[1,3],[1,4],[2,3]]\n\nReglas:\n- Cada paso mueve una casilla arriba, abajo, izquierda o derecha (no diagonal).\n- No se puede pasar por un muro (#) ni salir de la grilla.\n- La ruta empieza en S y termina en G.\n- Queremos la ruta con la menor cantidad de pasos.\n\nPiensa paso a paso: revisa cada movimiento y que la casilla no sea un muro. Al final escribe una línea que empiece con RUTA: seguida de la lista JSON de coordenadas [fila, columna], incluyendo inicio y meta.",
+  "temperature": 0.5,
+  "seed": 1,
+  "elapsed": 8.531373099999996,
+  "meta": {
+    "eval_count": 556,
+    "prompt_eval_count": 332,
+    "total_duration": 6451418300
+  },
+  "cached_at": "2026-11-30T15:10:32"
+}
