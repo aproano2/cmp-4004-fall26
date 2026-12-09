@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: econ. Goal word: eccl.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\necol, icon\nAnswer with only that one word.", "temperature": 0.7, "seed": 300, "model": "qwen2.5:3b", "response": "icon", "seconds": 1.3408006000099704, "tokens_in": 78, "tokens_out": 2}

@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: clip. Goal word: neck.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nblip, chip, clap, clii, clix, clop, slip\nAnswer with only that one word.", "temperature": 0.7, "seed": 208, "model": "qwen2.5:3b", "response": "clap", "seconds": 1.662207599991234, "tokens_in": 90, "tokens_out": 3}

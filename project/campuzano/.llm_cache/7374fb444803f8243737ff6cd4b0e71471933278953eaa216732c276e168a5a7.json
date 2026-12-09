@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: grew. Goal word: wain.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbrew, crew, drew, grep\nAnswer with only that one word.", "temperature": 0.7, "seed": 206, "model": "qwen2.5:3b", "response": "drew", "seconds": 1.3386370000080206, "tokens_in": 81, "tokens_out": 3}

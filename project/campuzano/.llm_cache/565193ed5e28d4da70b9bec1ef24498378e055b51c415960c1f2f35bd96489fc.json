@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: roan. Goal word: reap.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nloan, moan, road, roam, roar\nAnswer with only that one word.", "temperature": 0.7, "seed": 101, "model": "qwen2.5:3b", "response": "road", "seconds": 3.680908599984832, "tokens_in": 84, "tokens_out": 2}

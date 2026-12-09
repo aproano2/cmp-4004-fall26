@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: mach. Goal word: icon.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nmace, mash, math, much\nAnswer with only that one word.", "temperature": 0.7, "seed": 308, "model": "qwen2.5:3b", "response": "much", "seconds": 1.709098699997412, "tokens_in": 81, "tokens_out": 2}

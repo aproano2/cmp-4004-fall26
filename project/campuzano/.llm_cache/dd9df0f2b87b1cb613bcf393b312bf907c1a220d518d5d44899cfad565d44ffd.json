@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: whir. Goal word: claw.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nweir, whim, whiz\nAnswer with only that one word.", "temperature": 0.7, "seed": 104, "model": "qwen2.5:3b", "response": "whiz", "seconds": 4.856293699995149, "tokens_in": 81, "tokens_out": 3}

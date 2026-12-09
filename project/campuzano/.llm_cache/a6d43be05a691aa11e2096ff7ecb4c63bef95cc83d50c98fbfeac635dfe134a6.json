@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: snob. Goal word: toke.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nknob, slob, snog, snot, snow, snub\nAnswer with only that one word.", "temperature": 0.7, "seed": 200, "model": "qwen2.5:3b", "response": "snog", "seconds": 1.6495959000021685, "tokens_in": 91, "tokens_out": 3}

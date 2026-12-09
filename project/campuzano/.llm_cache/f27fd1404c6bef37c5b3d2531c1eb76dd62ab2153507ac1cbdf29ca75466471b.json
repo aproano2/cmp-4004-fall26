@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: sold. Goal word: such.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbold, cold, fold, gold, mold, wold\nAnswer with only that one word.", "temperature": 0.7, "seed": 311, "model": "qwen2.5:3b", "response": "fold", "seconds": 3.3460614000214264, "tokens_in": 85, "tokens_out": 2}

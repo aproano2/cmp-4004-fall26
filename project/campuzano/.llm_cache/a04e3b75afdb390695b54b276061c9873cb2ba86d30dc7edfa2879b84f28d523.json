@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: koan. Goal word: reap.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nkhan, loan, moan, roan\nAnswer with only that one word.", "temperature": 0.7, "seed": 300, "model": "qwen2.5:3b", "response": "roan", "seconds": 1.5005000999954063, "tokens_in": 84, "tokens_out": 3}

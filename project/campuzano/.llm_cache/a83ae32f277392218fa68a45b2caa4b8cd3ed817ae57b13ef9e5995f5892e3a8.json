@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: scow. Goal word: foot.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nshow, slow, snow, stow\nAnswer with only that one word.", "temperature": 0.7, "seed": 200, "model": "qwen2.5:3b", "response": "slow", "seconds": 0.998359299992444, "tokens_in": 82, "tokens_out": 2}

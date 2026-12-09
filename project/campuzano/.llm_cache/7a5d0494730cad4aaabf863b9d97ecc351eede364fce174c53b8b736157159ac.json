@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: burp. Goal word: fury.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbump, burg, burl, burn, burr, bury\nAnswer with only that one word.", "temperature": 0.7, "seed": 200, "model": "qwen2.5:3b", "response": "burn", "seconds": 1.3508223000098951, "tokens_in": 88, "tokens_out": 2}

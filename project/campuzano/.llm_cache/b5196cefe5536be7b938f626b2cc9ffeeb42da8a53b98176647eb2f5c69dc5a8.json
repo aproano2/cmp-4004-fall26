@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: prov. Goal word: wain.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nprod, prom, prop, prow\nAnswer with only that one word.", "temperature": 0.7, "seed": 101, "model": "qwen2.5:3b", "response": "prow", "seconds": 3.6827383000054397, "tokens_in": 81, "tokens_out": 3}

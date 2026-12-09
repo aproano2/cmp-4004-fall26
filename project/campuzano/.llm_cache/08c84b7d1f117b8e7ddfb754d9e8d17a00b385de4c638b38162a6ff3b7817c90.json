@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: sped. Goal word: marl.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nseed, shed, sled, spec, spud\nAnswer with only that one word.", "temperature": 0.7, "seed": 109, "model": "qwen2.5:3b", "response": "spec", "seconds": 3.6907671999942977, "tokens_in": 84, "tokens_out": 2}

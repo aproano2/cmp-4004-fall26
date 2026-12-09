@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: knew. Goal word: knob.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nanew, know\nAnswer with only that one word.", "temperature": 0.7, "seed": 301, "model": "qwen2.5:3b", "response": "know", "seconds": 1.3242553000163753, "tokens_in": 77, "tokens_out": 2}

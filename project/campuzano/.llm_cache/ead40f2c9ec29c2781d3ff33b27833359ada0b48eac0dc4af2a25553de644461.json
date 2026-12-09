@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: spew. Goal word: marl.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nshew, skew, slew, spec, sped\nAnswer with only that one word.", "temperature": 0.7, "seed": 108, "model": "qwen2.5:3b", "response": "sped", "seconds": 4.8603334999934305, "tokens_in": 85, "tokens_out": 3}

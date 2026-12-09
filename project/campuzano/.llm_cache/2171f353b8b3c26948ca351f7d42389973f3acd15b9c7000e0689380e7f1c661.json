@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: poly. Goal word: such.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\npoky, pole, poll, polo, pony, posy\nAnswer with only that one word.", "temperature": 0.7, "seed": 305, "model": "qwen2.5:3b", "response": "pollo", "seconds": 3.6750510999991093, "tokens_in": 86, "tokens_out": 3}

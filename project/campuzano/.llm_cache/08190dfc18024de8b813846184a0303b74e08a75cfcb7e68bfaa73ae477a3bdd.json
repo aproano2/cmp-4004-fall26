@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: hurl. Goal word: poke.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nburl, furl, hull, hurt, purl\nAnswer with only that one word.", "temperature": 0.7, "seed": 109, "model": "qwen2.5:3b", "response": "hurl", "seconds": 1.3325699999986682, "tokens_in": 85, "tokens_out": 3}

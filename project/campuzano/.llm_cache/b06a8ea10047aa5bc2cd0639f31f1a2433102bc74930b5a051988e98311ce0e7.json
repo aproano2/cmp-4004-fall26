@@ -1,0 +1,1 @@
+{"prompt": "Word ladder: change exactly ONE letter at a time; every word must be a real English 4-letter word.\nStart: whee\nGoal: claw\nAnswer with only the ladder, words separated by ->, from start to goal.", "temperature": 0.7, "seed": 2, "model": "qwen2.5:3b", "response": "whee -> wreak -> wreak -> claw", "seconds": 3.1999582999851555, "tokens_in": 77, "tokens_out": 9}

@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: spec. Goal word: marl.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nspic\nAnswer with only that one word.", "temperature": 0.7, "seed": 110, "model": "qwen2.5:3b", "response": "spic", "seconds": 4.151389500009827, "tokens_in": 76, "tokens_out": 3}

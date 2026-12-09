@@ -1,0 +1,155 @@
+[
+ {
+  "id": "d2-101",
+  "start": "dang",
+  "goal": "rant",
+  "distance": 2,
+  "solution": [
+   "dang",
+   "rang",
+   "rant"
+  ]
+ },
+ {
+  "id": "d2-102",
+  "start": "snot",
+  "goal": "shod",
+  "distance": 2,
+  "solution": [
+   "snot",
+   "shot",
+   "shod"
+  ]
+ },
+ {
+  "id": "d2-103",
+  "start": "pike",
+  "goal": "duke",
+  "distance": 2,
+  "solution": [
+   "pike",
+   "dike",
+   "duke"
+  ]
+ },
+ {
+  "id": "d3-104",
+  "start": "raga",
+  "goal": "same",
+  "distance": 3,
+  "solution": [
+   "raga",
+   "rage",
+   "sage",
+   "same"
+  ]
+ },
+ {
+  "id": "d3-105",
+  "start": "whiz",
+  "goal": "chap",
+  "distance": 3,
+  "solution": [
+   "whiz",
+   "whip",
+   "chip",
+   "chap"
+  ]
+ },
+ {
+  "id": "d3-106",
+  "start": "cloy",
+  "goal": "flab",
+  "distance": 3,
+  "solution": [
+   "cloy",
+   "clay",
+   "flay",
+   "flab"
+  ]
+ },
+ {
+  "id": "d4-107",
+  "start": "tune",
+  "goal": "worn",
+  "distance": 4,
+  "solution": [
+   "tune",
+   "tone",
+   "tore",
+   "torn",
+   "worn"
+  ]
+ },
+ {
+  "id": "d4-108",
+  "start": "lyre",
+  "goal": "kind",
+  "distance": 4,
+  "solution": [
+   "lyre",
+   "lire",
+   "line",
+   "kine",
+   "kind"
+  ]
+ },
+ {
+  "id": "d4-109",
+  "start": "play",
+  "goal": "crop",
+  "distance": 4,
+  "solution": [
+   "play",
+   "clay",
+   "clap",
+   "clop",
+   "crop"
+  ]
+ },
+ {
+  "id": "d6-110",
+  "start": "tile",
+  "goal": "away",
+  "distance": 6,
+  "solution": [
+   "tile",
+   "mile",
+   "mire",
+   "miry",
+   "airy",
+   "awry",
+   "away"
+  ]
+ },
+ {
+  "id": "d6-111",
+  "start": "sash",
+  "goal": "slip",
+  "distance": 6,
+  "solution": [
+   "sash",
+   "sass",
+   "sans",
+   "sand",
+   "said",
+   "slid",
+   "slip"
+  ]
+ },
+ {
+  "id": "d6-112",
+  "start": "hots",
+  "goal": "silt",
+  "distance": 6,
+  "solution": [
+   "hots",
+   "hols",
+   "hold",
+   "gold",
+   "gild",
+   "gilt",
+   "silt"
+  ]
+ }
+]

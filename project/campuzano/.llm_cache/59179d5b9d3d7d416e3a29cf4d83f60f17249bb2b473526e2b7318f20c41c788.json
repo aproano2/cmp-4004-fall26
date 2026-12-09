@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: tern. Goal word: morn.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nfern, tarn, term, terr, torn, turn\nAnswer with only that one word.", "temperature": 0.7, "seed": 104, "model": "qwen2.5:3b", "response": "torn", "seconds": 4.325842699996429, "tokens_in": 85, "tokens_out": 3}

@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: warm. Goal word: fade.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nfarm, harm, ware, warp, wart, worm\nAnswer with only that one word.", "temperature": 0.7, "seed": 111, "model": "qwen2.5:3b", "response": "ware", "seconds": 3.983571999997366, "tokens_in": 84, "tokens_out": 2}

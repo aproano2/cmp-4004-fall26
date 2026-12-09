@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: polo. Goal word: such.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\npole, poll, solo\nAnswer with only that one word.", "temperature": 0.7, "seed": 308, "model": "qwen2.5:3b", "response": "solo", "seconds": 3.8406182999897283, "tokens_in": 78, "tokens_out": 3}

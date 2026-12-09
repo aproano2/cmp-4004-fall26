@@ -1,0 +1,41 @@
+id,distance,arm,seed,success,optimal,path,status,seconds,tokens_in,tokens_out,calls
+d2-001,2,llm,0,0,0,tyke peek peal peal pore torr tore,salto_ilegal,11.591092499991646,77,25,1
+d2-001,2,llm,1,0,0,tyke tree trek took toes tore,salto_ilegal,7.655599899997469,77,16,1
+d2-001,2,llm,2,0,0,tyke tree trek took toes tore,salto_ilegal,7.860690200002864,77,16,1
+d2-001,2,llm,3,0,0,tyke tree trek took toes tore,salto_ilegal,8.037807300017448,77,16,1
+d2-001,2,llm,4,0,0,tyke tree trek took toes tore,salto_ilegal,7.869103600009112,77,16,1
+d2-014,2,llm,0,0,0,zone seen sine,salto_ilegal,5.693947099993238,76,9,1
+d2-014,2,llm,1,0,0,zone seen sine,salto_ilegal,3.504030000010971,76,9,1
+d2-014,2,llm,2,0,0,zone seen sine,salto_ilegal,4.058900599979097,76,9,1
+d2-014,2,llm,3,0,0,zone seen sine,salto_ilegal,4.3363992999948096,76,9,1
+d2-014,2,llm,4,0,0,zone seen sine,salto_ilegal,3.495524199999636,76,9,1
+d3-027,3,llm,0,0,0,lath thaw hone loan lone,salto_ilegal,10.727163300005486,77,19,1
+d3-027,3,llm,1,0,0,lath math maso,palabra_inexistente,5.548943800007692,77,13,1
+d3-027,3,llm,2,0,0,lath math maso,palabra_inexistente,5.661298999999417,77,13,1
+d3-027,3,llm,3,0,0,lath math maso,palabra_inexistente,5.544613100006245,77,13,1
+d3-027,3,llm,4,0,0,lath math maso,palabra_inexistente,4.539417799998773,77,13,1
+d3-040,3,llm,0,0,0,daze dayz payz pazz patz tart,palabra_inexistente,10.860201399977086,77,18,1
+d3-040,3,llm,1,0,0,daze dayz payz tayz tart,palabra_inexistente,8.20658940001158,77,16,1
+d3-040,3,llm,2,0,0,daze dayz payz tayz tart,palabra_inexistente,7.5427224000159185,77,16,1
+d3-040,3,llm,3,0,0,daze dayz payz tayz tart,palabra_inexistente,8.023298599990085,77,16,1
+d3-040,3,llm,4,0,0,daze dayz payz tayz tart,palabra_inexistente,8.544639399973676,77,16,1
+d4-053,4,llm,0,0,0,bout putt push,salto_ilegal,6.866153399983887,76,10,1
+d4-053,4,llm,1,0,0,bout putt putt pout pout puss push,salto_ilegal,9.88812859999598,76,19,1
+d4-053,4,llm,2,0,0,bout putt putt pout pout puss push,salto_ilegal,9.529238499992061,76,19,1
+d4-053,4,llm,3,0,0,bout putt putt pout pout puss push,salto_ilegal,8.538225500000408,76,19,1
+d4-053,4,llm,4,0,0,bout putt putt pout pout puss push,salto_ilegal,8.865579600009369,76,19,1
+d4-066,4,llm,0,0,0,fumy fume fume fume fume fume fume safe,salto_ilegal,13.572508999990532,78,24,1
+d4-066,4,llm,1,0,0,fumy fume fume fume fume fume save safe,salto_ilegal,10.552654600003734,78,23,1
+d4-066,4,llm,2,0,0,fumy fume fume fume fume fume save safe,salto_ilegal,11.382378200010862,78,23,1
+d4-066,4,llm,3,0,0,fumy fume fume fume fume fume save safe,salto_ilegal,10.90290049999021,78,23,1
+d4-066,4,llm,4,0,0,fumy fume fume fume fume fume save safe,salto_ilegal,10.031396400008816,78,23,1
+d6-079,6,llm,0,0,0,oath duct,salto_ilegal,7.547227800008841,76,12,1
+d6-079,6,llm,1,0,0,oath talk tack cact duct,salto_ilegal,8.698237600008724,76,19,1
+d6-079,6,llm,2,0,0,oath talk tack cact duct,salto_ilegal,8.866525200020988,76,19,1
+d6-079,6,llm,3,0,0,oath talk tack cact duct,salto_ilegal,8.36884199999622,76,19,1
+d6-079,6,llm,4,0,0,oath talk tack cact duct,salto_ilegal,8.731527099997038,76,19,1
+d6-092,6,llm,0,0,0,east,formato,56.28379859999404,77,120,1
+d6-092,6,llm,1,0,0,east zeta,salto_ilegal,38.835965300007956,77,80,1
+d6-092,6,llm,2,0,0,east zeta,salto_ilegal,39.4938431000046,77,80,1
+d6-092,6,llm,3,0,0,east zeta,salto_ilegal,36.52337609999813,77,80,1
+d6-092,6,llm,4,0,0,east zeta,salto_ilegal,38.500081100006355,77,80,1

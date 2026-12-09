@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "d2-001",
+  "start": "tyke",
+  "goal": "tore",
+  "distance": 2,
+  "solution": [
+   "tyke",
+   "toke",
+   "tore"
+  ]
+ },
+ {
+  "id": "d2-002",
+  "start": "prig",
+  "goal": "prom",
+  "distance": 2,
+  "solution": [
+   "prig",
+   "prim",
+   "prom"
+  ]
+ },
+ {
+  "id": "d2-003",
+  "start": "woke",
+  "goal": "word",
+  "distance": 2,
+  "solution": [
+   "woke",
+   "wore",
+   "word"
+  ]
+ },
+ {
+  "id": "d2-004",
+  "start": "burp",
+  "goal": "fury",
+  "distance": 2,
+  "solution": [
+   "burp",
+   "bury",
+   "fury"
+  ]
+ },
+ {
+  "id": "d2-005",
+  "start": "beau",
+  "goal": "lean",
+  "distance": 2,
+  "solution": [
+   "beau",
+   "bean",
+   "lean"
+  ]
+ },
+ {
+  "id": "d2-006",
+  "start": "ache",
+  "goal": "ashy",
+  "distance": 2,
+  "solution": [
+   "ache",
+   "achy",
+   "ashy"
+  ]
+ },
+ {
+  "id": "d2-007",
+  "start": "leak",
+  "goal": "peal",
+  "distance": 2,
+  "solution": [
+   "leak",
+   "peak",
+   "peal"
+  ]
+ },
+ {
+  "id": "d2-008",
+  "start": "hots",
+  "goal": "holy",
+  "distance": 2,
+  "solution": [
+   "hots",
+   "hols",
+   "holy"
+  ]
+ },
+ {
+  "id": "d2-009",
+  "start": "perk",
+  "goal": "hark",
+  "distance": 2,
+  "solution": [
+   "perk",
+   "park",
+   "hark"
+  ]
+ },
+ {
+  "id": "d2-010",
+  "start": "baby",
+  "goal": "bate",
+  "distance": 2,
+  "solution": [
+   "baby",
+   "babe",
+   "bate"
+  ]
+ },
+ {
+  "id": "d2-011",
+  "start": "code",
+  "goal": "sore",
+  "distance": 2,
+  "solution": [
+   "code",
+   "core",
+   "sore"
+  ]
+ },
+ {
+  "id": "d2-012",
+  "start": "heme",
+  "goal": "mere",
+  "distance": 2,
+  "solution": [
+   "heme",
+   "here",
+   "mere"
+  ]
+ },
+ {
+  "id": "d2-013",
+  "start": "drip",
+  "goal": "grim",
+  "distance": 2,
+  "solution": [
+   "drip",
+   "grip",
+   "grim"
+  ]
+ },
+ {
+  "id": "d2-014",
+  "start": "zone",
+  "goal": "sine",
+  "distance": 2,
+  "solution": [
+   "zone",
+   "zine",
+   "sine"
+  ]
+ },
+ {
+  "id": "d2-015",
+  "start": "jail",
+  "goal": "naif",
+  "distance": 2,
+  "solution": [
+   "jail",
+   "nail",
+   "naif"
+  ]
+ },
+ {
+  "id": "d2-016",
+  "start": "walk",
+  "goal": "tank",
+  "distance": 2,
+  "solution": [
+   "walk",
+   "talk",
+   "tank"
+  ]
+ },
+ {
+  "id": "d2-017",
+  "start": "mash",
+  "goal": "hasp",
+  "distance": 2,
+  "solution": [
+   "mash",
+   "hash",
+   "hasp"
+  ]
+ },
+ {
+  "id": "d2-018",
+  "start": "coil",
+  "goal": "coon",
+  "distance": 2,
+  "solution": [
+   "coil",
+   "coin",
+   "coon"
+  ]
+ },
+ {
+  "id": "d2-019",
+  "start": "econ",
+  "goal": "eccl",
+  "distance": 2,
+  "solution": [
+   "econ",
+   "ecol",
+   "eccl"
+  ]
+ },
+ {
+  "id": "d2-020",
+  "start": "husk",
+  "goal": "mush",
+  "distance": 2,
+  "solution": [
+   "husk",
+   "hush",
+   "mush"
+  ]
+ },
+ {
+  "id": "d2-021",
+  "start": "frag",
+  "goal": "flat",
+  "distance": 2,
+  "solution": [
+   "frag",
+   "flag",
+   "flat"
+  ]
+ },
+ {
+  "id": "d2-022",
+  "start": "lube",
+  "goal": "ruse",
+  "distance": 2,
+  "solution": [
+   "lube",
+   "rube",
+   "ruse"
+  ]
+ },
+ {
+  "id": "d2-023",
+  "start": "beak",
+  "goal": "back",
+  "distance": 2,
+  "solution": [
+   "beak",
+   "beck",
+   "back"
+  ]
+ },
+ {
+  "id": "d2-024",
+  "start": "quin",
+  "goal": "quot",
+  "distance": 2,
+  "solution": [
+   "quin",
+   "quit",
+   "quot"
+  ]
+ },
+ {
+  "id": "d2-025",
+  "start": "trad",
+  "goal": "wrap",
+  "distance": 2,
+  "solution": [
+   "trad",
+   "trap",
+   "wrap"
+  ]
+ },
+ {
+  "id": "d3-026",
+  "start": "help",
+  "goal": "half",
+  "distance": 3,
+  "solution": [
+   "help",
+   "hell",
+   "hall",
+   "half"
+  ]
+ },
+ {
+  "id": "d3-027",
+  "start": "lath",
+  "goal": "lone",
+  "distance": 3,
+  "solution": [
+   "lath",
+   "late",
+   "lane",
+   "lone"
+  ]
+ },
+ {
+  "id": "d3-028",
+  "start": "lade",
+  "goal": "gyve",
+  "distance": 3,
+  "solution": [
+   "lade",
+   "lave",
+   "gave",
+   "gyve"
+  ]
+ },
+ {
+  "id": "d3-029",
+  "start": "poss",
+  "goal": "pact",
+  "distance": 3,
+  "solution": [
+   "poss",
+   "pass",
+   "past",
+   "pact"
+  ]
+ },
+ {
+  "id": "d3-030",
+  "start": "raga",
+  "goal": "rope",
+  "distance": 3,
+  "solution": [
+   "raga",
+   "rage",
+   "rape",
+   "rope"
+  ]
+ },
+ {
+  "id": "d3-031",
+  "start": "blew",
+  "goal": "flat",
+  "distance": 3,
+  "solution": [
+   "blew",
+   "flew",
+   "flaw",
+   "flat"
+  ]
+ },
+ {
+  "id": "d3-032",
+  "start": "carp",
+  "goal": "worm",
+  "distance": 3,
+  "solution": [
+   "carp",
+   "corp",
+   "corm",
+   "worm"
+  ]
+ },
+ {
+  "id": "d3-033",
+  "start": "seep",
+  "goal": "shad",
+  "distance": 3,
+  "solution": [
+   "seep",
+   "seed",
+   "shed",
+   "shad"
+  ]
+ },
+ {
+  "id": "d3-034",
+  "start": "nose",
+  "goal": "move",
+  "distance": 3,
+  "solution": [
+   "nose",
+   "dose",
+   "dove",
+   "move"
+  ]
+ },
+ {
+  "id": "d3-035",
+  "start": "noel",
+  "goal": "goer",
+  "distance": 3,
+  "solution": [
+   "noel",
+   "noes",
+   "goes",
+   "goer"
+  ]
+ },
+ {
+  "id": "d3-036",
+  "start": "chin",
+  "goal": "morn",
+  "distance": 3,
+  "solution": [
+   "chin",
+   "coin",
+   "corn",
+   "morn"
+  ]
+ },
+ {
+  "id": "d3-037",
+  "start": "draw",
+  "goal": "dial",
+  "distance": 3,
+  "solution": [
+   "draw",
+   "dram",
+   "diam",
+   "dial"
+  ]
+ },
+ {
+  "id": "d3-038",
+  "start": "rill",
+  "goal": "gale",
+  "distance": 3,
+  "solution": [
+   "rill",
+   "gill",
+   "gall",
+   "gale"
+  ]
+ },
+ {
+  "id": "d3-039",
+  "start": "eccl",
+  "goal": "icon",
+  "distance": 3,
+  "solution": [
+   "eccl",
+   "ecol",
+   "econ",
+   "icon"
+  ]
+ },
+ {
+  "id": "d3-040",
+  "start": "daze",
+  "goal": "tart",
+  "distance": 3,
+  "solution": [
+   "daze",
+   "dare",
+   "dart",
+   "tart"
+  ]
+ },
+ {
+  "id": "d3-041",
+  "start": "form",
+  "goal": "pyre",
+  "distance": 3,
+  "solution": [
+   "form",
+   "fore",
+   "pore",
+   "pyre"
+  ]
+ },
+ {
+  "id": "d3-042",
+  "start": "knee",
+  "goal": "knob",
+  "distance": 3,
+  "solution": [
+   "knee",
+   "knew",
+   "know",
+   "knob"
+  ]
+ },
+ {
+  "id": "d3-043",
+  "start": "fogy",
+  "goal": "luge",
+  "distance": 3,
+  "solution": [
+   "fogy",
+   "logy",
+   "loge",
+   "luge"
+  ]
+ },
+ {
+  "id": "d3-044",
+  "start": "bout",
+  "goal": "pelt",
+  "distance": 3,
+  "solution": [
+   "bout",
+   "bolt",
+   "belt",
+   "pelt"
+  ]
+ },
+ {
+  "id": "d3-045",
+  "start": "vend",
+  "goal": "cunt",
+  "distance": 3,
+  "solution": [
+   "vend",
+   "vent",
+   "cent",
+   "cunt"
+  ]
+ },
+ {
+  "id": "d3-046",
+  "start": "each",
+  "goal": "gash",
+  "distance": 3,
+  "solution": [
+   "each",
+   "mach",
+   "mash",
+   "gash"
+  ]
+ },
+ {
+  "id": "d3-047",
+  "start": "bath",
+  "goal": "lush",
+  "distance": 3,
+  "solution": [
+   "bath",
+   "bash",
+   "bush",
+   "lush"
+  ]
+ },
+ {
+  "id": "d3-048",
+  "start": "haze",
+  "goal": "lack",
+  "distance": 3,
+  "solution": [
+   "haze",
+   "laze",
+   "lace",
+   "lack"
+  ]
+ },
+ {
+  "id": "d3-049",
+  "start": "flan",
+  "goal": "fear",
+  "distance": 3,
+  "solution": [
+   "flan",
+   "flat",
+   "feat",
+   "fear"
+  ]
+ },
+ {
+  "id": "d3-050",
+  "start": "poll",
+  "goal": "mail",
+  "distance": 3,
+  "solution": [
+   "poll",
+   "moll",
+   "mall",
+   "mail"
+  ]
+ },
+ {
+  "id": "d4-051",
+  "start": "weed",
+  "goal": "vine",
+  "distance": 4,
+  "solution": [
+   "weed",
+   "wend",
+   "wind",
+   "wine",
+   "vine"
+  ]
+ },
+ {
+  "id": "d4-052",
+  "start": "rung",
+  "goal": "nest",
+  "distance": 4,
+  "solution": [
+   "rung",
+   "runt",
+   "rent",
+   "rest",
+   "nest"
+  ]
+ },
+ {
+  "id": "d4-053",
+  "start": "bout",
+  "goal": "push",
+  "distance": 4,
+  "solution": [
+   "bout",
+   "pout",
+   "post",
+   "posh",
+   "push"
+  ]
+ },
+ {
+  "id": "d4-054",
+  "start": "navy",
+  "goal": "node",
+  "distance": 4,
+  "solution": [
+   "navy",
+   "nave",
+   "nape",
+   "nope",
+   "node"
+  ]
+ },
+ {
+  "id": "d4-055",
+  "start": "curb",
+  "goal": "poke",
+  "distance": 4,
+  "solution": [
+   "curb",
+   "cure",
+   "core",
+   "coke",
+   "poke"
+  ]
+ },
+ {
+  "id": "d4-056",
+  "start": "area",
+  "goal": "grin",
+  "distance": 4,
+  "solution": [
+   "area",
+   "aria",
+   "arid",
+   "grid",
+   "grin"
+  ]
+ },
+ {
+  "id": "d4-057",
+  "start": "mote",
+  "goal": "fowl",
+  "distance": 4,
+  "solution": [
+   "mote",
+   "mole",
+   "moll",
+   "foll",
+   "fowl"
+  ]
+ },
+ {
+  "id": "d4-058",
+  "start": "yelp",
+  "goal": "tile",
+  "distance": 4,
+  "solution": [
+   "yelp",
+   "yell",
+   "tell",
+   "till",
+   "tile"
+  ]
+ },
+ {
+  "id": "d4-059",
+  "start": "dirt",
+  "goal": "belt",
+  "distance": 4,
+  "solution": [
+   "dirt",
+   "dint",
+   "dent",
+   "bent",
+   "belt"
+  ]
+ },
+ {
+  "id": "d4-060",
+  "start": "wits",
+  "goal": "bash",
+  "distance": 4,
+  "solution": [
+   "wits",
+   "with",
+   "wish",
+   "wash",
+   "bash"
+  ]
+ },
+ {
+  "id": "d4-061",
+  "start": "haul",
+  "goal": "cult",
+  "distance": 4,
+  "solution": [
+   "haul",
+   "hall",
+   "call",
+   "cull",
+   "cult"
+  ]
+ },
+ {
+  "id": "d4-062",
+  "start": "gout",
+  "goal": "cult",
+  "distance": 4,
+  "solution": [
+   "gout",
+   "bout",
+   "bolt",
+   "colt",
+   "cult"
+  ]
+ },
+ {
+  "id": "d4-063",
+  "start": "gape",
+  "goal": "dash",
+  "distance": 4,
+  "solution": [
+   "gape",
+   "cape",
+   "case",
+   "cash",
+   "dash"
+  ]
+ },
+ {
+  "id": "d4-064",
+  "start": "whee",
+  "goal": "claw",
+  "distance": 4,
+  "solution": [
+   "whee",
+   "whew",
+   "chew",
+   "clew",
+   "claw"
+  ]
+ },
+ {
+  "id": "d4-065",
+  "start": "fork",
+  "goal": "wide",
+  "distance": 4,
+  "solution": [
+   "fork",
+   "fore",
+   "fire",
+   "wire",
+   "wide"
+  ]
+ },
+ {
+  "id": "d4-066",
+  "start": "fumy",
+  "goal": "safe",
+  "distance": 4,
+  "solution": [
+   "fumy",
+   "fume",
+   "fame",
+   "same",
+   "safe"
+  ]
+ },
+ {
+  "id": "d4-067",
+  "start": "sink",
+  "goal": "rake",
+  "distance": 4,
+  "solution": [
+   "sink",
+   "sank",
+   "sane",
+   "sake",
+   "rake"
+  ]
+ },
+ {
+  "id": "d4-068",
+  "start": "feud",
+  "goal": "fife",
+  "distance": 4,
+  "solution": [
+   "feud",
+   "fend",
+   "find",
+   "fine",
+   "fife"
+  ]
+ },
+ {
+  "id": "d4-069",
+  "start": "nary",
+  "goal": "fade",
+  "distance": 4,
+  "solution": [
+   "nary",
+   "navy",
+   "nave",
+   "fave",
+   "fade"
+  ]
+ },
+ {
+  "id": "d4-070",
+  "start": "lace",
+  "goal": "peek",
+  "distance": 4,
+  "solution": [
+   "lace",
+   "lack",
+   "pack",
+   "peck",
+   "peek"
+  ]
+ },
+ {
+  "id": "d4-071",
+  "start": "koan",
+  "goal": "reap",
+  "distance": 4,
+  "solution": [
+   "koan",
+   "loan",
+   "lean",
+   "leap",
+   "reap"
+  ]
+ },
+ {
+  "id": "d4-072",
+  "start": "clef",
+  "goal": "flan",
+  "distance": 4,
+  "solution": [
+   "clef",
+   "clew",
+   "claw",
+   "clan",
+   "flan"
+  ]
+ },
+ {
+  "id": "d4-073",
+  "start": "girl",
+  "goal": "pine",
+  "distance": 4,
+  "solution": [
+   "girl",
+   "gill",
+   "pill",
+   "pile",
+   "pine"
+  ]
+ },
+ {
+  "id": "d4-074",
+  "start": "herb",
+  "goal": "sear",
+  "distance": 4,
+  "solution": [
+   "herb",
+   "herd",
+   "head",
+   "hear",
+   "sear"
+  ]
+ },
+ {
+  "id": "d4-075",
+  "start": "scow",
+  "goal": "foot",
+  "distance": 4,
+  "solution": [
+   "scow",
+   "show",
+   "shot",
+   "soot",
+   "foot"
+  ]
+ },
+ {
+  "id": "d6-076",
+  "start": "prof",
+  "goal": "wain",
+  "distance": 6,
+  "solution": [
+   "prof",
+   "prom",
+   "prim",
+   "grim",
+   "grin",
+   "gain",
+   "wain"
+  ]
+ },
+ {
+  "id": "d6-077",
+  "start": "ripe",
+  "goal": "coho",
+  "distance": 6,
+  "solution": [
+   "ripe",
+   "rice",
+   "rick",
+   "rock",
+   "cock",
+   "coco",
+   "coho"
+  ]
+ },
+ {
+  "id": "d6-078",
+  "start": "weep",
+  "goal": "rash",
+  "distance": 6,
+  "solution": [
+   "weep",
+   "beep",
+   "beet",
+   "best",
+   "bast",
+   "bash",
+   "rash"
+  ]
+ },
+ {
+  "id": "d6-079",
+  "start": "oath",
+  "goal": "duct",
+  "distance": 6,
+  "solution": [
+   "oath",
+   "bath",
+   "bash",
+   "bast",
+   "bust",
+   "dust",
+   "duct"
+  ]
+ },
+ {
+  "id": "d6-080",
+  "start": "well",
+  "goal": "lush",
+  "distance": 6,
+  "solution": [
+   "well",
+   "bell",
+   "belt",
+   "best",
+   "bust",
+   "bush",
+   "lush"
+  ]
+ },
+ {
+  "id": "d6-081",
+  "start": "bade",
+  "goal": "jinn",
+  "distance": 6,
+  "solution": [
+   "bade",
+   "bane",
+   "bank",
+   "bunk",
+   "junk",
+   "jink",
+   "jinn"
+  ]
+ },
+ {
+  "id": "d6-082",
+  "start": "bust",
+  "goal": "fizz",
+  "distance": 6,
+  "solution": [
+   "bust",
+   "butt",
+   "putt",
+   "putz",
+   "futz",
+   "fuzz",
+   "fizz"
+  ]
+ },
+ {
+  "id": "d6-083",
+  "start": "bore",
+  "goal": "plow",
+  "distance": 6,
+  "solution": [
+   "bore",
+   "bole",
+   "bolt",
+   "boot",
+   "blot",
+   "blow",
+   "plow"
+  ]
+ },
+ {
+  "id": "d6-084",
+  "start": "fave",
+  "goal": "golf",
+  "distance": 6,
+  "solution": [
+   "fave",
+   "fare",
+   "fore",
+   "ford",
+   "fold",
+   "gold",
+   "golf"
+  ]
+ },
+ {
+  "id": "d6-085",
+  "start": "keep",
+  "goal": "marl",
+  "distance": 6,
+  "solution": [
+   "keep",
+   "keel",
+   "feel",
+   "fell",
+   "fall",
+   "mall",
+   "marl"
+  ]
+ },
+ {
+  "id": "d6-086",
+  "start": "golf",
+  "goal": "crag",
+  "distance": 6,
+  "solution": [
+   "golf",
+   "gold",
+   "goad",
+   "grad",
+   "brad",
+   "brag",
+   "crag"
+  ]
+ },
+ {
+  "id": "d6-087",
+  "start": "fond",
+  "goal": "temp",
+  "distance": 6,
+  "solution": [
+   "fond",
+   "fold",
+   "hold",
+   "held",
+   "help",
+   "hemp",
+   "temp"
+  ]
+ },
+ {
+  "id": "d6-088",
+  "start": "fume",
+  "goal": "wept",
+  "distance": 6,
+  "solution": [
+   "fume",
+   "fuse",
+   "fuss",
+   "fess",
+   "fest",
+   "west",
+   "wept"
+  ]
+ },
+ {
+  "id": "d6-089",
+  "start": "flab",
+  "goal": "neck",
+  "distance": 6,
+  "solution": [
+   "flab",
+   "blab",
+   "blat",
+   "beat",
+   "beak",
+   "beck",
+   "neck"
+  ]
+ },
+ {
+  "id": "d6-090",
+  "start": "rasp",
+  "goal": "jury",
+  "distance": 6,
+  "solution": [
+   "rasp",
+   "ramp",
+   "rump",
+   "bump",
+   "burp",
+   "bury",
+   "jury"
+  ]
+ },
+ {
+  "id": "d6-091",
+  "start": "teal",
+  "goal": "gyro",
+  "distance": 6,
+  "solution": [
+   "teal",
+   "tell",
+   "till",
+   "gill",
+   "girl",
+   "giro",
+   "gyro"
+  ]
+ },
+ {
+  "id": "d6-092",
+  "start": "east",
+  "goal": "zeta",
+  "distance": 6,
+  "solution": [
+   "east",
+   "mast",
+   "mash",
+   "mesh",
+   "mesa",
+   "meta",
+   "zeta"
+  ]
+ },
+ {
+  "id": "d6-093",
+  "start": "puck",
+  "goal": "gird",
+  "distance": 6,
+  "solution": [
+   "puck",
+   "buck",
+   "back",
+   "bark",
+   "bard",
+   "bird",
+   "gird"
+  ]
+ },
+ {
+  "id": "d6-094",
+  "start": "guff",
+  "goal": "cert",
+  "distance": 6,
+  "solution": [
+   "guff",
+   "cuff",
+   "caff",
+   "cafe",
+   "care",
+   "cart",
+   "cert"
+  ]
+ },
+ {
+  "id": "d6-095",
+  "start": "snob",
+  "goal": "toke",
+  "distance": 6,
+  "solution": [
+   "snob",
+   "snot",
+   "soot",
+   "sort",
+   "sore",
+   "tore",
+   "toke"
+  ]
+ },
+ {
+  "id": "d6-096",
+  "start": "tali",
+  "goal": "pest",
+  "distance": 6,
+  "solution": [
+   "tali",
+   "tale",
+   "bale",
+   "base",
+   "bast",
+   "best",
+   "pest"
+  ]
+ },
+ {
+  "id": "d6-097",
+  "start": "tint",
+  "goal": "grit",
+  "distance": 6,
+  "solution": [
+   "tint",
+   "pint",
+   "pant",
+   "want",
+   "wait",
+   "gait",
+   "grit"
+  ]
+ },
+ {
+  "id": "d6-098",
+  "start": "dine",
+  "goal": "hoax",
+  "distance": 6,
+  "solution": [
+   "dine",
+   "cine",
+   "cone",
+   "cont",
+   "coat",
+   "coax",
+   "hoax"
+  ]
+ },
+ {
+  "id": "d6-099",
+  "start": "tole",
+  "goal": "such",
+  "distance": 6,
+  "solution": [
+   "tole",
+   "mole",
+   "male",
+   "mace",
+   "mach",
+   "much",
+   "such"
+  ]
+ },
+ {
+  "id": "d6-100",
+  "start": "noun",
+  "goal": "lash",
+  "distance": 6,
+  "solution": [
+   "noun",
+   "noon",
+   "loon",
+   "loos",
+   "loss",
+   "lass",
+   "lash"
+  ]
+ }
+]

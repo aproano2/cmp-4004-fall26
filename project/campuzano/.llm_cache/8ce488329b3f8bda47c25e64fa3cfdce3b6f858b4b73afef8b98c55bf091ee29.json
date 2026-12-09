@@ -1,0 +1,1 @@
+{"prompt": "Word ladder: change exactly ONE letter at a time; every word must be a real English 4-letter word.\nStart: nary\nGoal: fade\nAnswer with only the ladder, words separated by ->, from start to goal.", "temperature": 0.7, "seed": 1, "model": "qwen2.5:3b", "response": "nary->party->pare->fade", "seconds": 5.2940952999924775, "tokens_in": 77, "tokens_out": 9}

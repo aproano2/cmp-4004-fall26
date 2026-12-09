@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: vary. Goal word: fade.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nvery, wary\nAnswer with only that one word.", "temperature": 0.7, "seed": 201, "model": "qwen2.5:3b", "response": "wary", "seconds": 1.6690233999979682, "tokens_in": 76, "tokens_out": 3}

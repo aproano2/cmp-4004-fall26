@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: path. Goal word: duct.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbath, lath, math, pate, pith\nAnswer with only that one word.", "temperature": 0.7, "seed": 301, "model": "qwen2.5:3b", "response": "math", "seconds": 1.308182599983411, "tokens_in": 86, "tokens_out": 2}

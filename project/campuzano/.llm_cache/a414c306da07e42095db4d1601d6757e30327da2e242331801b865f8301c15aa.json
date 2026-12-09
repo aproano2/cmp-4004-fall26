@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: spun. Goal word: pelt.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nshun, span, spin, stun\nAnswer with only that one word.", "temperature": 0.7, "seed": 210, "model": "qwen2.5:3b", "response": "span", "seconds": 4.343936200020835, "tokens_in": 82, "tokens_out": 2}

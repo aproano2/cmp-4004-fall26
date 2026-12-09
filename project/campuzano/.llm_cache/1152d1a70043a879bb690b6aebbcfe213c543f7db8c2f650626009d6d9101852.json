@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: area. Goal word: grin.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\naria, urea\nAnswer with only that one word.", "temperature": 0.7, "seed": 200, "model": "qwen2.5:3b", "response": "aria", "seconds": 1.1633309999888297, "tokens_in": 77, "tokens_out": 2}

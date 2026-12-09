@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: hots. Goal word: holy.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nhols\nAnswer with only that one word.", "temperature": 0.7, "seed": 300, "model": "qwen2.5:3b", "response": "hols", "seconds": 1.1674530000018422, "tokens_in": 76, "tokens_out": 3}

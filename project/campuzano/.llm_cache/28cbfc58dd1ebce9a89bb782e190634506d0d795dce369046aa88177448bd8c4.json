@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: cuff. Goal word: cert.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ncaff, duff, huff, luff, muff, puff, ruff\nAnswer with only that one word.", "temperature": 0.7, "seed": 209, "model": "qwen2.5:3b", "response": "ruff", "seconds": 1.335839900013525, "tokens_in": 90, "tokens_out": 3}

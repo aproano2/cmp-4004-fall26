@@ -1,0 +1,25 @@
+id,distance,arm,seed,success,optimal,path,status,seconds,tokens_in,tokens_out,calls
+d2-101,2,zero,1,0,0,dang bang bang plan rant,salto_ilegal,43.12203659999068,76,12,1
+d2-102,2,zero,1,0,0,snot shin shod,salto_ilegal,6.68528880001395,78,12,1
+d2-103,2,zero,1,0,0,pike pick pick puck duek duke duke,salto_ilegal,8.7080068999785,77,18,1
+d3-104,3,zero,1,0,0,raga same,salto_ilegal,7.368936399987433,77,14,1
+d3-105,3,zero,1,0,0,whiz swiz cash caps chap,salto_ilegal,7.698917399975471,77,15,1
+d3-106,3,zero,1,0,0,cloy flat flab,salto_ilegal,6.028403999982402,78,10,1
+d4-107,4,zero,1,0,0,tune turn worm worn,salto_ilegal,6.02793969999766,76,10,1
+d4-108,4,zero,1,0,0,lyre kite kind,salto_ilegal,6.031102199980523,77,10,1
+d4-109,4,zero,1,0,0,play file call coal crop,salto_ilegal,6.033971599972574,76,10,1
+d6-110,6,zero,1,0,0,tile away,salto_ilegal,14.228350499994121,76,34,1
+d6-111,6,zero,1,0,0,sash mask mack make lame lips slip,salto_ilegal,9.205869600002188,77,19,1
+d6-112,6,zero,1,0,0,hogs hoot hoot hilt silt,inicio_incorrecto,7.201464699988719,78,13,1
+d2-101,2,few,1,0,0,dang hart hart rant,salto_ilegal,8.356833999976516,108,11,1
+d2-102,2,few,1,0,0,snot hoot shod,salto_ilegal,6.86838450000505,110,13,1
+d2-103,2,few,1,0,0,pike piek peck deck duke,palabra_inexistente,9.540277300024172,109,21,1
+d3-104,3,few,1,0,0,raga lagu gumu gumy same,palabra_inexistente,8.532990200008499,109,18,1
+d3-105,3,few,1,0,0,whiz dish miss crap chap,salto_ilegal,9.225997700006701,109,20,1
+d3-106,3,few,1,0,0,cloy size dice deck fake flyy,salto_ilegal,11.54577870000503,110,27,1
+d4-107,4,few,1,0,0,tune blue clue clue grew worn,salto_ilegal,6.854891700000735,108,13,1
+d4-108,4,few,1,0,0,lyre lyrn lynn kind,palabra_inexistente,6.18913379998412,109,11,1
+d4-109,4,few,1,0,0,play pile pill pill crop,salto_ilegal,6.532508100004634,108,12,1
+d6-110,6,few,1,0,0,tile trip trap away,salto_ilegal,7.865905799990287,108,16,1
+d6-111,6,few,1,0,0,sash slip,salto_ilegal,10.883618799998658,109,25,1
+d6-112,6,few,1,0,0,hots hotx hoxs silt,palabra_inexistente,6.532320600003004,110,12,1

@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: leaf. Goal word: peal.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ndeaf, lead, lean, leap, loaf\nAnswer with only that one word.", "temperature": 0.7, "seed": 101, "model": "qwen2.5:3b", "response": "lead", "seconds": 4.200850799999898, "tokens_in": 84, "tokens_out": 2}

@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: ramp. Goal word: jury.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ncamp, damp, lamp, romp, rump, tamp, vamp\nAnswer with only that one word.", "temperature": 0.7, "seed": 201, "model": "qwen2.5:3b", "response": "lamp", "seconds": 1.193671599990921, "tokens_in": 88, "tokens_out": 2}

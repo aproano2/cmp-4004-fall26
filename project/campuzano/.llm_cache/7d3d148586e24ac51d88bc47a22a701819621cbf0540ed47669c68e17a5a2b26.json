@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: dorm. Goal word: temp.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ncorm, doom, dork, dory, worm\nAnswer with only that one word.", "temperature": 0.7, "seed": 109, "model": "qwen2.5:3b", "response": "dorm", "seconds": 1.1662482999963686, "tokens_in": 85, "tokens_out": 3}

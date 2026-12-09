@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: oath. Goal word: duct.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nbath, lath, math, oats, path\nAnswer with only that one word.", "temperature": 0.7, "seed": 300, "model": "qwen2.5:3b", "response": "path", "seconds": 1.1555105999868829, "tokens_in": 84, "tokens_out": 2}

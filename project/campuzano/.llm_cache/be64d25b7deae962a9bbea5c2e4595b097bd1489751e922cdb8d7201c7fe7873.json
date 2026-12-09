@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: moor. Goal word: temp.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nboor, door, moon, poor\nAnswer with only that one word.", "temperature": 0.7, "seed": 205, "model": "qwen2.5:3b", "response": "door", "seconds": 3.8457411999988835, "tokens_in": 82, "tokens_out": 2}

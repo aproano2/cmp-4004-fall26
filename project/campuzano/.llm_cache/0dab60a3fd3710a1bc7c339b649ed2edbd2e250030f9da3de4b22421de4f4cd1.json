@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: prom. Goal word: flan.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nfrom, pram, prim, prof, prow\nAnswer with only that one word.", "temperature": 0.7, "seed": 110, "model": "qwen2.5:3b", "response": "pram", "seconds": 3.6752715000184253, "tokens_in": 84, "tokens_out": 3}

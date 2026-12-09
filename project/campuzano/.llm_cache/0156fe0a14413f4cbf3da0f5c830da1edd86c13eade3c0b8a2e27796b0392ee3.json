@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: pity. Goal word: lush.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\ncity, pita\nAnswer with only that one word.", "temperature": 0.7, "seed": 303, "model": "qwen2.5:3b", "response": "pita", "seconds": 1.3349559000052977, "tokens_in": 77, "tokens_out": 3}

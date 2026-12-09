@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: noel. Goal word: goer.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nnoes\nAnswer with only that one word.", "temperature": 0.7, "seed": 300, "model": "qwen2.5:3b", "response": "noes", "seconds": 1.5162680999783333, "tokens_in": 77, "tokens_out": 3}

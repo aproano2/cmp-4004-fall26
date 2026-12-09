@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: haul. Goal word: cult.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nhail, hall, maul\nAnswer with only that one word.", "temperature": 0.7, "seed": 100, "model": "qwen2.5:3b", "response": "hall", "seconds": 3.506986299995333, "tokens_in": 80, "tokens_out": 2}

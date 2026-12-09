@@ -1,0 +1,1 @@
+{"prompt": "You are solving a word ladder. Current word: room. Goal word: reap.\nChoose the next word that gets closer to the goal. You MUST pick one from this list:\nboom, doom, loom, roam, roof, rook, zoom\nAnswer with only that one word.", "temperature": 0.7, "seed": 106, "model": "qwen2.5:3b", "response": "loom", "seconds": 3.664592700020876, "tokens_in": 88, "tokens_out": 2}
