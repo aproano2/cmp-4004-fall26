@@ -1,0 +1,30 @@
+{"pedido": "pequeño_20250806", "respuesta": "{\"combo\": [\"P09\", \"P08\", \"P05\", \"P12\"], \"precio_final\": 5.55, \"puntaje_total\": 21}", "error": null}
+{"pedido": "pequeño_20250807", "respuesta": "{\"combo\": [\"P03\", \"P09\", \"P11\"], \"precio_final\": 4.75, \"puntaje_total\": 21}", "error": null}
+{"pedido": "pequeño_20250808", "respuesta": "{\"combo\": [\"P01\", \"P06\", \"P08\"], \"precio_final\": 4.25, \"puntaje_total\": 14}", "error": null}
+{"pedido": "pequeño_20250809", "respuesta": "{\"combo\": [\"P04\", \"P11\", \"P06\"], \"precio_final\": 5.5, \"puntaje_total\": 18}", "error": null}
+{"pedido": "pequeño_20250810", "respuesta": "{\"combo\": [\"P04\", \"P01\", \"P11\"], \"precio_final\": 4.55, \"puntaje_total\": 12}", "error": null}
+{"pedido": "pequeño_20250811", "respuesta": "{\"combo\": [\"P02\", \"P09\", \"P04\"], \"precio_final\": 4.55, \"puntaje_total\": 16}", "error": null}
+{"pedido": "pequeño_20250812", "respuesta": "{\"combo\": [\"P04\", \"P07\", \"P11\"], \"precio_final\": 2.25, \"puntaje_total\": 18}", "error": null}
+{"pedido": "pequeño_20250813", "respuesta": "{\"combo\": [\"P08\", \"P02\", \"P01\"], \"precio_final\": 4.4, \"puntaje_total\": 14}", "error": null}
+{"pedido": "pequeño_20250814", "respuesta": "{\"combo\": [\"P04\", \"P02\", \"P06\"], \"precio_final\": 4.55, \"puntaje_total\": 13}", "error": null}
+{"pedido": "pequeño_20250815", "respuesta": "{\"combo\": [\"P07\", \"P08\", \"P05\"], \"precio_final\": 4.45, \"puntaje_total\": 16}", "error": null}
+{"pedido": "mediano_20250806", "respuesta": "{\"combo\": [\"P07\", \"P15\", \"P23\"], \"precio_final\": 4.5, \"puntaje_total\": 27}", "error": null}
+{"pedido": "mediano_20250807", "respuesta": "{\"combo\": [\"P15\", \"P14\", \"P18\"], \"precio_final\": 4.5, \"puntaje_total\": 12}", "error": null}
+{"pedido": "mediano_20250808", "respuesta": "{\"combo\": [\"P03\", \"P18\", \"P29\"], \"precio_final\": 4.55, \"puntaje_total\": 21}", "error": null}
+{"pedido": "mediano_20250809", "respuesta": "{\"combo\": [\"P07\", \"P15\", \"P26\"], \"precio_final\": 4.25, \"puntaje_total\": 15}", "error": null}
+{"pedido": "mediano_20250810", "respuesta": "{\"combo\": [\"P03\", \"P14\", \"P29\"], \"precio_final\": 4.5, \"puntaje_total\": 18}", "error": null}
+{"pedido": "mediano_20250811", "respuesta": "{\"combo\": [\"P09\", \"P24\", \"P17\"], \"precio_final\": 5.5, \"puntaje_total\": 27}", "error": null}
+{"pedido": "mediano_20250812", "respuesta": "{\"combo\": [\"P02\", \"P12\", \"P28\", \"P24\"], \"precio_final\": 4.5, \"puntaje_total\": 20}", "error": null}
+{"pedido": "mediano_20250813", "respuesta": "{\"combo\": [\"P08\", \"P16\", \"P25\"], \"precio_final\": 3.5, \"puntaje_total\": 16}", "error": null}
+{"pedido": "mediano_20250814", "respuesta": "{\"combo\": [\"P09\", \"P04\", \"P18\", \"P26\"], \"precio_final\": 5.55, \"puntaje_total\": 26}", "error": null}
+{"pedido": "mediano_20250815", "respuesta": "{\"combo\": [\"P03\", \"P08\", \"P11\"], \"precio_final\": 4.75, \"puntaje_total\": 24}", "error": null}
+{"pedido": "grande_20250806", "respuesta": "{\"combo\": [\"P01\", \"P08\", \"P05\"], \"precio_final\": 4.25, \"puntaje_total\": 14}", "error": null}
+{"pedido": "grande_20250807", "respuesta": "{\"combo\": [\"P23\", \"P14\", \"P47\"], \"precio_final\": 4.5, \"puntaje_total\": 24}", "error": null}
+{"pedido": "grande_20250808", "respuesta": "{\"combo\": [\"P02\", \"P10\", \"P29\"], \"precio_final\": 5.5, \"puntaje_total\": 20}", "error": null}
+{"pedido": "grande_20250809", "respuesta": "{\"combo\": [\"P02\", \"P01\", \"P34\"], \"precio_final\": 3.5, \"puntaje_total\": 21}", "error": null}
+{"pedido": "grande_20250810", "respuesta": "{\"combo\": [\"P22\", \"P10\", \"P37\"], \"precio_final\": 6.5, \"puntaje_total\": 29}", "error": null}
+{"pedido": "grande_20250811", "respuesta": "{\"combo\": [\"P01\", \"P08\", \"P44\"], \"precio_final\": 4.75, \"puntaje_total\": 24}", "error": null}
+{"pedido": "grande_20250812", "respuesta": "{\"combo\": [\"P05\", \"P13\", \"P28\"], \"precio_final\": 4.5, \"puntaje_total\": 16}", "error": null}
+{"pedido": "grande_20250813", "respuesta": "{\"combo\": [\"P04\", \"P08\", \"P17\"], \"precio_final\": 4.55, \"puntaje_total\": 18}", "error": null}
+{"pedido": "grande_20250814", "respuesta": "{\"combo\": [\"P02\", \"P17\", \"P39\"], \"precio_final\": 4.25, \"puntaje_total\": 14}", "error": null}
+{"pedido": "grande_20250815", "respuesta": "{\"combo\": [\"P03\", \"P14\", \"P29\"], \"precio_final\": 4.55, \"puntaje_total\": 20}", "error": null}

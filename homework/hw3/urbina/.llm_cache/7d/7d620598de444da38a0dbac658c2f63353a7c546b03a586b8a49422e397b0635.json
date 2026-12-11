@@ -1,0 +1,15 @@
+{
+  "text": "{\"combo\": [\"P01\", \"P06\", \"P08\"], \"precio_final\": 4.25, \"puntaje_total\": 14}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Eres el cajero de una cafetería. Arma el combo con el MAYOR puntaje total posible que cumpla todas las reglas.\n\nCatálogo (id | nombre | categoría | precio | puntaje | etiquetas):\nP01 | Seco de pollo | plato | $4.25 | puntaje 8 | -\nP02 | Chifles | acompañante | $1.00 | puntaje 2 | vegetariano\nP03 | Empanada de viento | acompañante | $1.50 | puntaje 5 | vegetariano, lácteos\nP04 | Crema de zapallo | acompañante | $2.25 | puntaje 2 | vegetariano, lácteos\nP05 | Limonada | bebida | $1.50 | puntaje 1 | vegetariano\nP06 | Bebida energética | bebida | $1.50 | puntaje 4 | vegetariano, cafeína\nP07 | Jugo de mora | bebida | $2.25 | puntaje 4 | vegetariano\nP08 | Ensalada de frutas | postre | $1.25 | puntaje 1 | vegetariano\nP09 | Lasaña de vegetales | plato | $5.25 | puntaje 10 | vegetariano, lácteos\nP10 | Cocada | postre | $1.00 | puntaje 1 | vegetariano\nP11 | Quimbolito | postre | $1.50 | puntaje 4 | vegetariano, lácteos\nP12 | Sánduche de pollo | plato | $3.00 | puntaje 5 | -\n\nReglas:\n1. Exactamente 1 plato y exactamente 1 bebida.\n2. Como máximo 1 acompañante y como máximo 1 postre (son opcionales).\n3. Como máximo 1 producto con cafeína en todo el combo.\n4. Si el combo tiene plato, bebida, acompañante y postre, se descuentan $1.00 del total.\n5. El precio final debe ser menor o igual a $5.75.\n6. El cliente no come lácteos: ningún producto puede tener la etiqueta lácteos.\n\nEl combo puede tener 2, 3 o 4 productos; agregar acompañante y postre sube el puntaje y activa el descuento.\nResponde SOLO con JSON, sin texto adicional: {\"combo\": [<ids elegidos>], \"precio_final\": <precio con descuento>, \"puntaje_total\": <suma de puntajes>}",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed": 8.011438099987572,
+  "meta": {
+    "eval_count": 39,
+    "prompt_eval_count": 614,
+    "total_duration": 5938944900
+  },
+  "cached_at": "2026-11-30T23:20:52"
+}
