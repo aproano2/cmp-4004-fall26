@@ -1,0 +1,12 @@
+{
+ "modelo": "qwen2.5:3b",
+ "opciones": {
+  "temperature": 0.7,
+  "seed": 3022
+ },
+ "prompt": "You are helping to design a heuristic for the Travelling Salesman Problem (TSP).\nA tour is built greedily: it starts at city `inicio`, and at every step we call\nprioridad(actual, candidata, dist, sin_visitar, inicio) for every unvisited city\n`candidata` and move to the one with the HIGHEST score.\n- `actual` is the current city (int), `inicio` is the start city (int).\n- `dist` is a numpy n x n matrix of Euclidean distances.\n- `sin_visitar` is the list of unvisited cities (it includes `candidata`).\nThe tour finally returns to `inicio`. Shorter tours are better.\n\nThese are the best versions found so far, with their mean tour length on our\ntraining instances (lower is better):\n\n# version A: mean tour length 541.87\ndef prioridad(actual, candidata, dist, sin_visitar, inicio):\n    \"\"\"Nearest neighbour: prefer the closest unvisited city.\"\"\"\n    return -dist[actual][candidata]\n\n# version B: mean tour length 575.13\nimport numpy as np\nimport math\n\ndef prioridad(actual, candidata, dist, sin_visitar, inicio):\n    \"\"\"New heuristic: prefer the city that minimizes the sum of distances to actual and inicio.\"\"\"\n    return -min(dist[actual][candidata] + dist[inicio][candidata], dist[actual][candidata] + dist[candidata][inicio], dist[inicio][candidata] + dist[candidata][actual])\n\nWrite a NEW version of `prioridad` that you expect to produce SHORTER tours than\nall versions above. Rules: keep exactly the same signature; you may only import\nmath or numpy; it is called about n*n times, so keep it fast; return a float.\nReply with a single Python code block and nothing else.",
+ "texto": "```python\nimport numpy as np\nimport math\n\ndef prioridad(actual, candidata, dist, sin_visitar, inicio):\n    \"\"\"New heuristic: prefer the city that minimizes the sum of distances to actual and inicio.\"\"\"\n    total_min = float('inf')\n    for city in sin_visitar:\n        total = dist[actual][city] + dist[inicio][city]\n        total = min(total, dist[actual][city] + dist[candidata][city], dist[inicio][city] + dist[candidata][actual])\n        total_min = min(total_min, total)\n    return -total_min\n```",
+ "tokens_entrada": 438,
+ "tokens_salida": 131,
+ "tiempo_s": 31.558
+}
