@@ -1,0 +1,15 @@
+{
+  "text": "{\"combo\": [\"P08\", \"P02\", \"P01\"], \"precio_final\": 4.4, \"puntaje_total\": 14}",
+  "backend": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "Eres el cajero de una cafetería. Arma el combo con el MAYOR puntaje total posible que cumpla todas las reglas.\n\nCatálogo (id | nombre | categoría | precio | puntaje | etiquetas):\nP01 | Maduro con queso | acompañante | $1.50 | puntaje 4 | vegetariano, lácteos\nP02 | Jugo de naranja | bebida | $1.25 | puntaje 2 | vegetariano\nP03 | Café americano | bebida | $1.50 | puntaje 2 | vegetariano, cafeína\nP04 | Mousse de café | postre | $2.50 | puntaje 4 | vegetariano, cafeína, lácteos\nP05 | Flan | postre | $1.75 | puntaje 3 | vegetariano, lácteos\nP06 | Chocolate caliente | bebida | $1.75 | puntaje 4 | vegetariano, lácteos\nP07 | Tostado | acompañante | $0.75 | puntaje 1 | vegetariano\nP08 | Bolón de verde con queso | plato | $3.00 | puntaje 6 | vegetariano, lácteos\nP09 | Gelatina | postre | $1.25 | puntaje 1 | -\nP10 | Pan de yuca | acompañante | $1.50 | puntaje 3 | vegetariano, lácteos\nP11 | Hamburguesa de lentejas | plato | $4.00 | puntaje 6 | vegetariano\nP12 | Ensalada de quinoa | plato | $3.75 | puntaje 9 | vegetariano\n\nReglas:\n1. Exactamente 1 plato y exactamente 1 bebida.\n2. Como máximo 1 acompañante y como máximo 1 postre (son opcionales).\n3. Como máximo 1 producto con cafeína en todo el combo.\n4. Si el combo tiene plato, bebida, acompañante y postre, se descuentan $1.00 del total.\n5. El precio final debe ser menor o igual a $5.75.\n6. El cliente es vegetariano: todos los productos deben tener la etiqueta vegetariano.\n\nEl combo puede tener 2, 3 o 4 productos; agregar acompañante y postre sube el puntaje y activa el descuento.\nResponde SOLO con JSON, sin texto adicional: {\"combo\": [<ids elegidos>], \"precio_final\": <precio con descuento>, \"puntaje_total\": <suma de puntajes>}",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed": 8.229448300000513,
+  "meta": {
+    "eval_count": 38,
+    "prompt_eval_count": 621,
+    "total_duration": 6149660500
+  },
+  "cached_at": "2026-11-30T23:21:32"
+}
